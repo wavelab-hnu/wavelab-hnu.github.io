@@ -1,5 +1,35 @@
 [
   {
+    "id": "2026-11-29",
+    "date": "2026-11-29",
+    "theme": "Hydrology",
+    "title": "Climate change dominates over urbanization in tropical cyclone rainfall patterns",
+    "authors": "Deng, Z., Villarini, G., Wang, Z.",
+    "journal": "Communications Earth & Environment",
+    "volume": "6",
+    "pages": "54",
+    "year": 2025,
+    "doi": "10.1038/s43247-025-02048-z",
+    "license": "CC BY 4.0",
+    "figure": {
+      "src": "assets/img/study/2026-11-29.webp",
+      "caption": "Average percentage change in total typhoon rainfall over the Pearl River Delta caused by (a) urbanization, (b) climate change and (c) both together, from ten simulated storms. Green means more rain in today's world than in the counterfactual one; dots mark statistically significant changes, and the dashed circles are the distance bands used in the buffer analysis.",
+      "credit": "Figure 1 from Deng et al. (2025), Communications Earth & Environment, CC BY 4.0."
+    },
+    "tldr": "For typhoon rain over a megacity region in southern China, climate change raises rainfall broadly across the whole area, while urbanization mainly shifts rain toward the city core, where its effect can match that of climate change.",
+    "background": "Typhoons bring some of the most damaging floods and landslides, and both global warming and city growth are thought to change how much rain they drop and where. Until now these two human influences have mostly been studied one at a time. It was therefore unclear which one matters more for typhoon rainfall in large coastal cities, and whether their effects simply add up.",
+    "approach": "The authors re-simulated ten typhoons that brought heavy rain to the Pearl River Delta (Guangzhou–Shenzhen–Hong Kong region) between 2001 and 2020, using the WRF weather model at convection-permitting resolution (innermost grid about 1.3 km) coupled with a building energy model. Each storm was run four ways in a 'storyline' set-up: as it actually happened, without cities (urban land replaced by cropland), without climate change (pre-industrial conditions created with a pseudo-global-warming adjustment based on five CMIP6 models), and without both. Each case used five members with different start times. They compared rainfall in rings and circles around the urban centre, and split the change in moisture convergence into a thermodynamic part (more water vapour) and a dynamic part (changes in wind and convergence).",
+    "findings": [
+      "Within 200 km of the urban centre, climate change increased total typhoon rainfall by about 7.5% on average, urbanization by only about 1.5%, and the two together by about 8.5%.",
+      "Urbanization redistributes rain: it adds rain over the city core but tends to reduce it in areas far from the centre (beyond about 148 km), whereas the climate-change increase covers almost the whole domain.",
+      "Close to the city centre (roughly within 55–80 km), the rainfall boost from urbanization alone is comparable to that from climate change alone.",
+      "Changes in winds and convergence (the dynamic part) explain more of the rainfall change than extra moisture, and the rainfall increases exceed what the Clausius–Clapeyron rate of about 7% per °C would suggest.",
+      "The combined effect is smaller than the sum of the two separate effects in most places, so the two drivers partly counteract each other rather than simply adding up."
+    ],
+    "relevance": "Korean cities such as Seoul, Busan and Ulsan sit in the path of typhoons and summer monsoon storms, so this question is very practical here. The study shows that flood planning for dense city centres should not look only at climate projections: the city itself can add as much heavy rain locally as global warming does. For engineers and water managers, this is a reminder that design rainfall and urban drainage assessments may underestimate risk if land use is ignored, and for students it is a clear example of how counterfactual model experiments can separate different human influences on extreme rain.",
+    "keywords": ["tropical cyclones", "urbanization", "climate change attribution", "WRF", "storyline method", "extreme rainfall"]
+  },
+  {
     "id": "2026-11-28",
     "date": "2026-11-28",
     "theme": "Earth Observation",
