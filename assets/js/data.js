@@ -257,32 +257,41 @@ window.LINKS = [
 ];
 
 /* ---------- Software tab (software.html) ----------
-   One entry per program. To add one: put its files in apps/<id>/ (a web app) or assets/files/ (a download),
-   then add an entry here. Fields: url = page to open, download = file to download (either or both),
+   One entry per program. To add one: put its files in assets/files/ (a download) or apps/<id>/ (a web app),
+   then add an entry here. Fields: download = file to download, url = page to open (either or both),
+   size = shown next to the file name, req = what it needs, note = small print under the button,
    icon and shot = small icon and screenshot (optional), <field>Ko = Korean text (optional). */
 window.SOFTWARE = [
   {
-    id: "notepad",
-    name: "Notepad", nameKo: "메모장",
-    type: "Web app", typeKo: "웹 앱",
-    version: "1.0", date: "2026-11-30",
+    id: "memo-board",
+    name: "MemoBoard", nameKo: "메모 보드",
+    type: "Windows app", typeKo: "Windows 앱",
+    version: "0.1.0", date: "2026-11-30",
     author: "Jinwook Lee", authorKo: "이진욱",
-    desc: "A simple notepad that runs in the browser. Write, and it saves by itself.",
-    descKo: "브라우저에서 바로 쓰는 간단한 메모장입니다. 쓰는 대로 저장됩니다.",
+    desc: "A dashboard-style notepad for Windows. The whole window is divided into panes and each pane is a note, so everything stays in view at once.",
+    descKo: "화면 전체를 칸으로 나눠 쓰는 Windows용 대시보드형 메모장입니다. 칸 하나가 메모 하나라서 모든 메모가 한눈에 보입니다.",
     features: [
-      "Several notes, with search",
-      "Saves as you type, on your own device (nothing is uploaded)",
-      "Download a note as a .txt file, or open one",
-      "Works on a phone as well as a computer"
+      "Split panes side by side or top and bottom, and drag the borders to resize",
+      "A colour for each pane, with simple formatting (bold, lists, dividers)",
+      "Sits in the system tray: Ctrl+Shift+M shows or hides it from anywhere, and it can stay on top",
+      "Saved on your own PC with a daily backup. No account and no login",
+      "Light and dark themes"
     ],
     featuresKo: [
-      "여러 개의 메모와 검색",
-      "입력하는 대로 내 기기에 저장 (서버로 보내지 않음)",
-      "메모를 .txt 파일로 내려받기, 파일 열기",
-      "컴퓨터와 폰에서 모두 사용 가능"
+      "칸 분할(좌우·상하), 경계선을 끌어 크기 조정",
+      "칸별 색상과 간단한 서식(굵게, 목록, 구분선)",
+      "시스템 트레이 상주: Ctrl+Shift+M으로 어디서든 열기/숨기기, 항상 위",
+      "내 PC에만 저장하고 하루 한 번 백업. 계정과 로그인 없음",
+      "밝게/어둡게 테마"
     ],
-    url: "apps/notepad/index.html",
-    icon: "apps/notepad/icon.svg",
-    shot: "assets/img/software/notepad.webp"
+    req: "Windows 10 or 11 (64-bit) · The interface is in Korean",
+    reqKo: "Windows 10 또는 11 (64비트) · 한국어 화면",
+    download: "assets/files/MemoBoard_0.1.0_x64-setup.exe",
+    downloadLabel: "Download for Windows", downloadLabelKo: "Windows용 내려받기",
+    size: "1.3 MB",
+    note: "The installer is not code-signed yet, so Windows may show a \"Windows protected your PC\" notice. Choose More info, then Run anyway.",
+    noteKo: "설치 파일에 아직 코드 서명이 없어 \"Windows의 PC 보호\" 창이 뜰 수 있습니다. 추가 정보 → 실행을 누르면 설치됩니다.",
+    icon: "assets/img/software/memo-board-icon.png",
+    shot: "assets/img/software/memo-board.webp"
   }
 ];
