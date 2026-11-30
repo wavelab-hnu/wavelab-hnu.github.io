@@ -14,6 +14,7 @@
 | 과제 추가 | `data.js` → `PROJECTS` |
 | 연구실 호수 | `data.js` → `LAB.office` |
 | Links 탭 사이트 링크 | `data.js` → `LINKS` (해당 섹션 `items`에 한 줄 추가) |
+| Software 탭 프로그램 | `data.js` → `SOFTWARE` (아래 "Software 탭" 참고) |
 | 연구 분야 설명 | `research.html` |
 | 교수 약력 | `people.html` |
 
@@ -56,6 +57,15 @@ Study 탭 순서는 **Our Papers**(첫 화면, `study.html`) → **Daily Papers*
 **Fundamentals** 탭은 기본 개념 노트이며 `assets/data/basics.json`에 있습니다(그림은 `assets/img/basics/*.svg`, 직접 그린 그림).
 `courses`에 과목과 전체 목차(`outline`)가, `notes`에 작성된 노트가 들어 있고, 목차 중 아직 노트가 없는 단원은 "Coming up"으로 표시됩니다.
 노트 본문에서 `$...$`는 수식(KaTeX), `**...**`는 굵은 글씨입니다. 새 노트는 같은 형식으로 `notes`에 추가하면 됩니다(`id`는 `hyd-06-…`처럼 과목 3글자-단원 번호-이름).
+
+## Software 탭 (직접 만든 프로그램)
+
+`software.html`은 `data.js`의 `SOFTWARE` 목록을 카드로 보여 줍니다. 프로그램을 추가하려면:
+
+1. 웹에서 바로 실행되는 프로그램은 `apps/<이름>/` 폴더에 넣습니다(예: `apps/notepad/index.html`). 내려받는 파일(zip, exe 등)은 `assets/files/`에 넣습니다.
+2. `data.js`의 `SOFTWARE`에 항목을 하나 추가합니다. `url`(열기 버튼), `download`(내려받기 버튼)는 둘 중 하나만 있어도 됩니다. `icon`(작은 아이콘), `shot`(화면 그림, `assets/img/software/`)은 선택입니다.
+
+메모장(`apps/notepad/`)은 파일 하나로 된 웹 앱이며, 메모는 방문자의 브라우저(localStorage `wave-notepad-v1`)에만 저장되고 서버로 보내지 않습니다.
 
 ## 방문자 수 (모든 페이지 하단)
 

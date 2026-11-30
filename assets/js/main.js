@@ -46,6 +46,7 @@
     ["study.html", "Study", "스터디"],
     ["contact.html", "Contact", "연락처"],
     ["links.html", "Links", "링크"],
+    ["software.html", "Software", "소프트웨어"],
     ["play.html", "Fun Zone", "쉬어가기"]
   ];
 

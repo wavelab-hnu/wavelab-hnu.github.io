@@ -255,3 +255,34 @@ window.LINKS = [
     ]
   }
 ];
+
+/* ---------- Software tab (software.html) ----------
+   One entry per program. To add one: put its files in apps/<id>/ (a web app) or assets/files/ (a download),
+   then add an entry here. Fields: url = page to open, download = file to download (either or both),
+   icon and shot = small icon and screenshot (optional), <field>Ko = Korean text (optional). */
+window.SOFTWARE = [
+  {
+    id: "notepad",
+    name: "Notepad", nameKo: "메모장",
+    type: "Web app", typeKo: "웹 앱",
+    version: "1.0", date: "2026-11-30",
+    author: "Jinwook Lee", authorKo: "이진욱",
+    desc: "A simple notepad that runs in the browser. Write, and it saves by itself.",
+    descKo: "브라우저에서 바로 쓰는 간단한 메모장입니다. 쓰는 대로 저장됩니다.",
+    features: [
+      "Several notes, with search",
+      "Saves as you type, on your own device (nothing is uploaded)",
+      "Download a note as a .txt file, or open one",
+      "Works on a phone as well as a computer"
+    ],
+    featuresKo: [
+      "여러 개의 메모와 검색",
+      "입력하는 대로 내 기기에 저장 (서버로 보내지 않음)",
+      "메모를 .txt 파일로 내려받기, 파일 열기",
+      "컴퓨터와 폰에서 모두 사용 가능"
+    ],
+    url: "apps/notepad/index.html",
+    icon: "apps/notepad/icon.svg",
+    shot: "assets/img/software/notepad.webp"
+  }
+];

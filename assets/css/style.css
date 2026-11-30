@@ -86,7 +86,7 @@ html[lang="ko"] [data-only="en"], html:not([lang="ko"]) [data-only="ko"] { displ
 .nav-toggle {
   display: none; background: none; border: 0; padding: 8px; cursor: pointer; color: var(--navy);
 }
-@media (max-width: 1120px) { /* 9 menu items + language switch: use the menu button before they wrap */
+@media (max-width: 1120px) { /* 10 menu items: use the menu button before they wrap */
   .nav-toggle { display: block; }
   .nav-links {
     display: none; position: absolute; top: 68px; left: 0; right: 0;
