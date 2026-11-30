@@ -1,5 +1,35 @@
 [
   {
+    "id": "2026-12-01",
+    "date": "2026-12-01",
+    "theme": "AI Forecasting",
+    "title": "Assessing the stability of LSTM runoff projections in Switzerland under climate scenarios",
+    "authors": "Courvoisier, F., Kraft, B., Haddad, Y. Y., Zappa, M., Gudmundsson, L.",
+    "journal": "Hydrology and Earth System Sciences",
+    "volume": "30",
+    "pages": "5873-5900",
+    "year": 2026,
+    "doi": "10.5194/hess-30-5873-2026",
+    "license": "CC BY 4.0",
+    "figure": {
+      "src": "assets/img/study/2026-12-01.webp",
+      "caption": "Projected change in annual, winter and summer runoff for 2071–2100 under RCP8.5 across 307 Swiss catchments, from the LSTM (left), the process-based PREVAH model (middle) and their difference (right). Both models show drier summers and wetter winters; hatching marks catchments where the climate chains disagree.",
+      "credit": "Figure 6 from Courvoisier et al. (2026), Hydrology and Earth System Sciences, CC BY 4.0."
+    },
+    "tldr": "A deep-learning (LSTM) runoff model trained on past Swiss data gives future seasonal runoff trends that largely match a classic process-based model, but it tends to underestimate flood peaks.",
+    "background": "LSTM networks now simulate river flow from weather data very well, but they learn only from the past. Climate projections push temperature and rainfall beyond anything seen in the training record, so it is unclear whether such models stay stable and physically sensible. This matters if AI models are to be used for long-term water planning.",
+    "approach": "The authors trained an LSTM on daily precipitation, temperature, catchment attributes and a time-varying glacier fraction for 96 near-natural Swiss catchments (1961–2023), using an 8-fold spatial cross-validation. They then drove it with 14 bias-corrected CH2018 climate model chains (RCP8.5) for 307 catchments up to 2100, together with projected glacier retreat. The results were compared with Hydro-CH2018 runs of the conceptual PREVAH model under the same climate forcing, using correlations, seasonal change maps, elevation bands, case-study catchments and annual maxima and minima.",
+    "findings": [
+      "On the test period, the LSTM reached a median NSE of 0.75, slightly above PREVAH (0.72).",
+      "Annual runoff from the two models was highly correlated (medians near 0.95) in both the historical and late-century periods; daily correlations were about 0.9.",
+      "Both models project annual drying, wetter winters (strongest in the Alps) and much drier summers by 2071–2100; the LSTM shows slightly stronger annual drying.",
+      "The largest disagreements occur in high-alpine and glacier-fed catchments, where future temperatures lie furthest outside the training range.",
+      "The LSTM underestimates peak flows, so projections of extremes remain its main weakness."
+    ],
+    "relevance": "Many people wonder whether AI can be trusted to project how rivers will change in a warmer climate. This study offers a careful answer: for seasonal averages it agrees well with a physics-based model, but it should not yet be relied on alone for flood peaks. For Korea, where monsoon floods and dry springs drive water management, the same check against established models is a sensible step before using AI for climate-change planning.",
+    "keywords": ["LSTM", "climate projections", "runoff", "extrapolation", "Switzerland", "model benchmarking"]
+  },
+  {
     "id": "2026-11-29",
     "date": "2026-11-29",
     "theme": "Hydrology",
