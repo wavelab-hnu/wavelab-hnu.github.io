@@ -65,6 +65,11 @@ Study 탭 순서는 **Our Papers**(첫 화면, `study.html`) → **Daily Papers*
 1. 설치 파일(exe, zip 등)을 `assets/files/`에 넣습니다. 웹에서 바로 실행되는 프로그램이면 `apps/<이름>/` 폴더에 넣습니다.
 2. `data.js`의 `SOFTWARE`에서 항목을 추가하거나 고칩니다. `download`(내려받기 버튼)와 `url`(열기 버튼)은 둘 중 하나만 있어도 됩니다. `version`, `date`, `size`도 함께 고칩니다. `icon`(작은 아이콘)과 `shot`(화면 그림, `assets/img/software/`)은 선택입니다. `message`(만든 사람의 말, 카드에 상자로 표시)와 `contact`(그 뒤에 붙는 이메일)도 선택입니다.
 
+**다운로드 횟수:** 내려받기 버튼을 누른 횟수를 Supabase의 `software_downloads` 표에 세고, 파일 이름 옆에 "N downloads"로 보여 줍니다.
+한 브라우저에서 프로그램마다 한 번만 세고(브라우저를 닫았다 열면 다시 셈), 내 컴퓨터에서 미리보기할 때는 세지 않습니다. 횟수가 0이거나 불러오지 못하면 표시하지 않습니다.
+처음 한 번 `supabase/software_downloads.sql`을 Supabase → SQL Editor에서 실행해야 합니다. 새 프로그램을 추가하면 같은 `id`로 표에 한 줄을 넣습니다(`insert into software_downloads (id) values ('새-id');`).
+횟수는 Supabase → Table Editor → `software_downloads`에서 보고 고칠 수 있습니다.
+
 메모 보드(MemoBoard)의 소스는 비공개 저장소 `jinwook213/memo-board`에 있고, 이 사이트에는 GitHub Actions가 만든 설치 파일(`.exe`)만 올립니다.
 
 ## 방문자 수 (모든 페이지 하단)

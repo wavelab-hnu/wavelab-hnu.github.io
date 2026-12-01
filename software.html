@@ -7,7 +7,7 @@
   <meta name="description" content="Programs and tools made at WAVE Lab, Hannam University, free to download and use.">
   <link rel="icon" href="assets/img/logo.svg?v=2" type="image/svg+xml">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-  <link rel="stylesheet" href="assets/css/style.css?v=202612010900">
+  <link rel="stylesheet" href="assets/css/style.css?v=202612011000">
   <style>
     .sw-list { display: grid; gap: 24px; }
     .sw { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
@@ -68,8 +68,8 @@
   </main>
 
   <footer id="site-footer"></footer>
-  <script src="assets/js/data.js?v=202612010900"></script>
-  <script src="assets/js/main.js?v=202612010900"></script>
+  <script src="assets/js/data.js?v=202612011000"></script>
+  <script src="assets/js/main.js?v=202612011000"></script>
   <script>
   (function () {
     const W = window.WAVE || { t: (en) => en, f: (o, k) => o[k] }, T = W.t, F = W.f;
@@ -105,13 +105,45 @@
             ${s.req ? `<p class="sw-req">${esc(F(s, "req"))}</p>` : ""}
             <div class="sw-actions">
               ${url ? `<a class="btn btn-primary" href="${url}">${T("Open", "열기")} ${name}</a>` : ""}
-              ${file ? `<a class="btn ${url ? "btn-outline" : "btn-primary"}" href="${file}" download>${esc(F(s, "downloadLabel") || T("Download", "내려받기"))}</a>` : ""}
-              ${file ? `<span class="sw-file">${esc(file.split("/").pop())}${s.size ? " · " + esc(s.size) : ""}</span>` : ""}
+              ${file ? `<a class="btn ${url ? "btn-outline" : "btn-primary"}" href="${file}" download data-dl="${esc(s.id)}">${esc(F(s, "downloadLabel") || T("Download", "내려받기"))}</a>` : ""}
+              ${file ? `<span class="sw-file">${esc(file.split("/").pop())}${s.size ? " · " + esc(s.size) : ""}<span data-count="${esc(s.id)}" hidden></span></span>` : ""}
             </div>
             ${s.note ? `<p class="sw-warn">${esc(F(s, "note"))}</p>` : ""}
           </div>
         </article>`;
     }).join("");
+
+    /* ---------- Download counter (Supabase, see README) ----------
+       Counts a click on a download button, once per program per browser session; local previews are never counted.
+       The number stays hidden if the counter can't be loaded or nothing has been downloaded yet. */
+    const SB = { url: "https://tswbamaqvdrfdzdhduzw.supabase.co", key: "sb_publishable_EbQnnaA75q0XcK2DDLEw_g_TV9b45Sy" };
+    const local = location.protocol === "file:" || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+    async function downloads(id) {                                  // id given = count one download; always returns all counts
+      try {
+        const r = await fetch(`${SB.url}/rest/v1/rpc/software_download`, {
+          method: "POST", keepalive: true,
+          headers: { apikey: SB.key, "Content-Type": "application/json" },
+          body: JSON.stringify({ p_id: id || null })
+        });
+        if (!r.ok) return;
+        const counts = await r.json() || {};
+        el.querySelectorAll("[data-count]").forEach((x) => {
+          const v = Number(counts[x.dataset.count]);
+          if (!(v > 0)) return;
+          const num = v.toLocaleString("en");
+          x.textContent = " · " + T(v === 1 ? "1 download" : num + " downloads", "내려받기 " + num + "회");
+          x.hidden = false;
+        });
+      } catch (e) {}
+    }
+    downloads();
+    el.addEventListener("click", (e) => {
+      const a = e.target.closest("a[data-dl]");
+      if (!a || local) return;
+      const key = "wave-dl-" + a.dataset.dl;
+      try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, "1"); } catch (err) {}
+      downloads(a.dataset.dl);
+    });
   })();
   </script>
 </body>
