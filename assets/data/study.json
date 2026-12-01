@@ -1,5 +1,35 @@
 [
   {
+    "id": "2026-12-02",
+    "date": "2026-12-02",
+    "theme": "Vision & Sensing",
+    "title": "Improving weather radar rainfall estimates by merging with commercial microwave link data: a fully reproducible, large-scale method intercomparison",
+    "authors": "Øydvin, E., Covi, E., Graf, M., Chwala, C.",
+    "journal": "Hydrology and Earth System Sciences",
+    "volume": "30",
+    "pages": "7007-7030",
+    "year": 2026,
+    "doi": "10.5194/hess-30-7007-2026",
+    "license": "CC BY 4.0",
+    "figure": {
+      "src": "assets/img/study/2026-12-02.webp",
+      "caption": "One-hour rainfall on 18 August 2022, 10:00, in Emilia-Romagna (Italy): the raw radar field (top left) and eight radar–CML merged fields. Lines are commercial microwave links and stars are rain gauges, both coloured by the rainfall they measured; the multiplicative methods (bottom row) change the radar field the most.",
+      "credit": "Figure 9 from Øydvin et al. (2026), Hydrology and Earth System Sciences, CC BY 4.0."
+    },
+    "tldr": "Rain-induced signal loss on mobile-phone network links can be used to correct weather radar rainfall maps, cutting the mean absolute error against rain gauges by about 20–40 % in two open European datasets.",
+    "background": "Weather radar sees rainfall over wide areas, but its estimates suffer from errors such as attenuation, beam blockage and an imperfect reflectivity–rainfall conversion, while rain gauges are accurate but too few to capture small-scale storms. Commercial microwave links (CMLs) — the radio links that connect mobile-phone towers — lose signal strength when it rains, so they act as an opportunistic network of near-ground, path-averaged rain sensors. How much they can improve radar maps, and which merging method to use, had not been tested in a fully open and reproducible way.",
+    "approach": "The authors used two open datasets with radar, CML and gauge data for June–August: OpenMRG around Gothenburg, Sweden (364 links, a dense urban network) and OpenRainER in Emilia-Romagna, Italy (153 links spread over a much larger area). CML signal loss was quality-controlled and converted to rain rate, then merged with hourly radar fields using three families of methods: additive (radar error as an offset), multiplicative (radar error as a scaling factor) and kriging with external drift (KED). They also compared inverse-distance weighting with point kriging and a block kriging that treats each link as a line rather than a point. Independent rain gauges served as the reference, and all code is released in the open-source Python package mergeplg.",
+    "findings": [
+      "Every merging method lowered RMSE and MAE compared with the unadjusted radar field.",
+      "In the dense Swedish network, the methods performed similarly: on average MAE fell from 0.84 to 0.67 mm (20 %) and the correlation with gauges rose from 0.55 to 0.69.",
+      "In the sparse Italian network, MAE fell from about 2.0 mm to 1.18 mm (41 %) with kriging-based multiplicative merging and to 1.25 mm (38 %) with KED, and the radar bias of about 107 % dropped to nearly zero; this points to scaling errors dominating the radar error there.",
+      "For heavy and extreme rainfall, additive methods held up best, while multiplicative and KED merging gave clearly larger errors in the Italian data.",
+      "Block kriging, despite respecting the line shape of the links, showed no consistent advantage over point kriging, and range checks on the radar–CML differences were essential — without them merged fields could be worse than radar alone."
+    ],
+    "relevance": "Flood warnings and urban drainage design depend on knowing how much rain is falling street by street, and radar alone often gets the amount wrong. This study shows that existing telecom infrastructure can sharpen rainfall maps at almost no extra hardware cost, which is attractive for any country with dense mobile networks, including Korea, where short, intense monsoon and typhoon downpours hit cities and small basins with few gauges. It also carries a practical lesson: no single merging method is best everywhere, so the choice should depend on network density and on whether everyday rain or extremes matter most. Because the data and code are open, students and engineers can reproduce the results and try the methods on their own data.",
+    "keywords": ["commercial microwave links", "weather radar", "rainfall merging", "opportunistic sensing", "kriging", "QPE"]
+  },
+  {
     "id": "2026-12-01",
     "date": "2026-12-01",
     "theme": "AI Forecasting",
