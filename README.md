@@ -63,7 +63,7 @@ Study 탭 순서는 **Our Papers**(첫 화면, `study.html`) → **Daily Papers*
 `software.html`은 `data.js`의 `SOFTWARE` 목록을 카드로 보여 줍니다. 프로그램을 추가하거나 새 버전을 올리려면:
 
 1. 설치 파일(exe, zip 등)을 `assets/files/`에 넣습니다. 웹에서 바로 실행되는 프로그램이면 `apps/<이름>/` 폴더에 넣습니다.
-2. `data.js`의 `SOFTWARE`에서 항목을 추가하거나 고칩니다. `download`(내려받기 버튼)와 `url`(열기 버튼)은 둘 중 하나만 있어도 됩니다. `version`, `date`, `size`도 함께 고칩니다. `icon`(작은 아이콘)과 `shot`(화면 그림, `assets/img/software/`)은 선택입니다.
+2. `data.js`의 `SOFTWARE`에서 항목을 추가하거나 고칩니다. `download`(내려받기 버튼)와 `url`(열기 버튼)은 둘 중 하나만 있어도 됩니다. `version`, `date`, `size`도 함께 고칩니다. `icon`(작은 아이콘)과 `shot`(화면 그림, `assets/img/software/`)은 선택입니다. `message`(만든 사람의 말, 카드에 상자로 표시)와 `contact`(그 뒤에 붙는 이메일)도 선택입니다.
 
 메모 보드(MemoBoard)의 소스는 비공개 저장소 `jinwook213/memo-board`에 있고, 이 사이트에는 GitHub Actions가 만든 설치 파일(`.exe`)만 올립니다.
 

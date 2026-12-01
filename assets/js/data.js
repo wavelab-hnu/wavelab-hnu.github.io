@@ -260,6 +260,7 @@ window.LINKS = [
    One entry per program. To add one: put its files in assets/files/ (a download) or apps/<id>/ (a web app),
    then add an entry here. Fields: download = file to download, url = page to open (either or both),
    size = shown next to the file name, req = what it needs, note = small print under the button,
+   message = a few words from the maker (shown in a box, signed with author), contact = email shown after it,
    icon and shot = small icon and screenshot (optional), <field>Ko = Korean text (optional). */
 window.SOFTWARE = [
   {
@@ -284,6 +285,9 @@ window.SOFTWARE = [
       "내 PC에만 저장하고 하루 한 번 백업. 계정과 로그인 없음",
       "밝게/어둡게 테마"
     ],
+    message: "I made this because I wanted to use it myself. Use it as much as you like, and feel free to pass it on to others for free. If you see something to improve, just email me.",
+    messageKo: "제가 쓰고 싶어서 만든 프로그램입니다. 맘껏 쓰시고, 무료 배포도 가능합니다. 개선점 있으면 편하게 이메일 주세요.",
+    contact: "jinwook213@hnu.kr",
     req: "Windows 10 or 11 (64-bit) · The interface is in Korean",
     reqKo: "Windows 10 또는 11 (64비트) · 한국어 화면",
     download: "assets/files/MemoBoard_0.1.0_x64-setup.exe",
