@@ -1,5 +1,42 @@
 [
   {
+    "id": "2026-12-03",
+    "date": "2026-12-03",
+    "theme": "Earth Observation",
+    "title": "Mapping global floods with 10 years of satellite radar data",
+    "authors": "Misra, A., White, K., Nsutezo, S. F., Straka, W., Lavista, J.",
+    "journal": "Nature Communications",
+    "volume": "16",
+    "pages": "5762",
+    "year": 2025,
+    "doi": "10.1038/s41467-025-60973-1",
+    "license": "CC BY 4.0",
+    "figure": {
+      "src": "assets/img/study/2026-12-03.webp",
+      "caption": "Global map of every place where the deep learning model detected flooding at least once in Sentinel-1 radar images between October 2014 and September 2024 (dark blue, drawn at 250 m resolution). Darker grey marks the exclusion mask — cities, steep terrain and arid land where radar flood detection is not reliable.",
+      "credit": "Figure 1 from Misra et al. (2025), Nature Communications, CC BY 4.0."
+    },
+    "tldr": "A lightweight deep learning model run over ten years of cloud-penetrating Sentinel-1 radar images produces an open global flood record that finds about 71 % more flood-prone area than the well-known optical satellite datasets.",
+    "background": "Knowing where floods happen again and again is the starting point for land-use planning, early warning and insurance, yet ground surveys are slow and cover only small areas. Long-term global flood records have so far been built mostly from optical and infrared satellites (MODIS, Landsat), which cannot see through the clouds that usually accompany a flood and need daylight. Synthetic aperture radar (SAR) works through cloud and at night, but SAR flood products have mainly been made event by event rather than as a consistent multi-year global archive.",
+    "approach": "The authors trained a MobileNet-based change-detection network that compares a pair of Sentinel-1 images of the same place, taken with the same viewing geometry within 30 days, and marks pixels that have newly turned into water. Its inputs are the change in VV and VH backscatter and flags showing whether a pixel moved into the typical dark range of open water; the training labels were drawn by hand for a few large floods (e.g. Pakistan 2022, Greece 2023). The model was run at 20 m resolution over the whole Sentinel-1 archive from October 2014 to September 2024. False alarms were then removed with soil moisture, land surface temperature, slope (above 10°) and land-cover data, and an exclusion mask flags built-up, steep and bare areas where the results should not be trusted. The maps were compared with the Landsat-based Global Surface Water and a MODIS flood database, tested on the Kuro Siwo benchmark of 43 flood events on six continents, and used for case studies in Ethiopia and Kenya and for a monthly trend analysis.",
+    "findings": [
+      "On the Kuro Siwo benchmark the model reaches an F1 score of 0.77, within the 0.75–0.80 range of the models published with that benchmark and above the 0.72 obtained for the Copernicus Global Flood Monitoring product; on the authors' own test scene recall is 0.99 but precision is 0.68, so it rarely misses flooding but does over-predict.",
+      "Compared with the existing optical datasets, the radar record increases the area with detected historical flooding by 71 % globally, 90 % across Africa and 194 % in Ethiopia.",
+      "Near Semera (Ethiopia) 19 % of cropland lies in historically flooded areas according to the new map, against 7 % in Global Surface Water and 2 % in the MODIS dataset; in Dolo Ado the figures are 52 % against 1–3 %.",
+      "Used in near real time during Kenya's March–May 2024 floods, the pipeline estimated about 75,000 ha of cropland in or very near flooded areas, close to the roughly 68,000 ha reported by the government.",
+      "Global flood extent per observation shows an upward trend of a few percent per year (best estimate about 5 % per year when the outlier year 2022 is left out), but it is not statistically significant in the most conservative scenario and ten years is too short to attribute it to climate change."
+    ],
+    "relevance": "Floods usually arrive under thick cloud, which is exactly when optical satellites go blind — so the flood-prone areas we think we know from older global maps are probably an underestimate. This study shows that freely available radar images plus a small neural network can fill much of that gap, and the authors have released both the code and all predictions, so students, engineers and agencies can inspect their own region. For Korea, where the worst floods come with the summer monsoon front and typhoons and skies stay overcast for days, radar-based mapping is a natural fit, especially for small or ungauged basins and farmland with no field records. The paper is also honest about limits worth remembering: a satellite passing every 6–12 days misses most flash floods, cities and steep valleys are masked out, and intentionally flooded rice paddies are detected as \"floods\" — an important caveat in rice-growing countries.",
+    "keywords": [
+      "Sentinel-1 SAR",
+      "global flood mapping",
+      "deep learning",
+      "change detection",
+      "flood trends",
+      "disaster response"
+    ]
+  },
+  {
     "id": "2026-12-02",
     "date": "2026-12-02",
     "theme": "Vision & Sensing",
