@@ -1,5 +1,42 @@
 [
   {
+    "id": "2026-12-04",
+    "date": "2026-12-04",
+    "theme": "Hydrology",
+    "title": "Mitigating the impact of increased drought-flood abrupt alternation events under climate change: the role of reservoirs in the Lancang-Mekong River Basin",
+    "authors": "Zhang, K., Zhao, Z., Tian, F.",
+    "journal": "Hydrology and Earth System Sciences",
+    "volume": "30",
+    "pages": "671-691",
+    "year": 2026,
+    "doi": "10.5194/hess-30-671-2026",
+    "license": "CC BY 4.0",
+    "figure": {
+      "src": "assets/img/study/2026-12-04.webp",
+      "caption": "How reservoir operation changes the probability of flood-to-drought (FTD) and drought-to-flood (DTF) switches at four mainstream stations from upstream (JH) to downstream (KT): (a) annual and (b) wet- and dry-season values for the near future (NF) and far future (FF) under three emission scenarios. Bars are the mean of five climate models and whiskers their range; bars below zero mean that reservoirs make the event less likely.",
+      "credit": "Figure 7 from Zhang et al. (2026), Hydrology and Earth System Sciences, CC BY 4.0."
+    },
+    "tldr": "In the Lancang-Mekong basin, sudden drought-to-flood switches are projected to become more common, and hydropower reservoirs can dampen them in both seasons — but they are much less effective against flood-to-drought switches, especially in the dry season.",
+    "background": "Sometimes a river does not simply have a drought or a flood: it flips from one to the other within a month or two. These drought-flood abrupt alternation (DFAA) events are hard to manage, because the water that is saved for a drought is exactly what makes the following flood worse, and the reverse. The Lancang-Mekong River supports tens of millions of people and now has many large dams, yet it was unclear how DFAA will change under climate change and whether reservoirs help or hurt.",
+    "approach": "The authors bias-corrected precipitation and temperature from five CMIP6 climate models against ERA5-Land and used them to drive the THREW distributed hydrological model for a historical period (1980–2014), the near future (2021–2060) and the far future (2061–2100) under SSP1-2.6, SSP2-4.5 and SSP5-8.5. They added a reservoir module representing 122 hydropower reservoirs (24 on the Lancang, 98 on the Mekong) operated with a common hedging rule, and compared a 'natural' run with a 'dammed' run. DFAA events were identified from monthly runoff with the revised short-cycle index R-SDFAI, built on the Standardized Runoff Index, and classed as mild, moderate or severe; both directions — drought-to-flood (DTF) and flood-to-drought (FTD) — were counted at four mainstream stations (Jinghong, Nong Khai, Pakse, Kratie). The reservoir effect is the difference in event probability between the dammed and natural runs.",
+    "findings": [
+      "The hydrological model reproduced observed daily flow well (NSE of at least 0.8 in both calibration and validation) at the four stations.",
+      "Drought-to-flood switches dominate: averaged over periods their probability is about 2.1 % of months against 1.4 % for flood-to-drought, and the future increase is also larger for DTF (0.23 % on average) than for FTD (0.13 %).",
+      "Most events are mild — mild cases make up 58–90 % of future DTF probability and 75–100 % of FTD — and events are more frequent in the wet season and at the downstream stations.",
+      "Reservoirs lower DTF probability in most scenarios in both wet and dry seasons, but for FTD the benefit is mainly in the wet season; in the dry season they can even raise FTD probability at some stations.",
+      "The reduction in total DFAA probability grows with the total storage upstream of a station, but this link holds for mild events only — moderate and severe events do not respond clearly to more storage, pointing to smarter operating rules rather than bigger dams."
+    ],
+    "relevance": "A dam operator facing a dry spell wants to keep the reservoir full; one facing a flood wants it empty. When drought and flood follow each other within weeks, both instincts can be wrong, and this study shows with numbers that storage alone only solves part of the problem. That message travels well beyond the Mekong: Korea regularly goes from dry springs to intense monsoon rain and typhoons, and its multipurpose dams must lower their levels before the flood season while still securing water supply. For students and water managers, the take-away is to look at transitions between extremes, not just droughts and floods separately, and to remember the study's own caveats — every reservoir follows the same simplified rule and irrigation reservoirs are left out, so the real effect of dams may differ.",
+    "keywords": [
+      "drought-flood abrupt alternation",
+      "reservoir operation",
+      "Lancang-Mekong River",
+      "CMIP6",
+      "THREW model",
+      "compound extremes"
+    ]
+  },
+  {
     "id": "2026-12-03",
     "date": "2026-12-03",
     "theme": "Earth Observation",
