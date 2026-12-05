@@ -1,5 +1,42 @@
 [
   {
+    "id": "2026-12-06",
+    "date": "2026-12-06",
+    "theme": "Vision & Sensing",
+    "title": "Unsupervised image velocimetry for automated computation of river flow velocities",
+    "authors": "Perks, M. T., Hortobágyi, B., Everard, N., Manson, S., Rowland, J., Large, A., Russell, A. J.",
+    "journal": "Hydrology and Earth System Sciences",
+    "volume": "29",
+    "pages": "3727-3743",
+    "year": 2025,
+    "doi": "10.5194/hess-29-3727-2025",
+    "license": "CC BY 4.0",
+    "figure": {
+      "src": "assets/img/study/2026-12-06.webp",
+      "caption": "The camera (red star) sees only part of the river cross-section, and surveyed ground control points (red dots) tie the image to real-world coordinates. (a) Tracked features that cross the gauging section give surface velocities for each cell, which are then extrapolated to the unseen part of the channel. (b) All features tracked in the field of view, used together as a single index velocity. Colours show the downstream velocity component.",
+      "credit": "Figure 2 from Perks et al. (2025), Hydrology and Earth System Sciences, CC BY 4.0."
+    },
+    "tldr": "A single fixed camera running freely available feature-tracking software, with no operator in the loop, reproduced a year of river velocities and discharges at a UK gauging station almost as well as decades of conventional flow gaugings.",
+    "background": "River discharge is usually obtained from a stage–discharge rating curve that has to be built and maintained with manual flow gaugings, which are costly, infrequent and often impossible or dangerous during floods. Image velocimetry, which measures surface velocity from video, is a promising non-contact alternative, but most studies process a handful of hand-picked videos with careful manual tuning. Whether such a method still works when it is left to run by itself, on thousands of videos and with an imperfect view of the river, is the practical question for monitoring agencies.",
+    "approach": "The study site is Austins Bridge on the River Dart in south-west England, a roughly 25 m wide channel draining 247.6 km², where a fixed, obliquely mounted IP camera recorded a 10-second video every 15 minutes; the camera cannot see 21–26 % of the cross-section nearest to it. More than 11 000 daylight videos from March 2018 to March 2019 were processed automatically with KLT-IV, which orthorectifies the frames, detects distinctive surface features and follows them with the Kanade–Lucas–Tomasi tracker, then filters out implausible vectors. Surface velocities were turned into section-averaged velocities in two ways: by filling the unseen part of the channel with theoretical velocity distributions (quadratic, cubic or constant Froude number) and applying a depth-averaging factor of 0.87 derived from ADCP transects, or by a simple index-velocity regression against the section-averaged velocity. Results were compared with 274 reference flow gaugings taken at the same water level (±0.01 m), and a Monte Carlo experiment tested how many gaugings are needed to calibrate the index-velocity relation.",
+    "findings": [
+      "Section-averaged velocities from the camera agreed closely with those from conventional gaugings (r² of 0.95–0.97) across flows spanning nearly two orders of magnitude.",
+      "The index-velocity approach performed best: r² of 0.98 for velocity in the validation period and, for discharge, r² of 0.99 with an RMSE of 4.05 m³/s and a bias of 3.4 %, compared with r² of 0.98, 4.57 m³/s and 5.5 % for the constant-Froude-number extrapolation.",
+      "Against detailed ADCP velocity profiles from eight gaugings, the mean absolute percentage error of the section-averaged velocity was 9.8 %, with the best agreement at high flows; local errors were largest close to the camera.",
+      "The index-velocity relation needs only a few calibration gaugings: its median result settled after about eight paired measurements, whereas relying on a single one gave a mean overestimate of 26 % with a wide spread.",
+      "Stated limits include the short videos, small camera movements of 1–2 pixels between recordings, the flat-water-surface assumption breaking down when waves grow at high flow, and the need for a stable cross-section; night-time footage was excluded."
+    ],
+    "relevance": "Knowing how much water a river is carrying is the basis of flood warning, reservoir operation and water-supply planning, yet the most important measurements — during floods — are exactly the ones that are hardest and riskiest to take by hand. This study shows that an inexpensive camera and open software can deliver continuous, hands-off discharge estimates once a small number of conventional gaugings have been used for calibration, which is encouraging for the many small or steep rivers that have no gauging station at all. That is very relevant to Korea, where mountain streams rise within hours during monsoon downpours and typhoons and where river CCTV cameras are already widespread. The honest caveats matter too: the method was tested at one well-surveyed site in daylight, so darkness, changing river beds and rough water surfaces remain open problems.",
+    "keywords": [
+      "image velocimetry",
+      "river discharge",
+      "KLT-IV",
+      "non-contact monitoring",
+      "index velocity",
+      "fixed camera"
+    ]
+  },
+  {
     "id": "2026-12-05",
     "date": "2026-12-05",
     "theme": "AI Forecasting",
