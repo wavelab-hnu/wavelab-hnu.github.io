@@ -1,5 +1,42 @@
 [
   {
+    "id": "2026-12-05",
+    "date": "2026-12-05",
+    "theme": "AI Forecasting",
+    "title": "Daily drought prediction in the Huaihe River Basin using VMD-informer-LSTM",
+    "authors": "Li, M., Ou, M., Yao, Y., Yin, C.",
+    "journal": "Hydrology and Earth System Sciences",
+    "volume": "30",
+    "pages": "3925-3944",
+    "year": 2026,
+    "doi": "10.5194/hess-30-3925-2026",
+    "license": "CC BY 4.0",
+    "figure": {
+      "src": "assets/img/study/2026-12-05.webp",
+      "caption": "Structure of the hybrid model. For each grid point the daily drought index (DEDI) series is split by variational mode decomposition into seven smoother components (left); these feed an Informer branch and an LSTM branch that run side by side (middle), and their features are merged through fully connected layers to give the forecast (right).",
+      "credit": "Figure 4 from Li et al. (2026), Hydrology and Earth System Sciences, CC BY 4.0."
+    },
+    "tldr": "Splitting a noisy daily drought index into simpler components before feeding it to a combined Informer and LSTM network gives clearly better drought forecasts in China's Huaihe basin than an LSTM alone, although every model still loses skill and underestimates drought at lead times of four to six months.",
+    "background": "Most drought forecasts work with monthly indices, which are too coarse to catch droughts that develop or intensify within days to weeks. Daily drought series, however, are strongly non-stationary: slow trends and fast fluctuations are mixed together, and a single neural network struggles to learn both at once. The Huaihe River Basin, a densely farmed transition zone between China's humid south and drier north, is a region where better daily drought prediction would be directly useful.",
+    "approach": "The authors computed a daily drought index, the Daily Evapotranspiration Deficit Index (DEDI, the standardised gap between actual and potential evapotranspiration), from ERA5 reanalysis on a 0.25° grid over the roughly 270 000 km² basin. Each grid point's series was split with variational mode decomposition (VMD) into seven components. These were passed to two parallel branches — an Informer, a Transformer variant designed for long sequences, to capture long-range behaviour, and an LSTM for short-term dynamics — whose outputs are fused by fully connected layers. The hybrid was compared with a plain LSTM, a Transformer-LSTM and an Informer-LSTM without decomposition, for lead times from 7 to 180 days, using R², RMSE, MAE and MAPE, and SHAP values were used to see which meteorological inputs matter most.",
+    "findings": [
+      "The VMD-Informer-LSTM outperformed all three comparison models; relative to the plain LSTM, R² improved by 28.4 % and RMSE, MAE and MAPE fell by 46.2 %, 46.5 % and 50.8 %.",
+      "Adding the decomposition step alone was worth a lot: compared with the same Informer-LSTM without VMD, R² rose by 7.25 % and RMSE dropped by about 25 %.",
+      "Accuracy was highest at a 30-day lead time; at 120–180 days all models became less accurate and tended to underestimate drought intensity.",
+      "Skill varied in space: best in the upstream and downstream parts, lower in the Yishusi sub-basin and weakest in the midstream, which the authors attribute to stronger human influence; wrong drought classes clustered around the humid/semi-humid boundary.",
+      "SHAP analysis pointed to precipitation and temperature as the leading drivers, together explaining nearly half of the model's predictive power."
+    ],
+    "relevance": "Drought creeps up slowly, but decisions about reservoir releases, irrigation and water restrictions have to be made weeks ahead, so a reliable daily outlook one month out is valuable for farmers and water managers alike. The study is also a clean example of a widely useful idea: break a messy signal into simpler pieces first, then let the learning model handle each piece — the same logic behind wavelet-based hybrid models. Korea, with its dry springs followed by an intense monsoon, faces the same need for early drought warning. Readers should keep the stated limits in mind: each grid point is modelled on its own, there are no uncertainty estimates, irrigation is not represented, and the long-lead forecasts are the weakest exactly where severe droughts matter most.",
+    "keywords": [
+      "drought prediction",
+      "variational mode decomposition",
+      "Informer",
+      "LSTM",
+      "DEDI",
+      "Huaihe River Basin"
+    ]
+  },
+  {
     "id": "2026-12-04",
     "date": "2026-12-04",
     "theme": "Hydrology",
