@@ -267,7 +267,7 @@ window.SOFTWARE = [
     id: "memo-board",
     name: "MemoBoard", nameKo: "메모 보드",
     type: "Windows app", typeKo: "Windows 앱",
-    version: "0.1.1", date: "2026-12-01",
+    version: "0.1.2", date: "2026-12-06",
     author: "Jinwook Lee", authorKo: "이진욱",
     desc: "A dashboard-style notepad for Windows. The whole window is divided into panes and each pane is a note, so everything stays in view at once.",
     descKo: "화면 전체를 칸으로 나눠 쓰는 Windows용 대시보드형 메모장입니다. 칸 하나가 메모 하나라서 모든 메모가 한눈에 보입니다.",
@@ -276,6 +276,8 @@ window.SOFTWARE = [
       "A colour for each pane, with simple formatting (bold, lists, dividers)",
       "Sits in the system tray: Ctrl+Shift+M shows or hides it from anywhere, and it can stay on top",
       "Saved on your own PC with a daily backup. No account and no login",
+      "Use the same notes on several PCs: move the notes folder into Dropbox or OneDrive",
+      "Export the whole board to one file, and import it on another PC",
       "Light and dark themes"
     ],
     featuresKo: [
@@ -283,6 +285,8 @@ window.SOFTWARE = [
       "칸별 색상과 간단한 서식(굵게, 목록, 구분선)",
       "시스템 트레이 상주: Ctrl+Shift+M으로 어디서든 열기/숨기기, 항상 위",
       "내 PC에만 저장하고 하루 한 번 백업. 계정과 로그인 없음",
+      "여러 PC에서 같은 메모: 저장 폴더를 Dropbox·OneDrive로 옮기기",
+      "보드 전체를 파일 하나로 내보내고, 다른 PC에서 가져오기",
       "밝게/어둡게 테마"
     ],
     message: "I made this because I wanted to use it myself. Use it as much as you like, and feel free to pass it on to others for free. If you see something to improve, just email me.",
@@ -290,7 +294,7 @@ window.SOFTWARE = [
     contact: "jinwook213@hnu.kr",
     req: "Windows 10 or 11 (64-bit) · The interface is in Korean",
     reqKo: "Windows 10 또는 11 (64비트) · 한국어 화면",
-    download: "assets/files/MemoBoard_0.1.1_x64-setup.exe",
+    download: "assets/files/MemoBoard_0.1.2_x64-setup.exe",
     downloadLabel: "Download for Windows", downloadLabelKo: "Windows용 내려받기",
     size: "1.3 MB",
     note: "The installer is not code-signed yet, so Windows may show a \"Windows protected your PC\" notice. Choose More info, then Run anyway.",
