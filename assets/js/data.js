@@ -33,6 +33,7 @@ window.MEMBERS = [
 
 /* ---------------- 뉴스 ---------------- */
 window.NEWS = [
+  { date: "2026.12", cat: "Paper", text: "Paper published in <i>Sustainability</i>: Hourly inflow forecasting benchmark for 13 Korean multipurpose dams — rainfall information mattered more than model complexity.", textKo: "<i>Sustainability</i> 논문 게재: 국내 다목적댐 13곳의 시간 단위 유입량 예측 비교 — 모델 복잡도보다 강우 정보가 더 중요했습니다." },
   { date: "2026", cat: "Patent", text: "Korean patent registered (No. 10-2989545): <i>System and method for distinguishing rainfall and snowfall using CCTV images</i>.", textKo: "국내 특허 등록 (제10-2989545호): <i>CCTV 영상을 이용한 강우와 강설 판별 시스템 및 방법</i>." },
   { date: "2026.06", cat: "Project", text: "New projects launched: UNESCO IHP ecohydrology demonstration-site guidelines, and core satellite image analysis technologies for disaster detection (Ministry of Education).", textKo: "신규 과제 착수: 유네스코 IHP 생태수문 시범지역 운영 지침 개발 연구, 재난 탐지를 위한 위성영상 분석 핵심기술 개발(교육부)." },
   { date: "2026.05", cat: "Award", text: "Best Paper Award at the 2026 Korea Water Resources Association Conference — <i>Flood detection using polarimetric decomposition and machine learning with ALOS-2 PolSAR</i>.", textKo: "2026 한국수자원학회 학술발표회 우수논문상 수상 — <i>ALOS-2 PolSAR 편파 분해와 머신러닝을 이용한 홍수 탐지</i>." },
@@ -65,6 +66,7 @@ window.PROJECTS = [
 */
 window.PUBS = [
   // ===== International Journals =====
+  { type: "intl", year: 2026, featured: true, authors: "Lee, J., & Kim, B.-R.*", title: "Effects of target formulation, model architecture, and rainfall information on hourly inflow forecasting for sustainable reservoir operation: a benchmark for 13 Korean multipurpose dams", venue: "Sustainability, 18(23), 12336", doi: "10.3390/su182312336" },
   { type: "intl", year: 2026, featured: true, authors: "Kim, S., Lee, J., Janizadeh, S., Bateni, S. M., Kim, D., Jun, C., Auligne, T., & Heggy, E.", title: "Enhancing flood mapping precision through C-band PolSAR decompositions and feature-optimized deep learning", venue: "Geoscience Frontiers, 102473", doi: "10.1016/j.gsf.2026.102473" },
   { type: "intl", year: 2026, authors: "Kivi, S. S., Lee, J., Bateni, S. M., Deenik, J., Jun, C., Kim, D., & Jamei, M.", title: "Unraveling the effects of univariate and multivariate signal decomposition techniques on daily reference evapotranspiration forecasting", venue: "Computers and Electronics in Agriculture, 112451", doi: "10.1016/j.compag.2026.112451" },
   { type: "intl", year: 2026, featured: true, authors: "Lee, J., Bateni, S. M., Kim, D., Jun, C., Babcock, R., & Azizi, S.", title: "An integrated data decomposition and feature selection–based hybrid machine learning framework for enhanced hourly wastewater inflow forecasting at a wastewater treatment plant in Oahu, Hawaii", venue: "Journal of Hydrology: Regional Studies, 67, 103877", doi: "10.1016/j.ejrh.2026.103877" },

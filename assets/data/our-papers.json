@@ -1,5 +1,42 @@
 [
   {
+    "id": "our-2026-lee-dam-inflow-benchmark",
+    "theme": "AI Forecasting",
+    "title": "Effects of target formulation, model architecture, and rainfall information on hourly inflow forecasting for sustainable reservoir operation: a benchmark for 13 Korean multipurpose dams",
+    "authors": "Lee, J., & Kim, B.-R.*",
+    "journal": "Sustainability",
+    "volume": "18(23)",
+    "pages": "12336",
+    "year": 2026,
+    "doi": "10.3390/su182312336",
+    "license": "CC BY 4.0",
+    "figure": {
+      "src": "assets/img/study/our-2026-lee-dam-inflow-benchmark.webp",
+      "caption": "Where the forecast skill came from: median NSE of the 13 dams at 3, 6, 12 and 24 h ahead. Switching to the residual target lifted short-lead skill, the alternative models (pooled LSTM, KAN, Chronos-2) stayed close to or below the reference LSTM, and giving the same LSTM the next 24 h of rainfall raised the 12 h NSE from 0.47 to 0.77.",
+      "credit": "Figure 10 from Lee & Kim (2026), Sustainability, CC BY 4.0."
+    },
+    "tldr": "In a fair, leakage-free benchmark of hourly inflow forecasts for 13 Korean multipurpose dams, how the target was set up and whether future rainfall was known mattered far more than which model was used; newer models (KAN, the Chronos-2 foundation model) did not beat a well-formulated LSTM.",
+    "background": "Dam operators decide releases during the flood season from forecasts of inflow 1–24 hours ahead, balancing downstream flood safety against keeping water for supply. Many studies report very high accuracy for deep learning and decomposition-hybrid models, but hourly inflow is so autocorrelated that simply repeating the current value (persistence) already scores an NSE of about 0.84–0.97 at 1–3 h. Some hybrids also decompose the whole record at once, quietly using future data. It was therefore unclear which design choices actually add skill in real operation.",
+    "approach": "The study used hourly K-water data from 2015 to 2025 for 13 multipurpose dams (catchments of 59 to 6648 km²), training on 2015–2021, validating on 2022 and testing on 2023–2025, which included record floods. The water-balance inflow was quality-checked and smoothed with a trailing 3 h mean, and every input was limited to what is known at the forecast time. Against a persistence benchmark, the authors compared LSTMs with a direct target (future inflow) or a residual target (change from now), one-model-per-lead-time versus one model for all 24 hours, a pooled 13-dam LSTM, a Kolmogorov–Arnold network (KAN), the zero-shot foundation model Chronos-2, and MVMD decomposition hybrids run either on the full series or in a rolling, leakage-free way. A perfect-rainfall scenario, with a matching control, measured the value of knowing the next 24 h of rain. Results were checked with five random seeds, 170 flood events and Holm-corrected statistical tests.",
+    "findings": [
+      "The residual target raised NSE at 1–6 h by 0.09–0.31 over the direct target and cut the 1 h peak error from 34% to 9%, but beat persistence only from 6 h onward.",
+      "Producing all 24 lead times with one model was about as accurate as separate models from 6 h, and trained in 24 s instead of 107 s per dam and seed.",
+      "The pooled LSTM, KAN and Chronos-2 did not outperform the residual LSTM; KAN and Chronos-2 were significantly worse at some lead times, although KAN had smaller peak errors at 12–24 h.",
+      "Full-series MVMD raised the 12 h NSE at Soyanggang Dam from 0.51 to 0.83, but this gain was not reproduced when the decomposition used only data up to the forecast time.",
+      "With perfect rainfall, the median NSE rose from 0.47 to 0.77 at 12 h and from 0.19 to 0.58 at 24 h, peak timing errors fell from 8 to 3 h, and the median flood warning lead time grew from 3.6 to 19.5 h; at two dams with floods far beyond the training record, 24 h forecasts became unstable."
+    ],
+    "relevance": "For agencies such as K-water, the message is practical: effort is better spent coupling inflow models with good rainfall forecasts than chasing more complex architectures. Earlier, more reliable warnings give operators room to release water before a flood without wasting supply afterwards, which supports both flood safety and water security. For students, the paper shows how to test forecasting models fairly: compare against persistence, avoid future data in preprocessing and decomposition, and report flood peaks, not only a single NSE.",
+    "keywords": [
+      "reservoir inflow",
+      "LSTM",
+      "residual learning",
+      "persistence benchmark",
+      "information leakage",
+      "rainfall forecast"
+    ],
+    "source": "full text"
+  },
+  {
     "id": "our-2026-kim-polsar-flood",
     "theme": "Earth Observation",
     "title": "Enhancing flood mapping precision through C-band PolSAR decompositions and feature-optimized deep learning",
