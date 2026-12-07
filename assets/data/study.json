@@ -1,5 +1,42 @@
 [
   {
+    "id": "2026-12-08",
+    "date": "2026-12-08",
+    "theme": "Earth Observation",
+    "title": "Evaluation of sub-daily precipitation variability and its diurnal characteristics in satellite and reanalysis datasets against ground-based observations",
+    "authors": "Choi, G., Seo, E., Dirmeyer, P. A.",
+    "journal": "Hydrology and Earth System Sciences",
+    "volume": "30",
+    "pages": "6927-6961",
+    "year": 2026,
+    "doi": "10.5194/hess-30-6927-2026",
+    "license": "CC BY 4.0",
+    "figure": {
+      "src": "assets/img/study/2026-12-08.webp",
+      "caption": "Top row: on each clock-like dial the direction gives the local time of the daily summer rainfall peak and the distance from the centre gives its strength, for ground observations (black), satellite products (blue) and reanalyses (red), averaged over all evaluated land, the contiguous US, Europe and East Asia. Bottom row: how well each product reproduces the observed spatial pattern of peak timing (green) and peak strength (red).",
+      "credit": "Figure 10 from Choi et al. (2026), Hydrology and Earth System Sciences, CC BY 4.0."
+    },
+    "tldr": "Checked against 6824 ground records, every major satellite and reanalysis rainfall product smooths out the within-day ups and downs of summer rain, and reanalyses also make the afternoon rain peak 3–6 hours too early while satellites are 1–2 hours late.",
+    "background": "Summer rain over land often follows a daily rhythm, building through the afternoon and peaking towards evening, and much of the damage from heavy rain depends on how it is distributed within the day rather than on the daily total. Because rain gauges are sparse in most of the world, hydrologists rely on satellite estimates and reanalyses (weather-model reconstructions of the past) for sub-daily rainfall. Earlier evaluations mostly looked at daily or monthly totals, so it has been less clear how well these products capture the hour-to-hour behaviour, and why they fail when they do.",
+    "approach": "The authors compared five satellite products (IMERG, TMPA, CMORPH, GSMaP and MSWEP) and four reanalyses (ERA5, JRA-3Q, MERRA-2 and the regional NARR) with 6824 ground records over Northern Hemisphere land — 6071 stations in North America, Europe and East Asia, including Korean stations, plus 753 station-based grid cells over China — keeping only inland sites with at least three complete summers. All data were put on a common 0.5° × 0.625° grid as 3-hourly totals for June–August rainy days. A high-pass filter separated variability shorter than about a day from slower variability, and the sub-daily part was further split into a regular, repeating daily cycle (described by harmonics) and an irregular remainder. The timing and strength of the daily peak were then compared, and an atmospheric moisture budget, together with two detailed case studies in the United States, was used to explain the errors.",
+    "findings": [
+      "In the ground observations, sub-daily fluctuations account for 65.6 % of the total rainfall variance, and about 98 % of that is irregular rather than a repeating daily cycle. Every product underestimates the sub-daily share; for reanalyses it is only 45.2 % (ERA5), 40.4 % (JRA-3Q) and 36.0 % (MERRA-2).",
+      "Observed rainfall peaks at about 17:00 local time. Satellite products are typically 1–2 hours late, which the authors link to sensors seeing the ice in spreading storm anvils rather than the rain itself, while reanalyses peak 3–6 hours early (ERA5 about 14:00, MERRA-2 about 12:00) because their convection schemes trigger too soon.",
+      "CMORPH is the satellite product closest to the observations, and JRA-3Q (peak about 16:00) is the closest global reanalysis; NARR does best over North America because it assimilates precipitation observations directly.",
+      "Errors grow where rain is fed by moisture flowing in from elsewhere rather than by local evaporation: there the satellite reference peaks between 21:00 and midnight, and the reanalyses are 6 hours (JRA-3Q) to 9 hours (ERA5, MERRA-2) off.",
+      "The share of variability occurring within the day differs by region in the observations — roughly 70–80 % over the contiguous US, 50–60 % over Europe and 30–50 % over East Asia. The study covers only Northern Hemisphere land in summer, so other seasons and regions remain untested."
+    ],
+    "relevance": "Flash floods, urban inundation and landslides are driven by how much rain falls in a few hours, not by the daily total, so a rainfall dataset that is right on average but wrong about the timing and burstiness of rain can badly mislead a flood model or a design-storm study. This paper is a useful warning for anyone who uses ERA5, IMERG or similar products as if they were hourly rain gauges: they tend to make rain too gentle and, for reanalyses, too early in the day. For Korea, where summer monsoon and typhoon rain often arrives in short, intense and frequently night-time bursts carried in by moist air from the sea, the finding that errors are largest in exactly such moisture-inflow situations is worth remembering, especially for small or ungauged basins where gridded products are the only option. The practical lesson is to check sub-daily behaviour against local gauges before trusting a global product, and to choose the product for the task — the study's results favour CMORPH among satellites and JRA-3Q among global reanalyses for timing.",
+    "keywords": [
+      "diurnal cycle",
+      "sub-daily precipitation",
+      "satellite precipitation",
+      "reanalysis",
+      "ERA5",
+      "CMORPH"
+    ]
+  },
+  {
     "id": "2026-12-06",
     "date": "2026-12-06",
     "theme": "Vision & Sensing",
