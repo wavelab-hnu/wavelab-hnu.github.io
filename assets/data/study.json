@@ -1,5 +1,42 @@
 [
   {
+    "id": "2026-12-09",
+    "date": "2026-12-09",
+    "theme": "Hydrology",
+    "title": "Evolution of flood generating processes under climate change in France",
+    "authors": "Tramblay, Y., Thirel, G., Strohmenger, L., Evin, G., Corre, L., Heraut, L., Sauquet, E.",
+    "journal": "Hydrology and Earth System Sciences",
+    "volume": "29",
+    "pages": "7023-7039",
+    "year": 2025,
+    "doi": "10.5194/hess-29-7023-2025",
+    "license": "CC BY 4.0",
+    "figure": {
+      "src": "assets/img/study/2026-12-09.webp",
+      "caption": "Share of annual maximum floods produced by each of five mechanisms at every simulated river point in France for 1975–2005 (darker = larger share); the national average is given in each panel title. Floods on already saturated soil dominate most of the country, snow-related floods are confined to the mountains and the east, and rain-driven floods are most common in the south.",
+      "credit": "Figure 4 from Tramblay et al. (2025), Hydrology and Earth System Sciences, CC BY 4.0."
+    },
+    "tldr": "Simulating more than 10 million floods in 3727 French basins shows that climate change alters not only how big floods are but what causes them — fewer snowmelt floods, more saturated-soil floods in the northeast and more intense-rain floods in the Mediterranean south — and that changes in soil wetness matter as much as changes in heavy rain.",
+    "background": "Heavier rainfall in a warmer climate does not automatically mean bigger river floods, and observed flood trends differ strongly from region to region. One reason is that floods have different causes: melting snow, rain falling on soil that is already saturated, or rain so intense that the ground cannot absorb it. If the mix of these causes shifts, flood trends can go up, down or nowhere even where rainfall extremes increase, so knowing which process produces floods is essential for interpreting projections.",
+    "approach": "The authors ran the semi-distributed GRSD rainfall–runoff model (GR4J with the CemaNeige snow routine) at 3727 river points across mainland France, calibrated against 611 near-natural gauging stations. It was driven by 22 bias-corrected Euro-CORDEX climate projections (11 global–regional model pairs, each under RCP4.5 and RCP8.5) for 1975–2100. The largest daily flow of each hydrological year was taken as the flood, and a decision tree assigned each event to one of five classes — snowmelt, rain and snowmelt, soil water excess, short rain or long rain — using the snowmelt amount, the soil wetness before the event (compared with a basin-specific threshold) and how concentrated the rainfall was. Trends in the 2-year and 20-year floods were estimated by quantile regression over 1976–2099, agreement among models was measured, and basins were grouped by clustering their trends.",
+    "findings": [
+      "In the 1975–2005 reference period, floods on saturated soil (soil water excess) make up about 54 % of all annual floods in France, long-rain floods about 26 %, short intense-rain floods about 9 %, and snow-related floods about 10 % (3 % snowmelt, 7 % rain and snowmelt).",
+      "Flood magnitudes increase mainly in northern France, but the climate models seldom agree strongly — convergence rarely exceeds 60 %. Where trends are significant, the median change is larger for the rare 20-year flood (+28 % under RCP4.5, +34 % under RCP8.5) than for the 2-year flood (+20 % and +27 %).",
+      "Snowmelt-related floods become less frequent and smaller in the Alps, the Pyrenees and the east. Saturated-soil floods gain importance in the northeast, while in the Mediterranean south they lose ground to floods caused by short or long rain falling on drier soil.",
+      "Four regional patterns emerge: Mountain and Mediterranean basins show no trend or declining floods, whereas Atlantic (northwest) and Continental (northeast) basins show rising floods; the rarest rain-driven floods grow larger.",
+      "Across all regions, trends in soil moisture before the flood explain flood trends at least as well as trends in the maximum rainfall, and more so for 2-year than for 20-year floods. The study uses daily data and natural flow only, so it does not cover flash floods, dams or land-use change."
+    ],
+    "relevance": "It is tempting to assume that more extreme rain means more flooding everywhere, but this study shows why that shortcut fails: the same rainfall produces a very different flood depending on whether the ground is wet or dry and whether snow is involved. For engineers and water managers, the message is that design floods and warning systems should account for changing soil wetness and snow, not only for rainfall intensity, and that the rarest floods may change more than ordinary ones. This is relevant for Korea, where summer monsoon and typhoon rain often falls on soil already wetted by earlier storms, where springs are becoming drier, and where snowmelt plays a role in mountain catchments. Students can also take away a simple, reusable idea — classify each flood by its cause before analysing trends — and a reminder that when climate models disagree, the honest answer includes that uncertainty.",
+    "keywords": [
+      "flood generating processes",
+      "climate change",
+      "soil moisture",
+      "snowmelt",
+      "Euro-CORDEX",
+      "France"
+    ]
+  },
+  {
     "id": "2026-12-08",
     "date": "2026-12-08",
     "theme": "Earth Observation",
