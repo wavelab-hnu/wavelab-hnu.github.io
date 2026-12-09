@@ -330,6 +330,8 @@ a.card:hover .more, a.card:focus-visible .more { opacity: 1; transform: none; }
   display: inline-block; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
   color: var(--navy-2); background: var(--teal-light); padding: 2px 8px; border-radius: 6px; margin-right: 8px;
 }
+.news-link { color: var(--teal); font-weight: 600; white-space: nowrap; }
+.news-link:hover { text-decoration: underline; }
 @media (max-width: 560px) { .news-item { grid-template-columns: 1fr; gap: 4px; } }
 
 /* ---------- Publications ---------- */
