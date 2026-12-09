@@ -182,7 +182,7 @@
         [c("intl"), t("International journal papers", "국제학술지 논문")],
         [c("kr"), t("Korean journal papers", "국내학술지 논문")],
         [c("conf"), t("International conference talks", "국제학술대회 발표")],
-        [c("patent"), t("Registered patents", "등록 특허")]
+        [window.PUBS.filter((p) => p.type === "patent" && p.status !== "filed").length, t("Registered patents", "등록 특허")]
       ];
       el.innerHTML = data.map(([n, l]) => `<div class="stat card"><strong>${n}</strong><span>${l}</span></div>`).join("");
     },
