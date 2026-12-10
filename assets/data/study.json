@@ -1,5 +1,42 @@
 [
   {
+    "id": "2026-12-10",
+    "date": "2026-12-10",
+    "theme": "AI Forecasting",
+    "title": "An explainable deep learning model based on hydrological principles for flood simulation and forecasting",
+    "authors": "Xiang, X., Guo, S., Li, C., Wang, Y.",
+    "journal": "Hydrology and Earth System Sciences",
+    "volume": "29",
+    "pages": "7217-7239",
+    "year": 2025,
+    "doi": "10.5194/hess-29-7217-2025",
+    "license": "CC BY 4.0",
+    "figure": {
+      "src": "assets/img/study/2026-12-10.webp",
+      "caption": "Structure of the explainable deep learning (EDL) model. (a) A recurrent layer whose step function is the Xinanjiang rainfall–runoff model turns observed rainfall and evaporation into evapotranspiration, soil-water storages and discharge at every time step; (b) these physical variables are normalised together with the inputs and (c) passed to an LSTM layer, which (d) produces the final flood hydrograph.",
+      "credit": "Figure 4 from Xiang et al. (2025), Hydrology and Earth System Sciences, CC BY 4.0."
+    },
+    "tldr": "Writing the equations of a classic conceptual rainfall–runoff model (Xinanjiang) directly into a recurrent neural-network layer and training it together with an LSTM gave more accurate flood hydrographs in two Chinese reservoir basins than the conceptual model, a plain LSTM, or an LSTM used only as a post-processor.",
+    "background": "Conceptual hydrological models such as the Xinanjiang (XAJ) model describe how rain becomes runoff with understandable equations, but they struggle with strongly nonlinear flood behaviour. LSTM networks fit the data well, yet they have no built-in water physics and their internal states are hard to interpret. A common compromise is to let an LSTM correct the output of a calibrated hydrological model, but then the two parts are tuned separately and the combination is rarely the best possible. The authors ask whether a fairly complex hydrological model can instead be placed inside the network itself.",
+    "approach": "The study rewrites the XAJ runoff-generation and routing equations (three-layer soil moisture, free-water storage, interflow and groundwater reservoirs, Nash unit-hydrograph channel routing) as the step function of a recurrent layer called XAJRNN, so the XAJ parameters are learned by gradient descent like network weights. The layer's physically meaningful outputs — actual evapotranspiration, soil-water storages and discharge — are joined with the rainfall and evaporation inputs, normalised and fed to an LSTM; both parts are trained at once with NSE as the loss. It was tested on reservoir inflows in the Lushui River basin (about 3,950 km², 3-hourly data, 2012–2019) and the Qingjiang River basin above Shuibuya Reservoir (about 10,860 km², 6-hourly data, 2012–2020), using flood-season data with 2012–2016 for training and the later years for testing. The EDL model was compared with the XAJ model calibrated by a genetic algorithm, a plain LSTM, and an XAJ-LSTM post-processing model, both over the whole series and for four large flood events per basin.",
+    "findings": [
+      "In the Lushui basin test period the EDL model reached NSE 0.98 with an RMSE of 43.71 m³/s, ahead of the LSTM (NSE 0.96, RMSE 54.27 m³/s), XAJ-LSTM (NSE 0.92, RMSE 73.54 m³/s) and XAJ (NSE 0.90, RMSE 89.60 m³/s).",
+      "In the larger and more complex Qingjiang basin the advantage was not uniform: the EDL test NSE was 0.92 and its RMSE (167.94 m³/s) was far below XAJ (231.17 m³/s) and XAJ-LSTM (227.62 m³/s), but the plain LSTM had a slightly lower RMSE (155.71 m³/s).",
+      "The physics-based XAJRNN layer on its own already matched or slightly improved on the calibrated XAJ model (test NSE 0.90 in Lushui and 0.86 in Qingjiang), but it stayed below the full EDL model, showing that the LSTM part adds real skill.",
+      "For the four Lushui flood events the EDL model's NSE was 0.97–0.99 and the simulated peak arrived at the observed time step in every event, compared with NSE 0.65–0.93 for XAJ and 0.91–0.97 for the LSTM.",
+      "All models underestimated the largest peaks, and performance dropped for a July 2020 Qingjiang flood; the authors point to area-averaged rainfall hiding where the storm centre was, reservoir releases that the model does not represent, and few very high flows in the training years."
+    ],
+    "relevance": "Flood forecasters and reservoir operators need models that are both accurate and trustworthy, and a network whose internal states are soil moisture and runoff components is easier to check and explain than a black box. The idea is general: any well-known conceptual model, including the tank and storage-function models long used in Korea, could be embedded in a network in the same way, which is attractive for dam inflow forecasting during the monsoon and typhoon season. The paper is also an honest reminder of the limits — the model was trained separately for each basin, tested on only two basins, and still missed the highest peaks — so readers should see it as a promising design rather than a finished operational tool. For students, it is a clear worked example of how physics and deep learning can be trained together instead of one merely correcting the other.",
+    "keywords": [
+      "physics-embedded deep learning",
+      "Xinanjiang model",
+      "LSTM",
+      "flood simulation",
+      "explainable AI",
+      "reservoir inflow"
+    ]
+  },
+  {
     "id": "2026-12-09",
     "date": "2026-12-09",
     "theme": "Hydrology",
