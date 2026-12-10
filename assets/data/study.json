@@ -1,5 +1,42 @@
 [
   {
+    "id": "2026-12-11",
+    "date": "2026-12-11",
+    "theme": "Vision & Sensing",
+    "title": "Community-scale urban flood monitoring through fusion of time-lapse imagery, terrestrial lidar, and remote sensing data",
+    "authors": "Dale, J. E., Dorosin, S., Constantine, J. A., Masteller, C. C.",
+    "journal": "Hydrology and Earth System Sciences",
+    "volume": "30",
+    "pages": "2183-2206",
+    "year": 2026,
+    "doi": "10.5194/hess-30-2183-2026",
+    "license": "CC BY 4.0",
+    "figure": {
+      "src": "assets/img/study/2026-12-11.webp",
+      "caption": "Workflow for turning a trail-camera photo into a flood map at Site B. Water pixels are segmented in the flood image (a, d), while matching features in a dry image and the lidar point cloud (b, c) give the camera pose so that lidar points can be projected into the picture (e). The lidar points falling on water give the visible flooded area (f), the elevations along its edge give the water surface elevation (g), and a flood-fill on the terrain model spreads that level into a full extent and depth map (h).",
+      "credit": "Figure 2 from Dale et al. (2026), Hydrology and Earth System Sciences, CC BY 4.0."
+    },
+    "tldr": "Cheap trail cameras taking a picture every 30 minutes, combined with a one-time lidar scan of the street, can measure neighbourhood flood water levels to within a few centimetres and map where the water spreads — without installing any water-level gauge.",
+    "background": "Small, frequent street floods rarely make the news, but added up over the years they cause a lot of damage and disruption, and they often happen outside officially mapped flood zones. Because these floods are shallow, local and short-lived, river gauges and satellites usually miss them, so communities have little evidence to show how often and how deeply they flood. Cameras are an inexpensive way to watch a street, but a photo by itself does not give a water level in metres. This study asks how far ordinary cameras can go when their images are tied to accurate 3D terrain data.",
+    "approach": "The authors work in Cahokia Heights, Illinois (USA), a low-lying community on the Mississippi floodplain with chronic rain-driven flooding and no formal flood monitoring. They use two consumer trail cameras about 190 m apart that record every 30 minutes, and segment the water in each image with the pre-trained Segment Anything 2 model guided by a few manual point prompts. A handheld terrestrial lidar scan of each site is linked to the images by estimating the camera pose from matched static features such as rooftops and utility poles, so every flooded pixel can be given a real-world elevation; the 90th and 95th percentiles of the water-edge elevations are taken as the water surface elevation. That level is then spread over a 0.5 m terrain model from aerial lidar with a flood-fill algorithm to obtain extent and depth beyond the camera view. Two 2024 events are analysed — a moderate one (12 mm of rain in 8 h) and a severe one (82 mm in 11 h) — and the results are compared with a 2D HEC-RAS rain-on-grid model that was only qualitatively calibrated.",
+    "findings": [
+      "The water masks were accurate without any site-specific training: mean intersection-over-union against manual labels was 90–93% for both cameras and both events.",
+      "In the severe event the two independent cameras gave almost the same water level — a median difference under 3 cm and a peak difference under 2 cm — showing that the streets had become one connected pool.",
+      "In the moderate event the two sites disagreed more (median difference under 10 cm, peak under 16 cm), which the authors read as two separate, unconnected patches of water rather than as measurement error.",
+      "Agreement between the camera-derived and modelled peak flood extent was above 90% within the cameras' field of view for the severe event, but only 21–42% for the moderate event, where the model predicted a smaller flood than the cameras saw.",
+      "Flood extent is very sensitive to small level changes near the point where low areas connect: in the flood-fill, a 2 cm rise in water level (125.99 m to 126.01 m) increased the flooded area by 390% at one site and 270% at the other."
+    ],
+    "relevance": "Many flood losses come not from big rivers but from streets, underpasses and low-lying neighbourhoods that fill with rainwater, and these places almost never have a gauge. This paper shows that a camera costing far less than a conventional station, plus good terrain data, can produce the centimetre-level water-level records that engineers need to check drainage designs and urban flood models. That is relevant to Korea, where intense monsoon and typhoon downpours repeatedly flood semi-basement homes, roads and underpasses, and where dense CCTV networks and national lidar terrain data already exist. Readers should also note the limits the authors report: the method needs daylight or street lighting and manual prompts, the flood-fill ignores drains and flow resistance so it can overstate how far water spreads in small events, and raw images were kept private to protect residents.",
+    "keywords": [
+      "urban flooding",
+      "time-lapse cameras",
+      "Segment Anything",
+      "terrestrial lidar",
+      "water surface elevation",
+      "HEC-RAS"
+    ]
+  },
+  {
     "id": "2026-12-10",
     "date": "2026-12-10",
     "theme": "AI Forecasting",
