@@ -1,5 +1,42 @@
 [
   {
+    "id": "2026-12-12",
+    "date": "2026-12-12",
+    "theme": "Earth Observation",
+    "title": "Soil moisture product consistency for operational drought monitoring in Europe",
+    "authors": "Gaona, J., Bavera, D., Fioravanti, G., Hahn, S., Stradiotti, P., Filippucci, P., Camici, S., Ciabatta, L., Mosaffa, H., Puca, S., Roberto, N., Brocca, L.",
+    "journal": "Hydrology and Earth System Sciences",
+    "volume": "29",
+    "pages": "3865-3888",
+    "year": 2025,
+    "doi": "10.5194/hess-29-3865-2025",
+    "license": "CC BY 4.0",
+    "figure": {
+      "src": "assets/img/study/2026-12-12.webp",
+      "caption": "Which soil moisture product scores best in the triple collocation analysis at each location in Europe: (a) with the older active product H120, (b) with the updated H121, and (c) where the best product changed between the two. Blue is the active radar product (H SAF ASCAT), green the passive product (ESA CCI passive) and red the model-based EDO product.",
+      "credit": "Figure 6 from Gaona et al. (2025), Hydrology and Earth System Sciences, CC BY 4.0."
+    },
+    "tldr": "No single soil moisture product is the most reliable everywhere in Europe, but blending active radar, passive microwave and model-based estimates gives a steadier picture for drought monitoring than any one of them alone.",
+    "background": "Drought early-warning systems need soil moisture maps that are updated often and can be trusted everywhere, yet ground stations are far too sparse for that. Operational services therefore rely on satellite retrievals and hydrological models, and each of these has known weak spots such as snow, dense forest, rough terrain or very dry soils. If the products disagree, or drift slowly over time for technical reasons, a drought signal or a long-term 'drying trend' may be an artefact of the product rather than something real.",
+    "approach": "The authors compared three kinds of soil moisture data over Europe and the surrounding Mediterranean for 2007–2022: the active radar products from H SAF ASCAT (an older version, H120, and an updated one, H121), the passive microwave subset of ESA CCI (CCIp), and the model-based product of the European Drought Observatory (EDO, from the LISFLOOD model). All data were put on the 5 km EDO grid at a 10-day time step. Agreement was measured with pairwise Pearson correlation and with triple collocation analysis (TCA), which estimates each product's quality from three independent data sets without needing a 'true' reference. They then built two merged products, weighting each input by its TCA score after matching their statistical distributions, and checked everything against in-situ stations of the International Soil Moisture Network (ISMN). Finally, they tested monthly anomalies for trends with the Mann–Kendall test.",
+    "findings": [
+      "The products agree well over western Europe (correlations above 0.7 over much of the British Isles, Benelux, western Germany and France) but poorly (below 0.4) in continental central and north-eastern Europe, especially where the model-based EDO is involved.",
+      "In the TCA, the updated radar product H121 exceeds the 'sufficient' score of 0.6 over more than 65 % of Europe, compared with 60 % for CCIp and 52 % for EDO; EDO scores very low (0–0.3) in snow-affected climates during winter.",
+      "H121 is the best-scoring product over 58 % of the area, mainly in the continental east, while the passive CCIp leads in the oceanic west and EDO remains best in rough, arid, swampy or coastal areas where satellites struggle.",
+      "Against ISMN stations, both merged products (median/mean correlation 0.54/0.56 with all three inputs, 0.53/0.55 with only H121 and EDO) outperform the individual satellite products; only EDO scores higher, which the authors link partly to the limited number and location of station networks.",
+      "Trends look more like product artefacts than climate signals: the older H120 shows significant trends over 66 % of the area (mostly wetting) and EDO over 65 % (mostly drying), while H121 shows them over only 22 %, and fewer than 8 % of the area has soil moisture trends consistent with precipitation and evaporation trends from ERA5-Land."
+    ],
+    "relevance": "Drought maps shown in the news or used by water managers are only as good as the soil moisture data behind them, and this study shows that different trustworthy-looking products can tell different stories in snowy, mountainous or very dry regions. The practical lesson is to combine independent sources and to be careful before reading a slow 'drying' or 'wetting' trend in a single product as evidence of climate change. This matters for Korea too, where mountainous terrain, forest cover and winter snow or frozen soil complicate satellite soil moisture, and where dry springs make reliable drought monitoring important for agriculture and water supply. For students, it is a clear example of how triple collocation lets us judge data quality when ground truth is scarce.",
+    "keywords": [
+      "soil moisture",
+      "drought monitoring",
+      "triple collocation",
+      "ASCAT",
+      "ESA CCI",
+      "data merging"
+    ]
+  },
+  {
     "id": "2026-12-11",
     "date": "2026-12-11",
     "theme": "Vision & Sensing",
