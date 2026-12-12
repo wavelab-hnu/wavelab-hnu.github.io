@@ -55,11 +55,21 @@ Goal: add **one** paper note per day to the Study tab of the WAVE Lab site
      "approach": "<3–5 sentences: data, study area, methods>",
      "findings": ["<3–5 bullet points with concrete results>"],
      "relevance": "<2–4 sentences, shown as \"Why it matters to us\": why this matters to a broad audience — students, researchers, engineers, water managers and the public. Connect it to everyday life and society (floods, droughts, water supply, safety, climate change), Korea's situation where it fits (monsoon, typhoons, dry springs, small/ungauged basins), and what readers can take from it. Do not write it only about our lab.>",
-     "keywords": ["3–6 short keywords"]
+     "keywords": ["3–6 short keywords"],
+     "titleKo": "...", "tldrKo": "...", "backgroundKo": "...", "approachKo": "...",
+     "findingsKo": ["..."], "relevanceKo": "...", "keywordsKo": ["..."]
    }
    ```
-   Language: **English**, clear and friendly for students; no hype.
-8. **Validate:** `python tools/study_tool.py check` must report `0 problems`.
+   and inside `figure` also `"captionKo": "..."`.
+   Language: write the **English** first, clear and friendly for students; no hype. Then add the **Korean** version
+   of every text field as its `<field>Ko` twin (the site has an EN | 한국어 switch and shows these in Korean):
+   - Natural Korean for students and engineers in polite written style ("~합니다/~입니다"); a faithful Korean title in `titleKo`.
+   - Same meaning, nothing added or dropped; every number, unit, place, dataset and model name exactly as in the English.
+   - `findingsKo` / `keywordsKo` have the same number of items in the same order as `findings` / `keywords`.
+   - Use the site's Korean hydrology terms (the `terms` pairs in `assets/data/basics.json`, e.g. 유역, 유출, 첨두유량, 증발산);
+     acronyms stay as they are (SAR, ERA5, LSTM); add the English in parentheses the first time when it helps.
+   - Journal, authors, DOI and the figure `credit` are not translated.
+8. **Validate:** `python tools/study_tool.py check` must report `0 problems` (it also checks that every Korean field is there).
 9. **Publish:** `git add assets/data/study.json assets/img/study/<id>.webp; git commit -q -m "Study: <short paper title>"; if ($?) { git push -q }`
    Then after ~45 s confirm the build: `gh api repos/wavelab-hnu/wavelab-hnu.github.io/pages/builds/latest --jq ".status, .commit"`.
 10. **Report** in one short message (Korean): paper title, journal/year, DOI, theme, and the link `https://wavelab-hnu.github.io/study.html#<id>`.

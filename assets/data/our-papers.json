@@ -13,7 +13,8 @@
     "figure": {
       "src": "assets/img/study/our-2026-lee-dam-inflow-benchmark.webp",
       "caption": "Where the forecast skill came from: median NSE of the 13 dams at 3, 6, 12 and 24 h ahead. Switching to the residual target lifted short-lead skill, the alternative models (pooled LSTM, KAN, Chronos-2) stayed close to or below the reference LSTM, and giving the same LSTM the next 24 h of rainfall raised the 12 h NSE from 0.47 to 0.77.",
-      "credit": "Figure 10 from Lee & Kim (2026), Sustainability, CC BY 4.0."
+      "credit": "Figure 10 from Lee & Kim (2026), Sustainability, CC BY 4.0.",
+      "captionKo": "예측 성능은 어디에서 왔는가: 3, 6, 12, 24시간 선행 예측에서 13개 댐의 NSE 중앙값입니다. 잔차 목표변수로 바꾸자 짧은 선행시간의 성능이 높아졌고, 대안 모델(통합 LSTM, KAN, Chronos-2)은 기준 LSTM과 비슷하거나 그보다 낮았으며, 같은 LSTM에 향후 24시간 강우를 제공하자 12시간 NSE가 0.47에서 0.77로 올랐습니다."
     },
     "tldr": "In a fair, leakage-free benchmark of hourly inflow forecasts for 13 Korean multipurpose dams, how the target was set up and whether future rainfall was known mattered far more than which model was used; newer models (KAN, the Chronos-2 foundation model) did not beat a well-formulated LSTM.",
     "background": "Dam operators decide releases during the flood season from forecasts of inflow 1–24 hours ahead, balancing downstream flood safety against keeping water for supply. Many studies report very high accuracy for deep learning and decomposition-hybrid models, but hourly inflow is so autocorrelated that simply repeating the current value (persistence) already scores an NSE of about 0.84–0.97 at 1–3 h. Some hybrids also decompose the whole record at once, quietly using future data. It was therefore unclear which design choices actually add skill in real operation.",
@@ -34,7 +35,27 @@
       "information leakage",
       "rainfall forecast"
     ],
-    "source": "full text"
+    "source": "full text",
+    "titleKo": "지속가능한 저수지 운영을 위한 시간 단위 유입량 예측에서 목표변수 설정, 모델 구조, 강우 정보의 영향: 국내 다목적댐 13곳에 대한 벤치마크",
+    "tldrKo": "다목적댐 13곳의 시간 단위 유입량 예측을 정보 누출 없이 공정하게 비교한 벤치마크에서, 어떤 모델을 쓰느냐보다 목표변수를 어떻게 설정하느냐와 미래 강우를 알고 있느냐가 훨씬 더 중요했습니다. 새로운 모델(KAN, 파운데이션 모델 Chronos-2)은 잘 설계된 LSTM을 넘어서지 못했습니다.",
+    "backgroundKo": "댐 운영자는 홍수기에 1–24시간 앞의 유입량 예측을 바탕으로 방류량을 결정하며, 하류의 홍수 안전과 용수 공급을 위한 저수 사이에서 균형을 잡아야 합니다. 많은 연구가 딥러닝 모델과 분해 기반 하이브리드 모델의 매우 높은 정확도를 보고하지만, 시간 단위 유입량은 자기상관이 매우 강해서 현재 값을 그대로 반복하는 방법(지속성, persistence)만으로도 1–3시간에서 NSE 약 0.84–0.97을 얻습니다. 또한 일부 하이브리드 모델은 전체 기록을 한꺼번에 분해하여 미래 자료를 은연중에 사용합니다. 따라서 실제 운영에서 어떤 설계 선택이 실질적으로 예측 성능을 높이는지 분명하지 않았습니다.",
+    "approachKo": "이 연구는 다목적댐 13곳(유역면적 59–6648 km²)의 2015–2025년 한국수자원공사(K-water) 시간 단위 자료를 사용하였으며, 2015–2021년으로 학습하고 2022년으로 검증하였으며, 기록적인 홍수가 포함된 2023–2025년으로 시험하였습니다. 물수지 기반 유입량은 품질 검사를 거쳐 직전 3시간 이동평균으로 평활화하였고, 모든 입력은 예측 시점에 알 수 있는 정보로 제한하였습니다. 저자들은 지속성 기준 모델과 대비하여, 직접 목표변수(미래 유입량) 또는 잔차 목표변수(현재로부터의 변화량)를 쓰는 LSTM, 선행시간별 개별 모델과 24시간 전체를 하나로 예측하는 모델, 13개 댐을 통합 학습한 LSTM, 콜모고로프–아르놀트 네트워크(KAN), 제로샷 파운데이션 모델 Chronos-2, 그리고 전체 시계열에 적용하거나 정보 누출 없이 이동(rolling) 방식으로 적용한 MVMD 분해 하이브리드 모델을 비교하였습니다. 완벽한 강우 시나리오와 이에 대응하는 대조 실험을 통해 향후 24시간 강우를 아는 것의 가치를 측정하였습니다. 결과는 다섯 개의 난수 시드, 170개 홍수 사상, Holm 보정 통계 검정으로 확인하였습니다.",
+    "relevanceKo": "한국수자원공사(K-water)와 같은 기관에 주는 메시지는 실용적입니다. 더 복잡한 모델 구조를 좇기보다 유입량 모델을 좋은 강우 예보와 결합하는 데 노력을 들이는 편이 낫다는 것입니다. 더 이르고 신뢰할 수 있는 경보는 운영자가 홍수 전에 미리 방류하면서도 이후 용수를 낭비하지 않을 여유를 주므로, 홍수 안전과 물 안보를 함께 뒷받침합니다. 학생들에게 이 논문은 예측 모델을 공정하게 평가하는 방법을 보여 줍니다. 지속성 모델과 비교하고, 전처리와 분해 과정에서 미래 자료를 쓰지 않으며, 단일 NSE만이 아니라 홍수 첨두도 함께 보고해야 합니다.",
+    "findingsKo": [
+      "잔차 목표변수는 직접 목표변수에 비해 1–6시간에서 NSE를 0.09–0.31 높였고 1시간 첨두 오차를 34%에서 9%로 줄였지만, 지속성 모델을 앞선 것은 6시간 이후부터였습니다.",
+      "하나의 모델로 24개 선행시간을 모두 산출하는 방식은 6시간부터 개별 모델과 거의 같은 정확도를 보였고, 댐·시드당 학습 시간은 107초 대신 24초였습니다.",
+      "통합 LSTM, KAN, Chronos-2는 잔차 LSTM보다 우수하지 않았습니다. KAN과 Chronos-2는 일부 선행시간에서 유의하게 낮은 성능을 보였으나, KAN은 12–24시간에서 첨두 오차가 더 작았습니다.",
+      "전체 시계열에 MVMD를 적용하면 소양강댐의 12시간 NSE가 0.51에서 0.83으로 올랐지만, 예측 시점까지의 자료만으로 분해했을 때는 이 향상이 재현되지 않았습니다.",
+      "완벽한 강우 정보를 주면 NSE 중앙값이 12시간에서 0.47에서 0.77로, 24시간에서 0.19에서 0.58로 올랐고, 첨두 시각 오차는 8시간에서 3시간으로 줄었으며, 홍수 경보 선행시간 중앙값은 3.6시간에서 19.5시간으로 늘었습니다. 다만 학습 기록을 크게 넘는 홍수가 발생한 두 댐에서는 24시간 예측이 불안정해졌습니다."
+    ],
+    "keywordsKo": [
+      "저수지 유입량",
+      "LSTM",
+      "잔차 학습",
+      "지속성 기준 모델",
+      "정보 누출",
+      "강우 예보"
+    ]
   },
   {
     "id": "our-2026-kim-polsar-flood",
@@ -50,7 +71,8 @@
     "figure": {
       "src": "assets/img/study/our-2026-kim-polsar-flood.webp",
       "caption": "The five-stage workflow: Sentinel-1 and RADARSAT-2 radar images are decomposed into scattering features, redundant features are filtered out (VIF, plus GSA for RADARSAT-2), flood and non-flood samples are drawn from optical imagery, and two deep learning models (DNF-Net and TabNet) map the flooded area.",
-      "credit": "Figure 2 from Kim et al. (2026), Geoscience Frontiers, CC BY 4.0."
+      "credit": "Figure 2 from Kim et al. (2026), Geoscience Frontiers, CC BY 4.0.",
+      "captionKo": "다섯 단계의 작업 흐름: Sentinel-1과 RADARSAT-2 레이더 영상을 산란 특징으로 분해하고, 중복 특징을 걸러 내며(VIF, RADARSAT-2는 GSA 추가), 광학 영상에서 홍수·비홍수 표본을 추출한 뒤, 두 딥러닝 모델(DNF-Net과 TabNet)로 침수 지역을 매핑합니다."
     },
     "tldr": "Splitting satellite radar signals into physical scattering components, and keeping only the most informative ones, raised flood-mapping accuracy from about 0.88–0.89 to about 0.97 for the 2020 Red River flood in Manitoba.",
     "background": "Radar satellites (SAR) can see the ground through clouds and at night, which makes them valuable for mapping floods. But when only the basic polarization channels are used, flooded fields, wet vegetation and built-up areas can return similar signals and be confused. Polarimetric decompositions break the radar return into physically meaningful scattering types (surface, double-bounce and volume scattering) that may separate water from other surfaces more clearly.",
@@ -71,7 +93,27 @@
       "feature selection",
       "deep learning"
     ],
-    "source": "full text"
+    "source": "full text",
+    "titleKo": "C-밴드 PolSAR 분해와 특징 최적화 딥러닝을 통한 홍수 매핑 정밀도 향상",
+    "tldrKo": "위성 레이더 신호를 물리적 산란 성분으로 분해하고 가장 유용한 성분만 남기자, 매니토바주 2020년 레드강 홍수의 홍수 매핑 정확도가 약 0.88–0.89에서 약 0.97로 높아졌습니다.",
+    "backgroundKo": "레이더 위성(SAR)은 구름을 투과하고 밤에도 지표를 관측할 수 있어 홍수 매핑에 매우 유용합니다. 그러나 기본 편파 채널만 사용하면 침수된 농경지, 젖은 식생, 시가지가 비슷한 신호를 되돌려 서로 혼동될 수 있습니다. 편파 분해(polarimetric decomposition)는 레이더 반사 신호를 물리적 의미가 있는 산란 유형(표면 산란, 이중 반사 산란, 체적 산란)으로 나누어, 물과 다른 지표면을 더 분명하게 구분할 수 있게 해 줍니다.",
+    "approachKo": "이 연구는 캐나다 매니토바주 위니펙 남쪽 레드강 연안의 2020년 4월 봄철 홍수를 두 개의 C-밴드 센서로 매핑하였습니다. 이중 편파 Sentinel-1(H/A/Alpha 방법으로 얻은 분해 특징 23개)과 사중 편파 RADARSAT-2(19개 분해 방법으로 얻은 특징 115개)입니다. 분산팽창계수(VIF) 검정으로 중복 특징을 제거하여 Sentinel-1은 7개, RADARSAT-2는 57개를 남겼고, 중력 탐색 알고리즘(GSA)으로 RADARSAT-2 특징을 35개로 더 줄였습니다. 광학 영상(PlanetScope, Landsat 8)의 도움을 받아 약 128,600개의 홍수·비홍수 화소에 레이블을 부여하고, 70:30으로 나누어 학습과 시험에 사용하였습니다. 두 가지 표형(tabular) 딥러닝 모델인 DNF-Net과 TabNet을 학습시켜 편파 정보만 쓴 입력 및 CNN/MLP 기준 모델과 비교하였고, 이어서 인접한 레드강 지역과 하와이 카우아이섬의 2018년 4월 홍수에 적용해 시험하였습니다.",
+    "relevanceKo": "홍수는 흔히 짙은 구름 아래에서, 즉 광학 위성이 지표를 볼 수 없는 바로 그때 발생하므로, 신뢰할 수 있는 레이더 기반 홍수 지도는 재난 대응팀, 보험사, 계획가가 어디가 물에 잠겼는지 파악하는 데 도움이 됩니다. 이 방법은 무료 Sentinel-1 자료로도 작동하므로, 장마철 한국의 홍수 취약 저지대를 포함해 다른 지역의 하천 범람원에도 적용할 수 있습니다. 또한 학생들에게 물리 기반 특징과 머신러닝이 어떻게 함께 작동할 수 있는지 보여 줍니다.",
+    "findingsKo": [
+      "Sentinel-1 분해 특징을 사용했을 때 DNF-Net과 TabNet의 시험 정확도는 0.9695와 0.9683이었고, GSA로 선택한 RADARSAT-2 특징 35개를 사용했을 때는 0.9669와 0.9691이었습니다.",
+      "편파 정보만 쓴 입력과 비교하여, 분해 특징은 정확도를 Sentinel-1에서 9.4%, RADARSAT-2에서 7.4% 높였고 IoU를 각각 0.16과 0.13 높였습니다. 편파 정보만 쓴 모델은 침수 면적을 과대 추정하는 경향이 있었습니다.",
+      "RADARSAT-2에 적용한 GSA-TabNet은 정밀도 0.9929에 도달하여, 사중 편파 자료가 홍수 오탐지를 줄이는 데 도움이 됨을 보여 주었습니다. 한편 Sentinel-1은 무료로 빠르게 매핑할 수 있다는 장점이 있습니다.",
+      "DNF-Net과 TabNet은 대체로 CNN 및 MLP 기준 모델보다 높은 IoU와 mIoU를 보였으며, 특히 MLP와의 차이가 컸습니다.",
+      "재학습 없이 적용했을 때 DNF-Net은 인접한 레드강 지역에서 정확도 0.9156(TabNet 0.8730), 카우아이섬에서 0.8611(TabNet 0.8576)을 기록하였습니다. 카우아이섬의 가파르고 파편화된 지형은 매핑을 더 어렵게 만들었습니다."
+    ],
+    "keywordsKo": [
+      "홍수 매핑",
+      "PolSAR 분해",
+      "Sentinel-1",
+      "RADARSAT-2",
+      "특징 선택",
+      "딥러닝"
+    ]
   },
   {
     "id": "our-2026-kivi-et-decomposition",
@@ -87,7 +129,8 @@
     "figure": {
       "src": "assets/img/study/our-2026-kivi-et-decomposition.webp",
       "caption": "Workflow of the study: weather inputs from the CIMIS stations are screened for multicollinearity and useful lags, split into components by univariate and multivariate decomposition, filtered by K-best feature selection, and used to build standalone, hybrid and stacked-ensemble models for forecasting reference evapotranspiration.",
-      "credit": "Figure 2 from Kivi et al. (2026), Computers and Electronics in Agriculture. © 2026 Elsevier B.V. Reproduced with the authors' reuse rights."
+      "credit": "Figure 2 from Kivi et al. (2026), Computers and Electronics in Agriculture. © 2026 Elsevier B.V. Reproduced with the authors' reuse rights.",
+      "captionKo": "연구의 작업 흐름: CIMIS 관측소의 기상 입력을 다중공선성과 유용한 시차 측면에서 선별하고, 단변량 및 다변량 분해로 성분을 나눈 뒤, K-best 특징 선택으로 걸러 내어 기준증발산량 예측을 위한 단독, 하이브리드, 스태킹 앙상블 모델을 구축합니다."
     },
     "tldr": "Decomposing all weather inputs together (multivariate MVMD) gave better evapotranspiration forecasts than decomposing each variable separately, and combining the three hybrid models in a stacking ensemble cut forecast errors by about 35–42% compared with a plain XGBoost model.",
     "background": "Reference evapotranspiration (ETo) is the amount of water the atmosphere can draw from a well-watered crop surface, and forecasts of it guide irrigation scheduling and water allocation. Daily ETo records are noisy and change with seasons and weather, so models trained on raw data often miss part of the signal. Signal decomposition splits each series into simpler components first; univariate methods treat each weather variable separately, whereas multivariate methods split them jointly and keep their shared rhythms. Until this study, the two approaches had not been compared under the same conditions.",
@@ -108,7 +151,27 @@
       "stacking ensemble",
       "irrigation"
     ],
-    "source": "full text"
+    "source": "full text",
+    "titleKo": "일 기준증발산량 예측에 대한 단변량 및 다변량 신호 분해 기법의 영향 규명",
+    "tldrKo": "모든 기상 입력을 함께 분해하는 방법(다변량 MVMD)이 각 변수를 따로 분해하는 방법보다 더 나은 증발산 예측을 제공했으며, 세 하이브리드 모델을 스태킹 앙상블로 결합하자 일반 XGBoost 모델에 비해 예측 오차가 약 35–42% 줄었습니다.",
+    "backgroundKo": "기준증발산량(ETo)은 물이 충분히 공급되는 작물 표면에서 대기가 끌어갈 수 있는 물의 양으로, 그 예측은 관개 일정과 물 배분의 지침이 됩니다. 일 ETo 기록은 잡음이 많고 계절과 날씨에 따라 변하므로, 원자료로 학습한 모델은 신호의 일부를 놓치기 쉽습니다. 신호 분해는 먼저 각 시계열을 더 단순한 성분으로 나눕니다. 단변량 방법은 각 기상 변수를 따로 다루는 반면, 다변량 방법은 변수들을 함께 분해하여 공통된 주기성을 유지합니다. 이 연구 이전에는 두 접근법을 같은 조건에서 비교한 적이 없었습니다.",
+    "approachKo": "저자들은 건조(King City-Oasis Rd.), 반건조(McArthur), 아습윤(Sanel Valley) 기후를 대표하는 캘리포니아의 CIMIS 기상관측소 세 곳에서 2015–2025년 일 자료를 사용하였습니다. 다중공선성 검토 후 다섯 가지 입력(최고·최저 기온, 최고·최저 상대습도, 일사량)을 5일 시차 창과 함께 사용하였습니다. 여섯 가지 단독 모델을 비교하여 XGBoost를 기본 학습기로 선정하였습니다. 이어서 이를 두 가지 단변량 분해(TVF-EMD, VGNMD) 및 한 가지 다변량 분해(MVMD)와 결합하고 K-best 특징 선택을 적용하여 1, 3, 7, 10일 앞의 ETo를 예측하였습니다. 릿지 회귀 스태킹 앙상블로 세 하이브리드 모델을 통합하였으며, 자료는 시간 순서대로 학습 75%, 시험 25%로 나누었습니다.",
+    "relevanceKo": "앞으로 며칠간 작물에 얼마나 많은 물이 필요할지 알면 농민과 물 관리자가 꼭 필요한 만큼만 관개하여 건기에 물과 에너지를 아낄 수 있습니다. 이 연구는 이러한 예측 도구를 만드는 실용적인 지침을 제시합니다. 서로 관련된 기상 변수는 함께 분해하고, 하나의 모델에 의존하기보다 여러 모델을 결합하라는 것입니다. 저자들은 캘리포니아 밖에서의 검증이 아직 필요하다고 밝히지만, 같은 접근법은 봄 가뭄으로 농업용수 공급이 압박받는 한국에서도 관개 정보 제공에 활용될 수 있습니다.",
+    "findingsKo": [
+      "XGBoost가 가장 안정적인 단독 모델이었습니다. GRU, LSTM, biLSTM 같은 딥러닝 모델은 일부 선행시간에서 오차가 더 낮기도 했지만 일관성이 떨어졌습니다.",
+      "세 가지 분해 기반 하이브리드 모델 모두 단독 XGBoost보다 우수했으며, MVMD-XGBoost가 모든 관측소와 선행시간에서 가장 좋은 하이브리드 모델로, King City-Oasis Rd., McArthur, Sanel Valley에서 RMSE를 각각 24%, 29%, 39% 줄였습니다.",
+      "다변량 분해의 장점은 선행시간이 길수록 커졌으며, LSTM이나 biLSTM을 기본 모델로 사용했을 때도 MVMD가 단변량 방법보다 우수했습니다.",
+      "스태킹 앙상블은 MVMD-XGBoost에 비해 RMSE를 추가로 약 17%, 9%, 4% 줄여, 단독 XGBoost 대비 전체 감소율은 약 37%, 35%, 42%였습니다.",
+      "10일 선행 예측에서도 앙상블은 모든 관측소에서 NSE 0.90 이상을 유지했고, 95% 불확실성 범위(U95)는 1.31 mm/day 미만이었습니다."
+    ],
+    "keywordsKo": [
+      "기준증발산량",
+      "MVMD",
+      "신호 분해",
+      "XGBoost",
+      "스태킹 앙상블",
+      "관개"
+    ]
   },
   {
     "id": "our-2026-lee-wastewater-inflow",
@@ -124,7 +187,8 @@
     "figure": {
       "src": "assets/img/study/our-2026-lee-wastewater-inflow.webp",
       "caption": "Workflow of the forecasting framework: significant time lags are chosen from past inflow, the inflow series is decomposed with VMD, the most useful components are selected with KBest or RFE, and a neural network forecasts inflow 1 to 48 hours ahead, with two years of unseen data kept aside for testing.",
-      "credit": "Figure 3 from Lee et al. (2026), Journal of Hydrology: Regional Studies, CC BY-NC-ND 4.0."
+      "credit": "Figure 3 from Lee et al. (2026), Journal of Hydrology: Regional Studies, CC BY-NC-ND 4.0.",
+      "captionKo": "예측 프레임워크의 작업 흐름: 과거 유입량에서 유의한 시차를 고르고, 유입량 시계열을 VMD로 분해한 뒤, KBest 또는 RFE로 가장 유용한 성분을 선택하고, 신경망으로 1시간에서 48시간 앞의 유입량을 예측합니다. 2년간의 미사용 자료는 시험용으로 따로 남겨 둡니다."
     },
     "tldr": "Using only past inflow and the hour of day, a neural network fed with decomposed and carefully selected inputs forecast hourly wastewater inflow to Honolulu's main treatment plant accurately up to 24 hours ahead, including during high-flow events.",
     "background": "Treatment plants need to know how much wastewater will arrive in the next hours to schedule pumps, aeration and chemical dosing, and to prepare for peaks that risk overflows. Hourly inflow follows strong daily routines but also has irregular spikes that simple models miss. Hawaii's largest plant, Sand Island in Honolulu, had no published inflow forecasting study.",
@@ -145,7 +209,27 @@
       "Oahu",
       "forecasting"
     ],
-    "source": "full text"
+    "source": "full text",
+    "titleKo": "하와이 오아후섬 하수처리장의 시간 단위 하수 유입량 예측 향상을 위한 자료 분해 및 특징 선택 통합 기반 하이브리드 머신러닝 프레임워크",
+    "tldrKo": "과거 유입량과 시각 정보만을 사용하여, 분해하고 신중히 선택한 입력을 받은 신경망이 호놀룰루 주요 하수처리장의 시간 단위 하수 유입량을 고유량 사상을 포함해 24시간 앞까지 정확하게 예측하였습니다.",
+    "backgroundKo": "하수처리장은 펌프, 폭기, 약품 투입 일정을 세우고 월류 위험이 있는 첨두에 대비하기 위해 앞으로 몇 시간 동안 얼마나 많은 하수가 유입될지 알아야 합니다. 시간 단위 유입량은 뚜렷한 일주기 패턴을 따르지만, 단순한 모델이 놓치는 불규칙한 급증도 나타납니다. 하와이 최대의 하수처리장인 호놀룰루의 샌드아일랜드(Sand Island) 처리장에 대해서는 발표된 유입량 예측 연구가 없었습니다.",
+    "approachKo": "이 연구는 분류식 하수관거로 호놀룰루 도심을 담당하는 샌드아일랜드 하수처리장의 시간 단위 유입량 기록 55,200개(2018년 1월–2024년 4월)를 사용하였습니다. 입력은 자기상관 분석으로 선택한 유입량 시차 값 27개와 시각으로 한정하였습니다. 캐스케이드 순방향 신경망(CFNN)이 LSTM 및 GRU 신경망보다 우수하여 기본 모델로 선정되었습니다. 하이브리드 모델에서는 변분 모드 분해(VMD)로 유입량 시계열을 19개 모드와 잔차(후보 특징 540개)로 나누고, K-Best 또는 재귀적 특징 제거(RFE)로 그중 70%를 남겼습니다. 1, 3, 6, 12, 24, 48시간 앞을 예측하였으며, 학습된 모델은 재학습 없이 추가로 2년간의 미사용 자료(2024년 5월–2026년 4월)로 시험하였습니다.",
+    "relevanceKo": "모든 가정은 밤낮없이 가동되는 하수처리장에 의존하며, 좋은 유입량 예측은 처리장이 에너지를 절약하고 인력을 계획하며 연안 수역을 오염시킬 수 있는 월류를 막는 데 도움이 됩니다. 이 프레임워크는 처리장이 이미 기록하고 있는 자료만 필요로 하고 예측 한 번에 1분도 채 걸리지 않으므로, 한국을 포함한 다른 운영 기관에서도 응용할 수 있습니다. 저자들은 빗물이 직접 유입되는 합류식 하수관거를 가진 처리장에서는 기상 입력도 함께 필요하다고 주의를 줍니다.",
+    "findingsKo": [
+      "검증에서 VMD-RFE-CFNN이 가장 우수한 모델로, NSE는 0.9991(1시간)에서 0.9422(48시간)였고 단독 CFNN에 비해 RMSE를 90.5%에서 49.3%까지 줄였습니다.",
+      "모든 선행시간을 평균하면 VMD-RFE-CFNN은 NSE 0.9816, RMSE 0.0474 m³/s를 기록하였으며, 이는 단독 CFNN보다 RMSE가 72.65% 낮은 값입니다.",
+      "2년간의 미사용 시험 자료에서 VMD-RFE-CFNN은 24시간 앞까지 NSE 0.9351 이상, RMSE 0.1549 m³/s 이하를 유지한 반면, 단독 CFNN의 R²는 24시간에서 0.6185로 떨어졌습니다.",
+      "고유량(관측값 상위 10%)에 대해 하이브리드 모델은 첨두 편의를 ±4.2% 이내로 유지했으나, 단독 CFNN은 첨두를 점점 더 과소 추정하였고 12시간 이후에는 예측력을 잃었습니다.",
+      "48시간에서는 단독 모델 대비 우위가 통계적으로 확인되지 않아, 저자들은 1–24시간 예측을 신뢰할 수 있는 범위로 봅니다."
+    ],
+    "keywordsKo": [
+      "하수 유입량",
+      "VMD",
+      "특징 선택",
+      "신경망",
+      "오아후섬",
+      "예측"
+    ]
   },
   {
     "id": "our-2026-kim-snow-disaster",
@@ -161,7 +245,8 @@
     "figure": {
       "src": "assets/img/study/our-2026-kim-snow-disaster.webp",
       "caption": "Snow disaster-prone map of South Korea from the MDSD method: the country is split into 30 clusters, coloured by the density of recorded snow damage from decile 1 (lowest, dark blue) to 10 (highest, red), using feature weights optimized for the top 5 clusters.",
-      "credit": "Figure 9 from Kim et al. (2026), Natural Hazards. © The Author(s), under exclusive licence to Springer Nature B.V. 2026. Reproduced with the authors' reuse rights."
+      "credit": "Figure 9 from Kim et al. (2026), Natural Hazards. © The Author(s), under exclusive licence to Springer Nature B.V. 2026. Reproduced with the authors' reuse rights.",
+      "captionKo": "MDSD 방법으로 작성한 대한민국 대설 재해 취약지역 지도입니다. 국토를 30개 군집으로 나누고, 상위 5개 군집에 맞춰 최적화한 특징 가중값을 사용하여, 기록된 대설 피해 밀도에 따라 1분위(가장 낮음, 짙은 파랑)부터 10분위(가장 높음, 빨강)까지 색으로 표시하였습니다."
     },
     "tldr": "By letting ten years of real snow-damage records decide how much each weather, snow-cover, terrain and building factor should count, a new mapping method shows that Jeju Island, the southern coast, the northwestern region and parts of the east coast of Korea are most prone to snow disasters, while snowy but sparsely built mountains are not.",
     "background": "Heavy snow collapses greenhouses and roofs, blocks roads and costs economies dearly, and South Korea suffered a run of damaging snowfalls between 2004 and 2012. Maps of snow-prone areas help agencies spend limited budgets where they are needed and avoid 'blind spots' where damage happens outside the mapped zones. Yet most mapping methods set the importance of each factor by expert judgement (for example AHP or Delphi surveys) or by statistical models, rather than by checking against where disasters actually happened.",
@@ -182,7 +267,27 @@
       "MODIS NDSI",
       "South Korea"
     ],
-    "source": "full text"
+    "source": "full text",
+    "titleKo": "지역 재해 밀도 최적화에 기반한 대설 재해 취약지역 매핑의 새로운 접근법: 대한민국 사례 연구",
+    "tldrKo": "10년간의 실제 대설 피해 기록으로 기상, 적설, 지형, 건물 요인 각각의 비중을 결정하는 새로운 매핑 방법을 통해, 제주도, 남해안, 북서부 지역, 동해안 일부가 대설 재해에 가장 취약하며, 눈은 많이 오지만 건물이 드문 산지는 그렇지 않다는 것을 보여 줍니다.",
+    "backgroundKo": "폭설은 비닐하우스와 지붕을 무너뜨리고 도로를 막으며 막대한 경제적 손실을 일으키는데, 한국은 2004년부터 2012년 사이에 피해가 큰 폭설을 연이어 겪었습니다. 대설 취약지역 지도는 관계 기관이 제한된 예산을 필요한 곳에 쓰고, 지도에 표시된 구역 밖에서 피해가 발생하는 '사각지대'를 피하는 데 도움이 됩니다. 그러나 대부분의 매핑 방법은 각 요인의 중요도를 실제 재해 발생 위치와 대조하여 정하기보다, 전문가 판단(예: AHP나 델파이 조사)이나 통계 모델로 정합니다.",
+    "approachKo": "저자들은 2009–2018년 겨울철(11월–3월)에 대해 대한민국 전역에 1 km 격자를 구축하고 여덟 가지 특징을 사용하였습니다. 레이더–우량계 합성 자료의 일 강수량, 657개 관측소에서 내삽한 시간 기온, MODIS 적설 지수 NDSI(저운량 장면 192개) 각각의 평균과 표준편차, 그리고 표고와 건물 수(총 약 1500만 동)입니다. 또한 국가재난관리시스템(행정안전부)의 대설 피해 기록 65,598건을 지오코딩하였습니다. 저자들이 제안한 최대 재해 공간 밀도(MDSD) 방법에서는 가중 K-평균 군집화로 국토를 30개 군집으로 나누고, 입자군집최적화(PSO)로 여덟 가지 특징 가중값을 반복 조정하여 상위 5, 10, 20개 군집의 피해 밀도를 최대화합니다. 지도의 안정성을 검토하기 위해 최적화를 20회 수행하였습니다.",
+    "relevanceKo": "한국에서는 폭설이 자주 비닐하우스와 지붕을 무너뜨리고 교통을 마비시키므로, 피해가 어디에 집중되는지 알면 지방자치단체가 제설 장비를 미리 배치하고, 건축 기준을 강화하며, 경보를 집중하는 데 도움이 됩니다. 또한 이 연구는 모든 재해 지도에 적용되는 점을 강조합니다. 위험은 눈이 얼마나 많이 내리는가만이 아니라 얼마나 많은 사람과 구조물이 노출되어 있는가에 달려 있다는 것입니다. 저자들은 피해 대부분이 건물 자료로는 충분히 포착되지 않는 농업용 비닐하우스에서 발생하므로, 더 나은 비닐하우스 지도가 있으면 결과가 더 정밀해질 것이라고 지적합니다. 같은 방법은 피해 기록이 잘 갖추어진 홍수 등 다른 재해에도 사용할 수 있습니다.",
+    "findingsKo": [
+      "대설에 가장 취약한 지역은 제주도 대부분(중앙 고지대 제외), 남해안을 따른 내륙 지역, 북서부 지역, 동해안 일부로, 무겁고 습한 눈이 건물 밀집 지역과 만나는 곳이었습니다.",
+      "강원 내륙과 기타 높은 산지는 눈이 자주 내리는데도 순위가 낮았는데, 이는 그곳에 노출된 사람과 건물이 적기 때문입니다.",
+      "상위 군집은 겨울철 강수량이 많고 변동이 크며 기온이 비교적 온화했고, 모두 11월–3월 동안 최소 약 368 mm(하루 약 2.4 mm)의 강수를 받았습니다.",
+      "20회 실행 전반에서 강수량(평균과 변동성)과 건물 밀도가 가장 큰 가중값을 받았고 기온이 그다음이었으며, NDSI와 표고의 영향은 작았습니다.",
+      "취약 핫스팟은 모든 실행에서 대체로 같게 유지되었으며, 상위 5, 10, 20개 군집을 선택하면 각각 비상 대응, 중기 계획, 장기 저감에 적합한 지도를 얻을 수 있습니다."
+    ],
+    "keywordsKo": [
+      "대설 재해",
+      "재해 취약지역 매핑",
+      "가중 K-평균",
+      "입자군집최적화",
+      "MODIS NDSI",
+      "대한민국"
+    ]
   },
   {
     "id": "our-2026-lee-polsar-flood-detection",
@@ -198,7 +303,8 @@
     "figure": {
       "src": "assets/img/study/our-2026-lee-polsar-flood-detection.webp",
       "caption": "The five-step flood-mapping framework: 100 polarimetric features are extracted from UAVSAR radar data and screened for redundancy, the most informative ones are ranked with DT-RFE, and a convolutional neural network trained on flood and non-flood samples maps the inundated area and is evaluated.",
-      "credit": "Figure 3 from Lee et al. (2026), Gondwana Research. © 2025 International Association for Gondwana Research, published by Elsevier B.V. Reproduced with the authors' reuse rights."
+      "credit": "Figure 3 from Lee et al. (2026), Gondwana Research. © 2025 International Association for Gondwana Research, published by Elsevier B.V. Reproduced with the authors' reuse rights.",
+      "captionKo": "다섯 단계의 홍수 매핑 프레임워크: UAVSAR 레이더 자료에서 100개의 편파 특징을 추출하여 중복 여부를 선별하고, 가장 유용한 특징을 DT-RFE로 순위화한 뒤, 홍수·비홍수 표본으로 학습한 합성곱 신경망으로 침수 지역을 매핑하고 평가합니다."
     },
     "tldr": "Extracting 100 scattering features from NASA's airborne radar, keeping the most informative ones, and feeding them to a convolutional neural network mapped Hurricane Florence flooding with about 97% accuracy, far better than raw radar data or simple thresholding.",
     "background": "Accurate flood maps are the foundation of flood hazard, vulnerability and risk assessments, and they guide rescue and recovery. Polarimetric radar (PolSAR) records how surfaces scatter radar waves in several polarizations, which can reveal water even under vegetation, but most of this information is rarely used. The authors asked whether extracting and selecting many PolSAR features could make deep-learning flood detection more reliable.",
@@ -219,7 +325,27 @@
       "CNN",
       "Hurricane Florence"
     ],
-    "source": "full text"
+    "source": "full text",
+    "titleKo": "PolSAR 분해, 특징 선택, 딥러닝을 이용한 홍수 탐지",
+    "tldrKo": "NASA의 항공기 탑재 레이더에서 100개의 산란 특징을 추출하고 가장 유용한 것만 남겨 합성곱 신경망에 입력하자, 허리케인 플로렌스 홍수를 약 97% 정확도로 매핑하여 원시 레이더 자료나 단순 임계값 방법보다 훨씬 우수했습니다.",
+    "backgroundKo": "정확한 홍수 지도는 홍수 위험성(hazard), 취약성, 위험도 평가의 기초이며 구조와 복구를 이끄는 지침이 됩니다. 편파 레이더(PolSAR)는 지표면이 여러 편파에서 레이더파를 어떻게 산란시키는지를 기록하여 식생 아래의 물까지 드러낼 수 있지만, 이 정보의 대부분은 거의 활용되지 않습니다. 저자들은 많은 PolSAR 특징을 추출하고 선택하면 딥러닝 홍수 탐지의 신뢰성을 높일 수 있는지 질문하였습니다.",
+    "approachKo": "연구 지역은 2018년 9월 허리케인 플로렌스 이후 반복 비행한, 노스캐롤라이나주 남동부 럼버강(Lumber River)을 따라가는 NASA UAVSAR 비행 경로였습니다. 항공기 탑재 L-밴드 사중 편파 자료로부터 18개의 PolSAR 분해 방법을 사용해 100개의 특징을 계산하고, 분산팽창계수 검정으로 중복 특징을 제거한 뒤(49개 잔존), 의사결정나무–재귀적 특징 제거(DT-RFE)로 순위를 매겼습니다. 9월 18일의 Planet 실색 영상과 UAVSAR 위색 영상에서 홍수·비홍수 표본(약 222,000 화소)을 추출하고, 80:20으로 나누어 합성곱 신경망(CNN)을 학습·시험하였습니다. 이후 모델을 그 뒤 네 날짜에 대해 확인하고, 원시 레이더 자료를 사용한 CNN, Otsu 임계값 방법, FT-Transformer 모델과 비교한 뒤, 마지막으로 텍사스의 허리케인 하비 홍수(2017)에 적용하였습니다.",
+    "relevanceKo": "허리케인과 태풍은 짙은 구름과 광범위한 홍수를 동시에 가져오므로, 침수 범위 전체를 신속하게 파악할 수 있는 수단은 레이더뿐인 경우가 많습니다. 더 나은 홍수 지도는 구조팀을 배치하고 피해를 추정하며 더 안전한 토지이용을 계획하는 데 도움이 됩니다. 편파 레이더 자료를 더 널리 이용할 수 있게 되면, 같은 접근법이 한국의 태풍 및 장마 홍수 대응에도 기여할 수 있습니다.",
+    "findingsKo": [
+      "가장 좋은 모델은 상위 40개 특징을 사용하여 시험 정확도 0.9724, 정밀도 0.9823, 재현율 0.9596, F1 점수 0.9708, IoU 0.9433을 기록하였습니다. 성능 향상의 대부분은 Touzi 분해 특징을 필두로 한 처음 10개 특징에서 나왔습니다.",
+      "원시 편파 자료만 입력한 CNN은 시험 정확도 0.8988, IoU 0.8065로, 특징 기반 모델보다 뚜렷하게 낮았습니다.",
+      "이후 네 날짜의 플로렌스 홍수에서 모델은 평균 정확도 0.9304, IoU 0.8738을 보인 반면, VV 후방산란에 대한 Otsu 임계값 방법은 실패하였습니다(평균 정확도 0.1791).",
+      "같은 40개 특징을 사용한 FT-Transformer는 시험 정확도가 7.9%, IoU가 15.6% 낮았으며, 저자들은 이를 이웃 화소 간 공간적 연속성을 활용하지 못하는 한계와 연결합니다.",
+      "재학습 없이 텍사스의 허리케인 하비에 적용했을 때 모델은 평균 정확도 0.8399, IoU 0.7122를 기록하였으며, 이 하락은 텍사스와 노스캐롤라이나의 토지피복 차이로 설명됩니다."
+    ],
+    "keywordsKo": [
+      "홍수 탐지",
+      "PolSAR",
+      "UAVSAR",
+      "특징 선택",
+      "CNN",
+      "허리케인 플로렌스"
+    ]
   },
   {
     "id": "our-2025-lee-dry-wet-transitions",
@@ -235,7 +361,8 @@
     "figure": {
       "src": "assets/img/study/our-2025-lee-dry-wet-transitions.webp",
       "caption": "Overview of the study: climatic (SPEI) and soil-moisture indices are merged into a single dry-wet index, extreme dry and wet spells are identified at each grid cell, transitions between them are grouped by timescale and by type, and their frequency, trends and dependence are analysed across East Asia.",
-      "credit": "Graphical abstract from Lee et al. (2025), Science of The Total Environment. © 2025 Elsevier B.V. Reproduced with the authors' reuse rights."
+      "credit": "Graphical abstract from Lee et al. (2025), Science of The Total Environment. © 2025 Elsevier B.V. Reproduced with the authors' reuse rights.",
+      "captionKo": "연구 개요: 기후 지수(SPEI)와 토양수분 지수를 하나의 건습 지수로 결합하고, 각 격자에서 극한 건조기와 습윤기를 식별한 뒤, 이들 사이의 전이를 시간 규모와 유형별로 분류하고, 그 빈도, 경향, 의존성을 동아시아 전역에서 분석합니다."
     },
     "tldr": "Rapid swings between dry and wet spells have become more likely across more than 80% of East Asia since 1970, and the rise is tied to dry and wet extremes becoming more strongly linked rather than to chance.",
     "background": "A sudden switch from drought to heavy rain, or the reverse, can be more damaging than either extreme alone: drought-hardened soils increase runoff when rain returns, and reservoir operators must balance flood control against water storage. These \"hydroclimatic swing events\" (HSEs) are even harder to manage when another dry or wet spell came just before, forming a chain. Such chains had received little study, especially in East Asia.",
@@ -256,7 +383,27 @@
       "ERA5-Land",
       "climate trends"
     ],
-    "source": "full text"
+    "source": "full text",
+    "titleKo": "동아시아 전역에서 관측된 시간적 복합 건조–습윤 전이와 연쇄 조합의 강화",
+    "tldrKo": "1970년 이후 동아시아의 80% 이상 지역에서 건조기와 습윤기 사이의 급격한 전환이 일어날 가능성이 커졌으며, 이 증가는 우연이 아니라 건조 극한과 습윤 극한 사이의 연관성이 강해진 것과 관련이 있습니다.",
+    "backgroundKo": "가뭄에서 호우로, 또는 그 반대로 갑자기 바뀌는 현상은 어느 한 극한보다 더 큰 피해를 줄 수 있습니다. 가뭄으로 굳은 토양은 비가 다시 올 때 유출을 증가시키고, 저수지 운영자는 홍수 조절과 저수 사이에서 균형을 잡아야 합니다. 이러한 \"수문기후 급변 사상(hydroclimatic swing events, HSEs)\"은 바로 앞에 또 다른 건조기나 습윤기가 있어 연쇄를 이루면 관리하기가 더욱 어렵습니다. 이러한 연쇄는 특히 동아시아에서 거의 연구되지 않았습니다.",
+    "approachKo": "이 연구는 1951–2020년 동아시아의 ERA5-Land 재분석 자료를 사용하였습니다. 저자들은 기후 가뭄 지수(SPEI)와 토양수분 지수(SSMI)를 통계 분포를 가정하지 않고 결합한 표준화 건습 지수(SDWI)를 구축하였습니다. 건조기(10번째 백분위수 미만)와 습윤기(90번째 백분위수 초과)를 식별하고, 1, 3, 12개월 이내에 일어나는 둘 사이의 전이를 계수하였으며, 그 앞에 또 다른 기간이 선행하는 연쇄(건조-건조-습윤, 건조-습윤-건조, 습윤-건조-습윤, 습윤-습윤-건조)도 함께 계수하였습니다. 5년 단위 사상 수의 경향은 Mann-Kendall 검정으로 검정하였고, 우도 배수 인자(LMF)로 1951–1985년과 1986–2020년 사이에 건조기와 습윤기가 서로 얼마나 강하게 의존하는지를 비교하였습니다.",
+    "relevanceKo": "한국은 봄 가뭄 뒤에 여름 호우가 이어지는 일을 겪어 왔으며, 이러한 패턴은 저수지, 농업, 홍수 방어 시설에 동시에 부담을 줍니다. 이러한 급변이 더 잦아지고 서로 더 밀접하게 연결되고 있다는 사실을 알면, 물 관리자는 두 극한을 하나씩이 아니라 함께 대비하는 계획을 세울 수 있습니다. 이 결과는 학생과 계획가에게 가뭄과 홍수를 서로 연결된 재해로 다루도록 권합니다.",
+    "findingsKo": [
+      "급변 사상의 빈도는 1970년경까지 감소하다가 그 이후 증가하였으며, 동아시아의 80% 이상 지역에서 1970년 이후 위험이 증가하였습니다.",
+      "핫스팟은 주로 동아시아 북동부의 습윤 대륙성 기후대에 위치하며, 일본과 러시아 일부 지역은 70년 동안 20회 가까운 전이를 겪었고 건조한 중국 중부는 위험이 낮았습니다.",
+      "건조에서 습윤으로의 전이는 습윤에서 건조로의 전이보다 더 넓은 지역에서 더 유의하게 증가하였으며, 중국 북동부와 동부, 한국, 일본이 건조→습윤 사상 증가의 핫스팟으로 두드러졌습니다.",
+      "건조기로 시작하는 연쇄(건조-건조-습윤, 건조-습윤-건조)가 가장 뚜렷한 증가 경향을 보였고, 습윤기로 시작하는 연쇄는 증가와 감소가 혼재하였습니다.",
+      "건조기와 습윤기 사이의 의존성은 과거 기간에서 현재 기간으로 오면서 거의 모든 곳에서 강해졌습니다. 감소한 곳은 주로 건조 지역으로 전체의 약 6.88%에 불과했고, 열대 지역에서 가장 크게 증가하였습니다."
+    ],
+    "keywordsKo": [
+      "건조-습윤 전이",
+      "복합 극한",
+      "가뭄",
+      "동아시아",
+      "ERA5-Land",
+      "기후 경향"
+    ]
   },
   {
     "id": "our-2025-saleem-indus-extremes",
@@ -272,7 +419,8 @@
     "figure": {
       "src": "assets/img/study/our-2025-saleem-indus-extremes.webp",
       "caption": "The study's three-step workflow: observed station data and ten CMIP6 climate models are collected for twelve Upper Indus stations, the data are normalised and split into training (1985–2005) and testing (2006–2014) periods, and ANN and CNN models downscale the GCMs. The five best models are then projected to 2026–2085 under SSP2-4.5 and SSP5-8.5 for trend and climate-extreme analysis.",
-      "credit": "Figure 2 from Saleem et al. (2025), Theoretical and Applied Climatology. © 2025 The Author(s), under exclusive licence to Springer-Verlag GmbH Austria, part of Springer Nature. Reproduced with the authors' reuse rights."
+      "credit": "Figure 2 from Saleem et al. (2025), Theoretical and Applied Climatology. © 2025 The Author(s), under exclusive licence to Springer-Verlag GmbH Austria, part of Springer Nature. Reproduced with the authors' reuse rights.",
+      "captionKo": "연구의 세 단계 작업 흐름: 인더스강 상류 관측소 12곳의 관측 자료와 10개 CMIP6 기후모델 자료를 수집하고, 자료를 정규화하여 학습 기간(1985–2005)과 시험 기간(2006–2014)으로 나눈 뒤, ANN과 CNN 모델로 GCM을 상세화합니다. 이어서 가장 좋은 5개 모델로 SSP2-4.5와 SSP5-8.5에서 2026–2085년을 전망하여 경향과 기후 극한을 분석합니다."
     },
     "tldr": "Neural-network downscaling of CMIP6 climate models points to consistent warming and stronger temperature extremes across Pakistan's glacier-fed Upper Indus Basin, while future rainfall stays highly uncertain from model to model.",
     "background": "The Upper Indus Basin in northern Pakistan is fed by glaciers and snow, and its rivers supply water for millions of people downstream. Global climate models (GCMs) are too coarse to describe what will happen at individual mountain weather stations, and observations in this steep, high terrain are sparse. Reliable local projections of heat and rainfall extremes are needed to plan for floods, droughts and water shortages.",
@@ -292,7 +440,26 @@
       "climate extremes",
       "Upper Indus Basin"
     ],
-    "source": "full text"
+    "source": "full text",
+    "titleKo": "CMIP6 GCM의 머신러닝 기반 상세화를 이용한 빙하 기원 인더스강 상류 유역의 미래 기후 극한 전망",
+    "tldrKo": "CMIP6 기후모델을 신경망으로 상세화한 결과, 파키스탄의 빙하 기원 인더스강 상류 유역(Upper Indus Basin) 전역에서 일관된 온난화와 더 강한 기온 극한이 나타난 반면, 미래 강수는 모델마다 불확실성이 매우 컸습니다.",
+    "backgroundKo": "파키스탄 북부의 인더스강 상류 유역은 빙하와 눈에서 물을 공급받으며, 이 유역의 하천은 하류의 수백만 명에게 물을 공급합니다. 전지구 기후모델(GCM)은 해상도가 너무 낮아 개별 산악 기상관측소에서 어떤 일이 일어날지 표현하지 못하며, 이 가파른 고산 지형에서는 관측도 드뭅니다. 홍수, 가뭄, 물 부족에 대비하려면 폭염과 강우 극한에 대한 신뢰할 수 있는 지역 전망이 필요합니다.",
+    "approachKo": "저자들은 두 가지 머신러닝 모델, 즉 인공신경망(ANN)과 합성곱 신경망(CNN)을 학습시켜, 10개 CMIP6 GCM의 일 강수량과 최고·최저 기온을 고·중·저 표고대로 구분한 파키스탄 기상청 관측소 12곳의 관측값으로 변환하였습니다. 1985–2005년 자료로 학습하고 2006–2014년 자료로 시험하였으며, 상세화 성능이 가장 좋은 5개 GCM을 선정하였습니다. SSP2-4.5와 SSP5-8.5 시나리오에서 근미래(2026–2055)와 먼 미래(2056–2085)에 대한 전망을 산출하였습니다. 경향은 수정 Mann–Kendall 검정으로 검정하였고, 12가지 극한 지수(예: Rx1day, R95p, SU25, TXx)를 RClimdex로 계산하였습니다.",
+    "relevanceKo": "산악 빙하는 나라 전체의 급수탑 역할을 하므로, 인더스강 상류의 온난화는 파키스탄의 2022년 홍수가 보여 주었듯이 멀리 하류의 관개, 수력발전, 홍수 위험에까지 영향을 미칩니다. 이 연구는 딥러닝이 해상도가 낮은 전지구 기후모델을 계획가가 활용할 수 있는 관측소 단위 정보로 바꿀 수 있음을 보여 줍니다. 같은 상세화 아이디어는 전지구 평균보다 국지적 극한이 더 중요한 한국의 산지 유역에도 유용합니다.",
+    "findingsKo": [
+      "CNN이 ANN보다 다소 더 잘 상세화하였으며, R²는 0.71–0.93, KGE는 0.77–0.93, PBIAS는 −3.90%에서 1.00% 사이였습니다.",
+      "성능이 가장 좋은 5개 GCM은 MIROC6, CNRM-CM6-1, CNRM-ESM2-1, CanESM5, IPSL-CM6A-LR이었습니다.",
+      "경향 검정 결과 두 시나리오 모두에서 모든 GCM의 최고 기온과 최저 기온이 일관되고 통계적으로 유의하게 증가하였습니다. 고지대 관측소에서는 월 최고 기온이 근미래에 약 1.3–1.5 °C, 먼 미래에 약 2.9–3.3 °C 상승하였습니다.",
+      "강수 경향은 모델에 따라 달랐으며, 연 강수량의 전망 변화는 GCM, 시나리오, 기간에 따라 약 −81%에서 +89%까지 다양하였습니다.",
+      "극한 지수는 더운 날의 증가와 더 강한 1일 강수를 보였고, 먼 미래 SSP5-8.5에서 신호가 가장 강했습니다. 저자들은 여름(JJA)은 더 습해지고 겨울(DJF)은 더 건조해질 것으로 예상합니다."
+    ],
+    "keywordsKo": [
+      "CMIP6",
+      "통계적 상세화",
+      "CNN",
+      "기후 극한",
+      "인더스강 상류 유역"
+    ]
   },
   {
     "id": "our-2025-hwang-raindrop-sounds-cnn",
@@ -308,7 +475,8 @@
     "figure": {
       "src": "assets/img/study/our-2025-hwang-raindrop-sounds-cnn.webp",
       "caption": "Rainfall estimated from raindrop sounds (red) for the independent test event of 29 August 2023, compared with the optical disdrometer (grey) and a weighing rain gauge (green): (a) rainfall intensity, with the heaviest part enlarged, and (b) accumulated rainfall. The acoustic estimate tracks the bursts well but falls a little short at the highest intensities.",
-      "credit": "Figure 6 from Hwang et al. (2025), Steel and Composite Structures. © 2025 Techno-Press, Ltd. Reproduced with the authors' reuse rights."
+      "credit": "Figure 6 from Hwang et al. (2025), Steel and Composite Structures. © 2025 Techno-Press, Ltd. Reproduced with the authors' reuse rights.",
+      "captionKo": "2023년 8월 29일 독립 시험 사상에 대해 빗방울 소리로 추정한 강우(빨강)를 광학 우적계(회색) 및 무게식 우량계(초록)와 비교한 결과입니다: (a) 강우강도(가장 강한 구간 확대), (b) 누가강우량. 음향 추정값은 강우의 급증을 잘 따라가지만 가장 높은 강도에서는 다소 낮게 나타납니다."
     },
     "tldr": "A cheap microphone in a plastic box, combined with a two-branch convolutional neural network, can estimate rainfall intensity from the sound of raindrops with accuracy comparable to camera- and microwave-based methods.",
     "background": "Heavy, very local downpours are becoming more frequent in Korea, but rain gauges are spread too thinly to capture them and weather radar is expensive and measures rain high above the ground. Low-cost sensors could fill the gaps in observation networks. Earlier work on rain sounds mostly sorted rain into a few broad classes; turning sound into an actual rainfall rate (mm/h) had rarely been attempted.",
@@ -329,7 +497,27 @@
       "IoT",
       "rainfall intensity"
     ],
-    "source": "full text"
+    "source": "full text",
+    "titleKo": "합성곱 신경망과 저비용 IoT 센서를 활용한 빗방울 소리 기반 강우강도 추정",
+    "tldrKo": "플라스틱 상자 속 저가 마이크와 두 갈래 합성곱 신경망을 결합하면, 빗방울 소리로부터 카메라나 마이크로파 기반 방법에 견줄 만한 정확도로 강우강도를 추정할 수 있습니다.",
+    "backgroundKo": "한국에서는 매우 국지적인 집중호우가 점점 잦아지고 있지만, 우량계는 이를 포착하기에는 너무 듬성듬성 설치되어 있고, 기상레이더는 비싸며 지면보다 훨씬 높은 곳의 비를 측정합니다. 저비용 센서는 관측망의 빈틈을 메울 수 있습니다. 빗소리에 관한 기존 연구는 대부분 비를 몇 가지 큰 범주로 분류하는 데 그쳤고, 소리를 실제 강우강도(mm/h)로 변환하려는 시도는 드물었습니다.",
+    "approachKo": "연구팀은 서울 중앙대학교에 라즈베리 파이(Raspberry Pi)와 콘덴서 마이크를 방수 플라스틱 함체에 넣어 설치하고, 2023년 8월부터 9월 사이에 네 번의 강우 사상을 녹음하였습니다. 녹음은 10초 길이의 클립으로 자르고, 10 m 이내에 설치한 광학 우적계(OTT PARSIVEL²)의 자료와 짝지었습니다. 각 클립은 두 개의 이미지로 변환하였습니다. 고주파를 잘 분해하는 표준 STFT 스펙트로그램과 저주파를 잘 분해하는 멜 스펙트로그램(mel-spectrogram)입니다. 이중 스트림 CNN이 두 이미지로부터 함께 학습하였으며, 세 사상에서 얻은 균형 잡힌 1,998개 클립(무강우, 약한 비, 보통 비, 강한 비)으로 학습하고, 별도의 2023년 8월 29일 사상으로 시험하였습니다.",
+    "relevanceKo": "저렴한 음향 강우 센서는 지붕, 버스 정류장, 가로등에 설치하여 현재의 우량계보다 훨씬 조밀한 강우 관측망을 구축할 수 있습니다. 이는 서울과 같은 도시가 도로와 지하 공간에 돌발홍수를 일으키는 갑작스러운 국지성 폭우를 감지하는 데 도움이 됩니다. 또한 이 연구는 음성·소리 인식 분야의 아이디어를 수공학으로 옮겨 올 수 있음을 학생들에게 보여 줍니다.",
+    "findingsKo": [
+      "독립 시험 사상에서 모델은 RMSE 4.89 mm/h, MAE 2.02 mm/h, R² 0.75를 기록하였습니다.",
+      "같은 자료에 대해 연구팀의 이전 XGBoost 방법보다 RMSE(5.20 mm/h)와 R²(0.73)에서 우수했지만, MAE는 이전 방법이 약간 더 낮았습니다(1.97 mm/h).",
+      "1분 해상도로 평균하면 RMSE는 약 3.05 mm/h로, 더 비싼 장비를 사용하는 기존의 카메라 기반 및 마이크로파 링크 방법과 비슷했습니다.",
+      "비교하자면, 두 기준 측정기(우적계와 무게식 우량계) 사이의 차이도 RMSE 6.23 mm/h, R² 0.76이었습니다.",
+      "오차는 30 mm/h 미만에서는 평균 5 mm/h 미만이었으나 60 mm/h 초과에서는 20 mm/h를 넘었는데, 이는 학습 자료에 매우 강한 비가 드물었기 때문이며, 그 결과 호우 총량이 과소 추정되었습니다."
+    ],
+    "keywordsKo": [
+      "빗방울 소리",
+      "음향 센싱",
+      "CNN",
+      "멜 스펙트로그램",
+      "IoT",
+      "강우강도"
+    ]
   },
   {
     "id": "our-2025-saleem-indus-streamflow",
@@ -345,7 +533,8 @@
     "figure": {
       "src": "assets/img/study/our-2025-saleem-indus-streamflow.webp",
       "caption": "Projected mean streamflow (with 95% confidence intervals) and its percentage change from the 1985–2014 baseline for five CMIP6 climate models, under SSP2-4.5 and SSP5-8.5 in the early (2026–2055) and late (2056–2085) periods; panels (a–b) use artificial neural networks and (c–d) convolutional neural networks.",
-      "credit": "Figure 10 from Saleem et al. (2025), Physics and Chemistry of the Earth, Parts A/B/C. © 2025 Elsevier Ltd. Reproduced with the authors' reuse rights."
+      "credit": "Figure 10 from Saleem et al. (2025), Physics and Chemistry of the Earth, Parts A/B/C. © 2025 Elsevier Ltd. Reproduced with the authors' reuse rights.",
+      "captionKo": "5개 CMIP6 기후모델에 대해 SSP2-4.5와 SSP5-8.5의 전기(2026–2055)와 후기(2056–2085)에 전망한 평균 유량(95% 신뢰구간 포함)과 1985–2014년 기준기간 대비 변화율입니다. 패널 (a–b)는 인공신경망, (c–d)는 합성곱 신경망을 사용한 결과입니다."
     },
     "tldr": "Neural networks driven by downscaled CMIP6 climate projections suggest that the Indus River above Tarbela Dam will carry more water in 2026–2085 than in 1985–2014, especially in spring and summer.",
     "background": "The Upper Indus Basin supplies nearly half of Pakistan's surface water and over 80% of its hydropower, and most of its flow comes from snow and glacier melt. That makes the river very sensitive to a warming climate. Physically based hydrological models need many inputs that are scarce in these high mountains, so the authors tested whether machine learning could project future flow instead.",
@@ -366,7 +555,27 @@
       "hydropower",
       "climate change"
     ],
-    "source": "full text"
+    "source": "full text",
+    "titleKo": "CMIP6 기후 시나리오에서 인더스강 상류 유역의 머신러닝 기반 유량 전망",
+    "tldrKo": "상세화된 CMIP6 기후 전망으로 구동한 신경망 분석에 따르면, 타르벨라댐 상류 인더스강의 유량은 1985–2014년보다 2026–2085년에 더 많아지며, 특히 봄과 여름에 증가할 것으로 보입니다.",
+    "backgroundKo": "인더스강 상류 유역은 파키스탄 지표수의 거의 절반과 수력발전의 80% 이상을 공급하며, 유량의 대부분은 눈과 빙하의 융해에서 나옵니다. 이 때문에 하천은 기후 온난화에 매우 민감합니다. 물리 기반 수문 모델은 이러한 고산 지역에서 구하기 어려운 많은 입력을 필요로 하므로, 저자들은 대신 머신러닝으로 미래 유량을 전망할 수 있는지 시험하였습니다.",
+    "approachKo": "첫 단계에서는 인공신경망(ANN)과 합성곱 신경망(CNN)으로 10개 CMIP6 기후모델의 일 강수량과 기온을 기상관측소 12곳으로 상세화하고, 가장 좋은 5개 모델을 선정하였습니다. 두 번째 단계에서는 별도의 ANN 및 CNN 모델을 학습시켜, 관측된 일 단위 관측소 기상(1985–2014)을 타르벨라댐 직전의 마지막 관측소인 비샴 킬라(Bisham Qila) 유량관측소의 하천 유량과 연결하였습니다. 이어서 상세화된 미래 기후를 이 모델에 입력하여 SSP2-4.5와 SSP5-8.5 시나리오에서 2026–2055년과 2056–2085년의 유량을 일, 월, 계절, 연 단위로 전망하였습니다.",
+    "relevanceKo": "인더스강 상류의 유량은 한 나라 전체의 식량과 에너지 안보를 떠받치므로, 그 변화 가능성을 알면 엔지니어가 저수지 운영, 수력발전, 홍수 방어를 계획하는 데 도움이 됩니다. 이 연구는 상세한 물리 자료가 부족한 산지 유역에서도 자료 기반 모델이 유용한 전망을 제공할 수 있음을 보여 주며, 기후모델 간의 큰 편차는 다양한 미래에 대비해야 함을 상기시킵니다. 같은 접근법은 한국의 댐에 물을 공급하는 융설 또는 몬순 기원 하천에도 적용할 수 있습니다.",
+    "findingsKo": [
+      "전망에 사용한 5개 GCM은 MIROC6, CNRM-CM6-1, CNRM-ESM2-1, CanESM5, IPSL-CM6A-LR로, 상세화 시험에서 각각 R²와 KGE 약 0.89–0.93을 기록하였습니다.",
+      "유량에 대해서는 두 신경망 모두 관측 유량을 잘 재현하였으며(시험 R² 0.86–0.87, KGE 0.89–0.90), CNN은 편의가 더 낮았고(PBIAS −0.4% 대 4.9%) ANN과 달리 일 단위 전망에서 과적합이 나타나지 않았습니다.",
+      "CNN 전망은 2056–2085년 SSP5-8.5의 CanESM5(변화 없음)를 제외한 모든 GCM, 시나리오, 기간에서 1985–2014년 기준기간보다 높은 평균 유량을 보였으며, 증가 폭은 SSP5-8.5보다 SSP2-4.5에서 더 컸습니다.",
+      "CNRM-ESM2-1이 가장 큰 증가를 보였는데, 전기와 후기에 대해 SSP2-4.5에서 84%와 97%, SSP5-8.5에서 59%와 91%였습니다.",
+      "월 유량은 1월부터 9월까지는 증가했으나 10월부터 12월까지는 감소하였고, 계절별로는 봄(MAM)과 여름(JJA)에 가장 크게 증가하였습니다."
+    ],
+    "keywordsKo": [
+      "유량 전망",
+      "CNN",
+      "CMIP6",
+      "인더스강 상류 유역",
+      "수력발전",
+      "기후변화"
+    ]
   },
   {
     "id": "our-2025-iftakhar-thermal-riverine",
@@ -382,7 +591,8 @@
     "figure": {
       "src": "assets/img/study/our-2025-iftakhar-thermal-riverine.webp",
       "caption": "Satellite-derived surface temperature over Islamabad in 2000, 2010 and 2020, split into seven classes from coolest (dark green, Ltc_1) to hottest (red, Ltc_7). The hottest zones spread west and south as the city grew, while the forested Margalla Hills in the north stay cool.",
-      "credit": "Figure 6 from Iftakhar et al. (2025), ISPRS International Journal of Geo-Information, CC BY 4.0."
+      "credit": "Figure 6 from Iftakhar et al. (2025), ISPRS International Journal of Geo-Information, CC BY 4.0.",
+      "captionKo": "위성에서 산출한 이슬라마바드의 2000년, 2010년, 2020년 지표면 온도를 가장 시원한 등급(짙은 초록, Ltc_1)부터 가장 더운 등급(빨강, Ltc_7)까지 일곱 개 등급으로 나타낸 지도입니다. 도시가 성장하면서 가장 더운 구역이 서쪽과 남쪽으로 확산된 반면, 북쪽의 숲이 우거진 마르갈라 언덕(Margalla Hills)은 시원하게 유지됩니다."
     },
     "tldr": "Satellite data for Islamabad show that new buildings and bare land drove surface warming from 2000 to 2020, while vegetation and water bodies kept parts of the city cool.",
     "background": "Fast-growing cities in South Asia are replacing soil, fields and forests with concrete, which traps heat and creates urban heat islands. Hotter cities raise electricity demand for cooling and increase health risks. It is still not well understood how each type of land cover adds to warming or cooling, and how changing rainfall affects the picture.",
@@ -402,7 +612,26 @@
       "land use change",
       "Islamabad"
     ],
-    "source": "full text"
+    "source": "full text",
+    "titleKo": "원격탐사와 지리공간 기법을 이용한 기후 변동성하 하천 도시의 열환경에 대한 토지이용 변화의 영향 규명",
+    "tldrKo": "이슬라마바드의 위성 자료는 2000년부터 2020년까지 새로운 건물과 나지가 지표면 온난화를 이끈 반면, 식생과 수체는 도시 일부를 시원하게 유지했음을 보여 줍니다.",
+    "backgroundKo": "남아시아의 빠르게 성장하는 도시들은 토양, 농경지, 숲을 콘크리트로 대체하고 있으며, 이는 열을 가두어 도시 열섬을 만듭니다. 더 더워진 도시는 냉방을 위한 전력 수요를 높이고 건강 위험을 키웁니다. 각 토지피복 유형이 온난화나 냉각에 얼마나 기여하는지, 그리고 강우 변화가 이에 어떤 영향을 미치는지는 아직 잘 알려져 있지 않습니다.",
+    "approachKo": "이 연구는 파키스탄 이슬라마바드의 약 906 km²를 대상으로 2000년, 2010년, 2020년을 분석하였습니다. 여름철 Landsat 7 및 8 영상을 식생, 수체, 나지, 시가지로 분류하고, 열적외 밴드에서 지표면 온도(LST)를 산출하였습니다. LST 지도를 일곱 개 온도 등급으로 나누고, 토지 기여 지수(LCI)로 각 토지피복 유형이 각 등급을 얼마나 데우거나 식혔는지를 측정하였습니다. 온난화 및 냉각 전이 지도로 2020년과 2000년을 비교하였으며, 그 결과를 관측소 기온, 강우량, 인구조사 자료와 연계하였습니다.",
+    "relevanceKo": "도시의 여름 폭염은 이슬라마바드에서 서울과 대구에 이르기까지 점점 커지는 공중보건 및 에너지 문제입니다. 이 연구는 무료 위성 자료를 이용해 어떤 토지이용이 도시를 데우고 어떤 토지이용이 식히는지를 보여 주어, 공원, 녹지대, 호수, 저류지 계획에 대한 근거를 계획가에게 제공합니다. 이는 한국 도시들이 고밀도 주거지를 재개발할 때 마주하는 그린·블루 인프라 선택과 같은 문제입니다.",
+    "findingsKo": [
+      "최고 지표면 온도는 2000년 32.39 °C에서 2020년 45.63 °C로 상승하였습니다.",
+      "인구가 49.63% 증가하는 동안 시가지 면적은 145.06% 증가하였고(114.47 km²에서 280.52 km²로), 나지는 81.29% 감소하였습니다.",
+      "식생과 수체는 낮은 온도 구역에서 음의 LCI 값(냉각)을 보였고, 시가지와 나지는 가장 더운 구역에서 양의 값(온난화)을 보였습니다.",
+      "더 낮은 등급에서 더 높은 등급으로 이동한 구역의 48.89%가 시가지였던 반면, 냉각된 구역에서는 19%였습니다. 식생이 46.46% 증가한 새로운 농경지에서는 냉각이 나타났습니다.",
+      "연 강우량이 982.88 mm에서 1365.47 mm로 늘고 수체가 2.82 km²에서 6.35 km²로 확대되면서, 연평균 기온과 LST의 차이는 11.55 °C에서 2.28 °C로 좁혀졌습니다."
+    ],
+    "keywordsKo": [
+      "도시 열섬",
+      "지표면 온도",
+      "Landsat",
+      "토지이용 변화",
+      "이슬라마바드"
+    ]
   },
   {
     "id": "our-2024-lee-rational-formula",
@@ -418,7 +647,8 @@
     "figure": {
       "src": "assets/img/study/our-2024-lee-rational-formula.webp",
       "caption": "Outflow hydrographs from the modified rational formula without storage (dashed, a trapezoid) and with a storage reservoir added (solid) for the same rainfall (grey bar), when the concentration time is (a) shorter or (b) longer than the rainfall duration. Storage delays and lowers the peak, which the classic formula misses. (In the figure, MRM and MRMS correspond to MRF and MRFS in the text.)",
-      "credit": "Figure 1 from Lee et al. (2024), Steel and Composite Structures. © 2024 Techno-Press, Ltd. Reproduced with the authors' reuse rights."
+      "credit": "Figure 1 from Lee et al. (2024), Steel and Composite Structures. © 2024 Techno-Press, Ltd. Reproduced with the authors' reuse rights.",
+      "captionKo": "같은 강우(회색 막대)에 대해 저류가 없는 수정 합리식(점선, 사다리꼴)과 저류지를 추가한 경우(실선)의 유출 수문곡선으로, 도달시간이 강우 지속기간보다 (a) 짧을 때와 (b) 길 때를 나타냅니다. 저류는 첨두를 늦추고 낮추는데, 고전적인 공식은 이를 반영하지 못합니다. (그림의 MRM과 MRMS는 본문의 MRF와 MRFS에 해당합니다.)"
     },
     "tldr": "Because the classic rational formula ignores how a basin temporarily stores water, it can greatly overestimate design peak flow; adding a simple storage reservoir brings it close to the widely used Clark model.",
     "background": "The rational formula, introduced in 1851, is still one of the most common tools for sizing drains, culverts and small flood-control structures. It and its modified form (MRF) assume that runoff leaves the basin without being held back, so they ignore the storage effect of channels and floodplains. Guidelines on how large a basin can be for the formula to work vary widely and lack a theoretical basis.",
@@ -438,7 +668,26 @@
       "Clark unit hydrograph",
       "design flood"
     ],
-    "source": "full text"
+    "source": "full text",
+    "titleKo": "저류 효과가 존재할 때 합리식의 제한적 적용성",
+    "tldrKo": "고전적인 합리식은 유역이 물을 일시적으로 저류하는 효과를 무시하므로 설계 첨두홍수량을 크게 과대 추정할 수 있습니다. 단순한 저류지를 추가하면 널리 쓰이는 Clark 모형에 가까운 결과를 얻습니다.",
+    "backgroundKo": "1851년에 처음 소개된 합리식은 지금도 배수로, 암거, 소규모 홍수 조절 구조물의 규모를 정하는 가장 흔한 도구 중 하나입니다. 합리식과 그 수정형(MRF)은 유출이 지체 없이 유역을 빠져나간다고 가정하므로, 하도와 홍수터의 저류 효과를 무시합니다. 합리식을 적용할 수 있는 유역 크기에 관한 지침은 매우 다양하며 이론적 근거가 부족합니다.",
+    "approachKo": "저자들은 Clark 단위도에서와 같이 유역 출구에 선형 저수지를 추가하고, 이 저류 반영 공식(MRFS)의 첨두발생시간과 첨두홍수량에 대한 닫힌 형태의 식을 유도하였습니다. 저류의 강도는 저류상수와 도달시간의 비인 Russell 계수로 표현하였습니다. MRF, MRFS, HEC-HMS의 Clark 모형을 가상 유역(도달시간 0.1–2.0시간, 유역 크기와 Russell 계수의 조합 200,000가지)과 한국수자원공사(K-water)가 관리하는 국내 댐 유역 16곳에서 비교하였으며, 100년 빈도 설계강우를 시간적으로 균일하게 주거나 Huff 방법으로 시간 분포시켜 적용하였습니다(Clark-Uniform과 Clark-Huff).",
+    "relevanceKo": "한국을 비롯한 여러 나라에서 많은 암거, 우수관거, 소규모 배수 시설이 여전히 합리식으로 설계됩니다. 이 연구는 저류가 뚜렷한 유역에서는 합리식이 설계홍수량을 크게 과대 추정하여 과대하고 비용이 많이 드는 구조물로 이어질 수 있음을 경고하며, 엔지니어가 합리식을 안전하게 쓸 수 있는 조건을 간단히 확인하는 방법을 제시합니다. 국내 댐 유역 사례는 이 결과를 국가 홍수 설계 실무와 직접 연결해 줍니다.",
+    "findingsKo": [
+      "가상 유역에서 MRFS의 첨두홍수량은 Clark 모형의 약 95%였던 반면, 강우 지속기간이 도달시간과 같을 때 MRF는 Clark 첨두의 약 187%, MRFS 첨두의 거의 두 배(196%)였습니다.",
+      "MRF와 MRFS의 차이는 강우 지속기간이 도달시간과 같을 때 가장 컸고 강우가 길어질수록 줄었습니다. 오차를 10% 미만으로 유지하려면, 이 최악의 경우 허용되는 Russell 계수는 약 0.14에 불과했고, 도달시간이 강우 지속기간의 두 배일 때는 약 0.32였습니다.",
+      "댐 유역 16곳 전체에서 MRF는 Clark-Uniform에 비해 첨두홍수량을 약 52.1%, Clark-Huff에 비해 17.2% 과대 추정한 반면, MRFS는 Clark-Uniform과 약 3.2% 이내로 일치하였습니다.",
+      "MRF의 첨두발생시간은 Clark 결과보다 대략 47–58% 짧았지만, MRFS는 Clark-Uniform보다 6.6%만 짧았습니다.",
+      "시간적으로 고르지 않은 강우(Huff 분포)는 첨두홍수량을 크게 높였으며, 이는 강우 패턴이 저류만큼 중요함을 보여 줍니다."
+    ],
+    "keywordsKo": [
+      "합리식",
+      "저류 효과",
+      "Russell 계수",
+      "Clark 단위도",
+      "설계홍수량"
+    ]
   },
   {
     "id": "our-2024-sathiyamurthi-land-suitability",
@@ -454,7 +703,8 @@
     "figure": {
       "src": "assets/img/study/our-2024-sathiyamurthi-land-suitability.webp",
       "caption": "Agricultural land suitability in Dharmapuri district predicted by the extra trees model, from highly suitable (pale yellow) to permanently unsuitable (dark blue). Panel (a) shows the raw prediction; panel (b) removes forests, water bodies and settlements, leaving only land that could realistically be farmed.",
-      "credit": "Figure 11 from Sathiyamurthi et al. (2024), ISPRS International Journal of Geo-Information, CC BY 4.0."
+      "credit": "Figure 11 from Sathiyamurthi et al. (2024), ISPRS International Journal of Geo-Information, CC BY 4.0.",
+      "captionKo": "엑스트라 트리 모델로 예측한 다르마푸리 지구의 농업 토지 적합성으로, 고적합(연노랑)부터 영구 부적합(짙은 파랑)까지 나타냅니다. 패널 (a)는 원래 예측 결과이고, 패널 (b)는 산림, 수체, 주거지를 제외하여 현실적으로 경작 가능한 토지만 남긴 결과입니다."
     },
     "tldr": "Combining soil samples, climate and terrain data with machine learning, the study maps where farmland is most suitable in a drought-prone Indian district, with the extra trees model performing best.",
     "background": "In fast-urbanizing, semi-arid parts of South Asia, food demand is rising while crop yields are threatened by erratic rainfall and land degradation. Farmers often plant without checking whether the land is well suited, which lowers yields and harms soils. Reliable suitability maps can guide where to farm and what land to protect.",
@@ -475,7 +725,27 @@
       "Landsat",
       "food security"
     ],
-    "source": "full text"
+    "source": "full text",
+    "titleKo": "도시화된 반건조 환경에서 농업 토지 적합성 평가의 고도화: 지리공간 및 머신러닝 접근법을 통한 통찰",
+    "tldrKo": "토양 시료, 기후, 지형 자료를 머신러닝과 결합하여 가뭄이 잦은 인도의 한 지구에서 농경에 가장 적합한 토지를 매핑하였으며, 엑스트라 트리(extra trees) 모델의 성능이 가장 좋았습니다.",
+    "backgroundKo": "남아시아의 빠르게 도시화하는 반건조 지역에서는 식량 수요가 늘고 있는 반면, 불규칙한 강우와 토지 황폐화로 작물 수확량이 위협받고 있습니다. 농민들은 토지가 적합한지 확인하지 않고 작물을 심는 경우가 많아 수확량이 떨어지고 토양이 손상됩니다. 신뢰할 수 있는 적합성 지도는 어디에서 농사를 짓고 어떤 토지를 보호할지 결정하는 데 지침이 될 수 있습니다.",
+    "approachKo": "연구 지역은 인도 타밀나두주 다르마푸리 지구의 일부로, 가뭄이 잦고 대부분 빗물에 의존하는 농업 지역입니다. 열한 가지 요인을 30 m 해상도로 매핑하였습니다. 경사, 연평균 강우량과 기온(CFSR, 2000–2014), 그리고 125개 현장 토양 시료에서 얻은 토성, pH, 전기전도도, 유기탄소, 질소, 인, 칼륨, 탄산칼슘입니다. 다섯 가지 머신러닝 모델(나이브 베이즈, 엑스트라 트리, 랜덤 포레스트, k-최근접 이웃, 서포트 벡터 머신)을 농민 200명 설문에서 얻은 적합/부적합 레이블을 사용해 그리드 탐색과 10겹 교차검증으로 조정하였습니다. 이후 Landsat-8 토지피복 지도의 산림, 수체, 주거지를 제외(마스킹)하였습니다.",
+    "relevanceKo": "도시가 농지로 확장되는 상황에서 어디에서 농사를 짓고 어디의 숲과 물을 보호할지 결정하는 것은 식량 안보의 핵심 문제입니다. 이 연구는 공개 위성 자료, 간단한 토양 검사, 머신러닝으로 지역 공무원과 농민이 실제로 활용할 수 있는 지도를 만드는 방법을 보여 줍니다. 비슷한 도구는 한국이 도시 근교 농지를 계획하고 변화하는 기후에 맞춰 작물을 적응시키는 데 도움이 될 수 있습니다.",
+    "findingsKo": [
+      "엑스트라 트리 분류기가 가장 우수했으며(AUC 0.89, kappa 0.69, RMSE 0.15), 랜덤 포레스트(RMSE 0.18), 나이브 베이즈(0.20), SVM(0.22), KNN(0.23)이 그 뒤를 이었습니다.",
+      "마스킹 전 엑스트라 트리 지도는 면적의 29.09%를 고적합, 19.06%를 중적합, 16.11%를 한계적합, 15.93%를 현재 부적합, 19.21%를 영구 부적합으로 평가하였습니다.",
+      "산림, 수체, 주거지를 제외하자 고적합 비율은 19.08%(187.6 km² 대신 약 123 km²)로 줄었습니다.",
+      "고적합 및 중적합 토지는 지구의 남동부와 서부에 집중되었고, 부적합 토지는 주로 북부와 북동부에 분포하였습니다.",
+      "마스킹에 사용한 토지피복 지도는 전체 정확도 95% 이상(kappa 0.98)을 기록하였습니다."
+    ],
+    "keywordsKo": [
+      "토지 적합성",
+      "머신러닝",
+      "엑스트라 트리",
+      "토양 특성",
+      "Landsat",
+      "식량 안보"
+    ]
   },
   {
     "id": "our-2024-cha-rainfall-scenarios",
@@ -491,7 +761,8 @@
     "figure": {
       "src": "assets/img/study/our-2024-cha-rainfall-scenarios.webp",
       "caption": "Two observed heavy storms in the Seoul area (blue, top) and the best-matching 10-minute rainfall scenarios generated from first-order rainfall transition probabilities (red) under three levels of constraints (green bars): Case 1 fixes only the start, end, total and duration, Case 2 also fixes the first peak, and Case 3 adds the second peak. The more features are fixed, the closer the scenario follows the real storm.",
-      "credit": "Figure 9 from Cha et al. (2024), Stochastic Environmental Research and Risk Assessment. © 2024 The Author(s), under exclusive licence to Springer-Verlag GmbH Germany, part of Springer Nature. Reproduced with the authors' reuse rights."
+      "credit": "Figure 9 from Cha et al. (2024), Stochastic Environmental Research and Risk Assessment. © 2024 The Author(s), under exclusive licence to Springer-Verlag GmbH Germany, part of Springer Nature. Reproduced with the authors' reuse rights.",
+      "captionKo": "서울 지역에서 관측된 두 호우(파랑, 위)와, 세 수준의 제약 조건(초록 막대)에서 1차 강우 전이확률로 생성한 가장 잘 일치하는 10분 단위 강우 시나리오(빨강)입니다. Case 1은 시작, 끝, 총량, 지속기간만 고정하고, Case 2는 첫 번째 첨두도 고정하며, Case 3는 두 번째 첨두를 추가합니다. 고정하는 특징이 많을수록 시나리오가 실제 호우를 더 가깝게 따라갑니다."
     },
     "tldr": "Minute-by-minute rain records from the Seoul metropolitan area can be turned into transition probabilities that generate realistic storm scenarios, especially when key features such as the storm peaks are fixed in advance.",
     "background": "Short, intense downpours are becoming a bigger threat to Korean cities; in August 2022 Seoul recorded 141.5 mm in one hour, well above its 200-year design rainfall of 114.0 mm. Most rainfall generators are built on hourly or 5-minute data, which can hide how rain actually rises and falls within a storm. Korea has long kept 1-minute tipping-bucket records, which makes it possible to describe storm timing in much finer detail.",
@@ -512,7 +783,27 @@
       "temporal distribution",
       "Seoul"
     ],
-    "source": "full text"
+    "source": "full text",
+    "titleKo": "독립 호우 사상의 시간 분포 결정을 위한 강우 전이확률 기반 강우 시나리오 생성",
+    "tldrKo": "수도권의 1분 단위 강우 기록을 전이확률로 변환하면 현실적인 호우 시나리오를 생성할 수 있으며, 특히 호우 첨두와 같은 핵심 특징을 미리 고정할 때 효과적입니다.",
+    "backgroundKo": "짧고 강한 호우는 한국 도시에 점점 더 큰 위협이 되고 있습니다. 2022년 8월 서울에서는 1시간에 141.5 mm가 관측되어 200년 빈도 설계강우량인 114.0 mm를 크게 넘었습니다. 대부분의 강우 생성기는 1시간 또는 5분 자료를 기반으로 하는데, 이는 호우 안에서 비가 실제로 어떻게 강해지고 약해지는지를 가릴 수 있습니다. 한국은 오래전부터 1분 단위 전도형 우량계 기록을 보유하고 있어, 호우의 시간 구조를 훨씬 세밀하게 기술할 수 있습니다.",
+    "approachKo": "저자들은 2000–2022년 서울과 경기도의 1분 단위 우량계 자료를 사용하였으며, 품질 검사 후 90개 관측소 중 70개를 남겼습니다. 6시간 무강우 간격, 최소 지속기간 1시간, 0.5 mm 임계값을 사용하여 기록을 독립 호우 사상으로 분리하고, 기상청 강도 등급에 따라 사상을 분류하였습니다. 이 사상들로부터 새로운 통계량인 강우 전이확률(RTP)을 계산하였습니다. 이는 마르코프 연쇄(Markov chain)의 개념에 따라, 직전 하나(1차) 또는 둘(2차)의 강우량 다음에 특정 1분 강우량이 나타날 확률입니다. 이어서 RTP를 이용해 6–12시간 지속된 가장 강한 다섯 개 사상 각각에 대해 10분 단위로 합산한 200개의 호우 시나리오를 생성하였으며, 제약 조건은 세 수준(총강우량과 지속기간, 여기에 첫 번째 첨두 추가, 다시 두 번째 첨두 추가)으로 두었습니다. 시나리오는 코사인 유사도, MAE, RMSE, R²로 관측 호우와 비교하였습니다.",
+    "relevanceKo": "하수관거, 펌프장, 홍수 경보는 총강우량뿐 아니라 비가 분 단위로 어떻게 분포하는지에 좌우됩니다. 현실적인 분 단위 호우를 많이 생성할 수 있는 생성기는 2022년 서울을 침수시킨 것과 같은 갑작스러운 국지성 폭우에 대해 도시 배수 시스템을 점검할 더 많은 시험 사례를 엔지니어에게 제공합니다. 이 아이디어는 고해상도 우량계 기록을 보유한 다른 지역에도 적용할 수 있습니다.",
+    "findingsKo": [
+      "2000년부터 2022년까지 연구 지역에서는 1분 단위로 667개의 독립 호우 사상이 나타났습니다.",
+      "전체 사상에서 무강우 1분 다음에 또 무강우 1분이 이어진 비율은 52.1%였지만, 가장 강한('메가', 30 mm/h 이상) 호우에서는 19.6%에 불과했습니다.",
+      "모든 강도 등급에서 어느 1분의 강우량이 클수록 다음 1분에도 큰 강우량이 나타날 가능성이 높았습니다.",
+      "총강우량과 지속기간만으로 제약한 시나리오는 관측된 호우 형태를 재현하지 못했으나(R² 0.5 미만), 첫 번째와 두 번째 첨두를 추가할수록 일치도가 꾸준히 향상되어, 모든 제약을 적용한 시나리오는 R² 0.5 이상에 도달하였습니다.",
+      "가장 잘 일치하는 단일 시나리오는 대개 2차 RTP에서 나왔지만, 평균적으로는 1차 RTP에서 생성한 시나리오가 관측과 더 유사했습니다."
+    ],
+    "keywordsKo": [
+      "강우 전이확률",
+      "1분 강우",
+      "마르코프 연쇄",
+      "강우 생성기",
+      "시간 분포",
+      "서울"
+    ]
   },
   {
     "id": "our-2024-lee-era5-quantiles",
@@ -528,7 +819,8 @@
     "figure": {
       "src": "assets/img/study/our-2024-lee-era5-quantiles.webp",
       "caption": "Grid cells in southern South Korea where the rainfall record changed significantly. Each pair compares results from the full record (left) with results using only data after the change point (right): (a) location parameter, (b) scale parameter, (c) 100-year, 24-hour rainfall.",
-      "credit": "Figure 8 from Lee et al. (2024), Sustainability, CC BY 4.0."
+      "credit": "Figure 8 from Lee et al. (2024), Sustainability, CC BY 4.0.",
+      "captionKo": "강우 기록이 유의하게 변화한 남한 남부의 격자입니다. 각 쌍은 전체 기록을 사용한 결과(왼쪽)와 변화점 이후 자료만 사용한 결과(오른쪽)를 비교합니다: (a) 위치 매개변수, (b) 규모 매개변수, (c) 100년 빈도 24시간 강우량."
     },
     "tldr": "Design rainfall for parts of southern Korea is underestimated when it is computed from a long record whose behaviour has shifted; using only data after the shift raises the estimates by up to about 11.5% on average.",
     "background": "Dams, levees and drainage systems are sized using 'design rainfall', the amount expected for a given duration and return period, usually estimated from the yearly maximum rainfalls at a site. Standard frequency analysis assumes these maxima come from a single, unchanging distribution, but climate change can break that assumption, so a long record is not always better. Ground records are also short or unavailable in parts of the peninsula, such as North Korea.",
@@ -549,7 +841,27 @@
       "annual maximum series",
       "Korean Peninsula"
     ],
-    "source": "full text"
+    "source": "full text",
+    "titleKo": "한반도에 대한 ERA5-Land 자료를 이용한 동질성 고려 격자 기반 확률강우량 산정",
+    "tldrKo": "거동이 변화한 긴 기록으로 계산하면 한국 남부 일부 지역의 설계강우량이 과소 산정됩니다. 변화 이후 자료만 사용하면 산정값이 평균 최대 약 11.5% 높아집니다.",
+    "backgroundKo": "댐, 제방, 배수 시스템은 '설계강우', 즉 주어진 지속기간과 재현기간에 대해 예상되는 강우량을 기준으로 규모를 정하며, 이는 보통 한 지점의 연최대 강우량으로부터 산정합니다. 표준 빈도해석은 이러한 최대값이 하나의 변하지 않는 분포에서 나온다고 가정하지만, 기후변화는 이 가정을 깨뜨릴 수 있으므로 긴 기록이 항상 더 나은 것은 아닙니다. 또한 북한처럼 한반도 일부 지역에서는 지상 관측 기록이 짧거나 없습니다.",
+    "approachKo": "이 연구는 한반도 전체를 포함하는 0.1° 격자(약 9 km)의 1951–2023년(73년) 시간 단위 ERA5-Land 재분석 강우를 사용하였습니다. 각 격자와 여러 지속기간에 대해 연최대치 계열을 추출하고, Mann–Kendall 검정으로 경향을 확인하였으며, Pettitt 검정으로 급격한 변화점을 탐색하였습니다. 변화가 5% 유의수준에서 유의한 경우, 변화점 이후 연도만으로 계열을 다시 구성하였습니다. 이어서 두 계열 모두에 Gumbel 분포(확률가중모멘트법으로 추정)를 적합하고 확률강우량을 계산하였으며, 적합도는 Kolmogorov–Smirnov 검정과 Anderson–Darling 검정으로 비교하였습니다.",
+    "relevanceKo": "오늘날의 기후를 더 이상 반영하지 않는 기록으로 설계강우를 계산하면, 빠르게 변화하는 지역의 홍수 방어 시설이 너무 작게 지어질 수 있습니다. 빈도해석 전에 변화점을 확인하는 것은 엔지니어와 계획가가 손쉽게 추가할 수 있는 단계이며, 격자형 재분석 자료를 사용하면 우량계가 드문 곳에서도 이를 수행할 수 있습니다. 이는 한국 남부의 설계 기준 갱신과, 장기 지상 관측 기록을 얻기 어려운 북한 지역의 계획에 직접 관련됩니다.",
+    "findingsKo": [
+      "유의한 증가 경향과 변화점은 남한 남동부에 집중되었으며, 변화점은 1970년대 전후에 몰려 있었습니다.",
+      "지속기간에 따라 격자의 5.8–10.4%(평균 약 8.6%)에서 유의한 변화가 나타났으며, 이는 남한 면적의 약 6분의 1에 해당합니다.",
+      "변화 이후 자료만 사용하면 Gumbel 위치 매개변수가 약 10% 높아졌지만 규모 매개변수는 거의 변하지 않았습니다. 이는 분포가 더 변동적으로 된 것이 아니라 전체적으로 위로 이동했음을 뜻합니다.",
+      "확률강우량의 평균 증가가 가장 큰 경우는 지속기간 36시간, 재현기간 2년으로 약 +11.5%였으며, 재현기간이 짧을수록 차이가 컸습니다.",
+      "모든 적합이 Kolmogorov–Smirnov 검정을 통과했으며(p > 0.05), 변화 이후 자료만 사용했을 때 Anderson–Darling 통계량이 개선되었습니다."
+    ],
+    "keywordsKo": [
+      "확률강우량",
+      "ERA5-Land",
+      "Pettitt 검정",
+      "동질성",
+      "연최대치 계열",
+      "한반도"
+    ]
   },
   {
     "id": "our-2024-osmani-wavelet-drought",
@@ -565,7 +877,8 @@
     "figure": {
       "src": "assets/img/study/our-2024-osmani-wavelet-drought.webp",
       "caption": "Study design: monthly rainfall at five stations in north-western Bangladesh is decomposed with MODWT (three filter families) or TQWT, arranged into three lagged input sets (WD1–WD3), and fed to Gaussian process regression and support vector machine models that forecast SPEI-12 and SPEI-18 6 to 24 months ahead.",
-      "credit": "Figure 2 from Osmani et al. (2024), Expert Systems with Applications. © 2024 Elsevier Ltd. Reproduced with the authors' reuse rights."
+      "credit": "Figure 2 from Osmani et al. (2024), Expert Systems with Applications. © 2024 Elsevier Ltd. Reproduced with the authors' reuse rights.",
+      "captionKo": "연구 설계: 방글라데시 북서부 다섯 관측소의 월 강우량을 MODWT(세 가지 필터 계열) 또는 TQWT로 분해하고, 세 가지 시차 입력 조합(WD1–WD3)으로 구성하여, 6–24개월 앞의 SPEI-12와 SPEI-18을 예측하는 가우시안 과정 회귀 및 서포트 벡터 머신 모델에 입력합니다."
     },
     "tldr": "Breaking monthly rainfall into frequency components with a tunable Q-factor wavelet transform, then feeding them to Gaussian process regression, gave the most reliable drought forecasts up to two years ahead in north-western Bangladesh.",
     "background": "Droughts hit farming hardest, and north-western Bangladesh, a key rice-growing area, has suffered repeated droughts that cut harvests. Forecasting droughts many months ahead would give farmers and water managers time to prepare, but drought indices change irregularly and are hard to predict from raw data. Earlier drought studies in Bangladesh had not tried long lead times.",
@@ -586,7 +899,27 @@
       "Gaussian process regression",
       "Bangladesh"
     ],
-    "source": "full text"
+    "source": "full text",
+    "titleKo": "가뭄 예측 향상을 위한 웨이블릿 기반 강수 전처리: 조절 가능한 Q-인자 웨이블릿 변환과 최대 중첩 이산 웨이블릿 변환을 이용한 머신러닝 접근법",
+    "tldrKo": "월 강우량을 조절 가능한 Q-인자 웨이블릿 변환으로 주파수 성분으로 분해한 뒤 가우시안 과정 회귀에 입력하자, 방글라데시 북서부에서 최대 2년 앞까지 가장 신뢰할 수 있는 가뭄 예측을 얻었습니다.",
+    "backgroundKo": "가뭄은 농업에 가장 큰 타격을 주며, 주요 벼 재배 지역인 방글라데시 북서부는 수확량을 떨어뜨린 가뭄을 반복해서 겪어 왔습니다. 가뭄을 여러 달 앞서 예측할 수 있다면 농민과 물 관리자가 대비할 시간을 얻을 수 있지만, 가뭄 지수는 불규칙하게 변하여 원자료만으로는 예측하기 어렵습니다. 방글라데시의 기존 가뭄 연구는 긴 선행시간을 시도하지 않았습니다.",
+    "approachKo": "저자들은 다섯 관측소(Bogra, Dinajpur, Ishurdi, Rajshahi, Rangpur)의 1964–2019년 월 강우량과 기온을 사용하여 12개월과 18개월 규모의 표준화 강수증발산 지수(SPEI)를 계산하였습니다. 월 강우량은 조절 가능한 Q-인자 웨이블릿 변환(TQWT)과, 세 가지 필터 계열(Fejér–Korovkin, Daubechies, Coiflet)을 사용한 최대 중첩 이산 웨이블릿 변환(MODWT)으로 성분을 분해하였습니다. 최대 여섯 달의 시차를 포함한 성분을 네 가지 머신러닝 모델(가우시안 과정 회귀 커널 두 가지, 서포트 벡터 머신 커널 두 가지)에 입력하여 6, 12, 18, 24개월 앞의 SPEI를 예측하였습니다. 성능은 MAE, RMSE, R², Willmott 지수로 평가하였습니다.",
+    "relevanceKo": "1년 이상 앞서 발령되는 가뭄 경보는 작물 선택, 관개, 물 배분을 조정할 시간을 줍니다. 이 연구는 널리 구할 수 있는 단일 변수인 월 강우량을 세심하게 전처리하는 것만으로도 장기 예측을 크게 개선할 수 있음을 보여 줍니다. 같은 접근법은 봄 가뭄이 농업과 용수 공급에 영향을 미치는 한국을 포함한 다른 몬순 지역의 가뭄 대비 계획에도 활용될 수 있습니다.",
+    "findingsKo": [
+      "TQWT와 Matern 커널 가우시안 과정 회귀를 결합한 모델(TQWT-MGPR)이 다섯 관측소 모두에서 가장 좋은 하이브리드 모델이었으며, MODWT 기반 모델은 6개월 선행에서만 경쟁력이 있었습니다.",
+      "Bogra에서 TQWT 입력은 12, 18, 24개월 선행의 SPEI-12에 대해 평균 MAE 0.337, 0.432, 0.479를 기록하여 어떤 MODWT 필터보다도 낮았습니다.",
+      "SPEI-18의 경우, 모든 선행시간에 대한 TQWT-MGPR의 평균 MAE는 다섯 관측소에서 0.203–0.264였으며, MODWT Fejér–Korovkin 방식은 0.305–0.459였습니다.",
+      "분해하지 않은 원시 강우를 입력한 모델은 성능이 낮았으며, 시차가 가장 많은(여섯 달) 입력 조합이 가장 좋았습니다.",
+      "선행시간이 길어질수록 정확도는 떨어졌지만, Bogra의 2016–2017년 가뭄과 같은 주요 건조기 대부분은 여전히 포착되었습니다."
+    ],
+    "keywordsKo": [
+      "가뭄 예측",
+      "SPEI",
+      "웨이블릿 분해",
+      "TQWT",
+      "가우시안 과정 회귀",
+      "방글라데시"
+    ]
   },
   {
     "id": "our-2024-hwang-raindrop-enclosure",
@@ -602,7 +935,8 @@
     "figure": {
       "src": "assets/img/study/our-2024-hwang-raindrop-enclosure.webp",
       "caption": "Workflow of the study: recorded raindrop sounds are cut into 1 s, 10 s or 1 min segments, four features are extracted from each spectrogram, and XGBoost first detects rain and then estimates its intensity, checked against a disdrometer.",
-      "credit": "Figure 1 from Hwang et al. (2024), Sensors, CC BY 4.0."
+      "credit": "Figure 1 from Hwang et al. (2024), Sensors, CC BY 4.0.",
+      "captionKo": "연구 흐름도: 녹음한 빗방울 소리를 1초, 10초 또는 1분 구간으로 자르고, 각 스펙트로그램에서 네 가지 특징을 추출한 뒤, XGBoost로 먼저 강우 여부를 판별하고 이어서 강우강도를 추정하며, 그 결과를 우적계(disdrometer)와 비교해 검증합니다."
     },
     "tldr": "A low-cost microphone sealed in a waterproof box can measure rain intensity from the sound of drops hitting the box, and 10-second sound clips give the best balance of accuracy and time detail.",
     "background": "Rain gauges and radars are expensive, so dense networks that capture very local downpours are hard to build. Sound is cheap to record, but earlier acoustic methods were sensitive to their surroundings (umbrellas, vegetation, open microphones), often relied on subjective intensity labels, and mostly sorted rain into a few classes rather than giving a number.",
@@ -623,7 +957,27 @@
       "short-time Fourier transform",
       "disdrometer"
     ],
-    "source": "full text"
+    "source": "full text",
+    "titleKo": "방수 함체로 취득한 빗방울 소리를 활용한 강우 관측: 주파수 분석을 위한 최적 소리 길이 탐색",
+    "tldrKo": "방수 상자에 밀봉한 저가 마이크로 상자에 부딪히는 빗방울 소리를 녹음하면 강우강도를 측정할 수 있으며, 10초 길이의 소리 구간이 정확도와 시간 해상도 사이에서 가장 좋은 균형을 보여 줍니다.",
+    "backgroundKo": "우량계와 레이더는 비싸기 때문에 매우 국지적인 호우까지 포착할 수 있는 조밀한 관측망을 구축하기 어렵습니다. 소리는 저렴하게 녹음할 수 있지만, 기존의 음향 기반 방법은 주변 환경(우산, 식생, 노출된 마이크)에 민감했고, 주관적인 강도 라벨에 의존하는 경우가 많았으며, 강우를 수치로 제시하기보다는 대부분 몇 개의 등급으로 분류하는 데 그쳤습니다.",
+    "approachKo": "연구진은 플라스틱 방수 함체 안에 Raspberry Pi 4와 콘덴서 마이크를 넣어 녹음 장치를 만들었으며, 이 장치는 배경 소음보다는 주로 상자에 부딪히는 빗방울 소리를 듣게 됩니다. 장치는 장마철(2022년 7월 31일–8월 1일)과 비장마철(2022년 11월 28–29일)에 서울 중앙대학교 옥상에 설치되었고, 기준 자료로 쓰인 OTT Parsivel² 광학 우적계 옆에 배치되었습니다. 오디오는 1초, 10초, 1분 구간으로 잘라 단시간 푸리에 변환(short-time Fourier transform)으로 스펙트로그램을 만든 뒤, 평균 음량, 고주파 가중 음량, 음량의 퍼짐, 나타나는 최고 주파수의 네 가지 특징으로 요약했습니다. XGBoost 분류기로 먼저 강우 여부를 판별하고 XGBoost 회귀 모델로 강우강도를 추정했으며, 학습된 모델은 진천의 농촌 지역에 있는 두 번째 지점에서도 시험했습니다.",
+    "relevanceKo": "작고 저렴한 소리 기반 센서를 도시 곳곳에 분산 설치하면 공식 우량계 사이의 공백을 메우고 홍수 경보를 위한 분 단위 강우 정보를 제공할 수 있습니다. 함체가 소리를 일정하게 유지해 주기 때문에, 같은 장치가 재학습 없이도 환경이 매우 다른 지점에서 작동했습니다. 다만 저자들이 지적하듯이, 널리 활용하기 전에 바람, 마이크 간 차이, 온도, 주거 지역 녹음에 따른 사생활 문제 등을 더 살펴보아야 합니다.",
+    "findingsKo": [
+      "네 가지 소리 특징 모두 강우강도가 커질수록 증가했는데, 강한 비일수록 고주파 소리가 더해지기 때문입니다.",
+      "강우 탐지에는 10초 구간이 가장 우수했으며, 정확도 0.909, 오탐률(false alarm ratio) 0.099, 임계성공지수(critical success index) 0.753, F1 점수 0.859를 기록했습니다.",
+      "10초 구간을 사용했을 때 강우강도 추정치는 RMSE 1.675 mm/h, R² 0.798, MAE 0.493 mm/h에 도달했습니다. 1분 구간은 MAE가 약간 더 낮았지만(0.477 mm/h) 시간 해상도가 더 거칠었습니다.",
+      "강한 비는 과소추정되었는데, 이는 학습에 쓰인 강우 자료의 약 92%가 15 mm/h 미만이었기 때문으로 보입니다.",
+      "진천 지점에서 서울 자료로 학습한 모델은 3 mm/h 이상의 비를 정확도 0.931, F1 0.906으로 탐지했고, 1분 단위 강우강도 추정치는 RMSE 1.851 mm/h, R² 0.697을 보였습니다. 다만 매우 약한 비는 자주 놓쳤습니다."
+    ],
+    "keywordsKo": [
+      "음향 강우 관측",
+      "빗방울 소리",
+      "IoT 센서",
+      "XGBoost",
+      "단시간 푸리에 변환",
+      "우적계"
+    ]
   },
   {
     "id": "our-2024-lee-hybrid-et",
@@ -639,7 +993,8 @@
     "figure": {
       "src": "assets/img/study/our-2024-lee-hybrid-et.webp",
       "caption": "Research framework: lagged weather inputs chosen by cross-correlation analysis are decomposed together with MVMD, filtered by K-best feature selection, and used to train CFNN, ELM and BRT models that forecast evapotranspiration 1, 3, 7 and 10 days ahead; the dashed red path shows the standalone models that skip this preprocessing.",
-      "credit": "Figure 2 from Lee et al. (2024), Engineering Applications of Artificial Intelligence. © 2024 Elsevier Ltd. Reproduced with the authors' reuse rights."
+      "credit": "Figure 2 from Lee et al. (2024), Engineering Applications of Artificial Intelligence. © 2024 Elsevier Ltd. Reproduced with the authors' reuse rights.",
+      "captionKo": "연구 체계: 교차상관 분석으로 선택한 시차(lag) 기상 입력 변수를 MVMD로 함께 분해하고, K-best 특징 선택으로 걸러 낸 뒤, CFNN, ELM, BRT 모델을 학습시켜 1, 3, 7, 10일 앞의 증발산을 예측합니다. 빨간 점선 경로는 이 전처리를 거치지 않는 단독 모델을 나타냅니다."
     },
     "tldr": "Decomposing weather inputs together with multivariate variational mode decomposition and keeping only the most useful parts lifted 1- to 10-day evapotranspiration forecasts in California to 'very good' accuracy.",
     "background": "Reference evapotranspiration (ETo) measures how much water crops lose to the air, and daily forecasts of it guide irrigation scheduling and water allocation. ETo depends on several interacting weather variables and behaves non-linearly, so single machine learning models struggle, especially several days ahead. Earlier decomposition methods usually split each input one at a time, missing the links between variables.",
@@ -660,7 +1015,27 @@
       "irrigation",
       "California"
     ],
-    "source": "full text"
+    "source": "full text",
+    "titleKo": "다변량 자료 분해와 특징 선택에 기반한 하이브리드 기계학습 시스템을 이용한 다중 시점 증발산 예측 개선",
+    "tldrKo": "기상 입력 변수를 다변량 변분 모드 분해(multivariate variational mode decomposition)로 함께 분해하고 가장 유용한 성분만 남김으로써, 캘리포니아의 1–10일 앞 증발산 예측 정확도를 '매우 좋음' 수준으로 끌어올렸습니다.",
+    "backgroundKo": "기준 증발산량(reference evapotranspiration, ETo)은 작물이 대기로 잃는 물의 양을 나타내며, 이에 대한 일별 예측은 관개 일정과 용수 배분의 길잡이가 됩니다. ETo는 서로 상호작용하는 여러 기상 변수에 좌우되고 비선형적으로 거동하기 때문에, 단일 기계학습 모델은 특히 며칠 앞을 예측할 때 어려움을 겪습니다. 기존의 분해 기법은 대개 입력 변수를 하나씩 따로 분해하여 변수 사이의 연관성을 놓쳤습니다.",
+    "approachKo": "이 연구는 캘리포니아 관개관리정보시스템(California Irrigation Management Information System)에서 기후 구역마다 1곳씩 고른 관측소 12곳의 20년간(2003–2022) 일 자료를 사용했으며, 이를 학습 기간(2003–2017)과 검증 기간(2018–2022)으로 나누었습니다. 교차상관 및 편교차상관 분석을 통해 최대 3일의 시차를 갖는 7개 입력 변수(일사량, 최고·최저·평균 기온, 이슬점, 증기압, 평균 상대습도)를 선택했습니다. 하이브리드 모델에서는 다변량 변분 모드 분해(MVMD)로 모든 입력 변수를 함께 8개 모드와 잔차로 분해하고(252개 특징), K-Best 선택으로 이 중 176개를 남겼습니다. 세 가지 학습 모델(캐스케이드 전방향 신경망, 극한 학습 기계, 배깅 회귀 트리)을 이 전처리를 적용한 경우와 적용하지 않은 경우로 나누어 1, 3, 7, 10일 앞 예측에 사용했으며, 주로 NSE, RMSE, U95로 평가했습니다.",
+    "relevanceKo": "작물의 물 수요를 1주일 이상 앞서 알면 농민은 필요한 만큼만 관개할 수 있어, 가뭄에 취약한 지역에서 물과 에너지를 절약할 수 있습니다. 이 체계는 일반 기상관측소 변수를 사용하고 과거 증발산량을 입력으로 요구하지 않으므로 다른 지역으로 옮겨 적용하기가 더 쉽습니다. 이와 비슷한 예측은 한국을 비롯하여 건조기에 관개 수요가 정점에 이르는 지역의 농업용수 계획에도 도움이 될 수 있습니다.",
+    "findingsKo": [
+      "전처리를 하지 않으면 세 모델의 검증 성능은 비슷했으며, 1일 앞 예측의 평균 검증 NSE는 세 모델 모두 약 0.81이었습니다.",
+      "하이브리드 모델은 성능이 크게 향상되었습니다. MVMD-KBest-CFNN과 MVMD-KBest-ELM은 1일 앞 예측에서 모두 약 0.96의 검증 NSE와 0.41 mm/d 안팎의 RMSE를 기록했습니다.",
+      "트리 기반(BRT) 모델은 검증 자료보다 학습 자료에 훨씬 더 잘 맞았는데, 이는 과적합의 징후입니다.",
+      "관측소 평균으로 볼 때 최적 모델은 1, 3, 7, 10일 선행시간에 대해 검증 NSE 0.963, 0.958, 0.951, 0.936과 RMSE 0.390–0.517 mm/d를 달성했으며, 10일 앞에서도 0.9 이상('매우 좋음')을 유지했습니다.",
+      "예측은 Moraga처럼 비교적 습윤한 해안 관측소에서 가장 정확했고, Seeley처럼 덥고 건조한 내륙 관측소에서 가장 낮은 성능을 보였습니다."
+    ],
+    "keywordsKo": [
+      "기준 증발산량",
+      "다변량 변분 모드 분해",
+      "특징 선택",
+      "하이브리드 기계학습",
+      "관개",
+      "캘리포니아"
+    ]
   },
   {
     "id": "our-2024-oh-morphometric",
@@ -676,7 +1051,8 @@
     "figure": {
       "src": "assets/img/study/our-2024-oh-morphometric.webp",
       "caption": "Two parallel workflows: basin shape and river-network indices are derived from a digital elevation model (green), extreme-rainfall statistics are derived from satellite precipitation data and clipped to each dam basin (blue), and the two are then correlated.",
-      "credit": "Figure 1 from Oh et al. (2024), Water, CC BY 4.0."
+      "credit": "Figure 1 from Oh et al. (2024), Water, CC BY 4.0.",
+      "captionKo": "두 개의 병렬 작업 흐름: 수치표고모델에서 유역 형상 및 하천망 지수를 도출하고(녹색), 위성 강수 자료에서 극한강우 통계를 도출해 각 댐 유역 범위로 잘라 낸 뒤(파란색), 두 결과 사이의 상관관계를 분석합니다."
     },
     "tldr": "For seven major dam basins in South Korea, wider basins tend to receive larger and more evenly spread extreme rainfall than long, narrow ones, linking basin shape to the rain that feeds dam floods.",
     "background": "The shape of a river basin and the layout of its streams control how quickly rain becomes river flow, which matters for flood risk and dam safety. These 'morphometric' features are easy to measure with GIS, and extreme rainfall can now be estimated from long satellite records. Yet few studies have looked at how basin shape and extreme-rainfall statistics relate to each other.",
@@ -697,7 +1073,27 @@
       "dam basins",
       "South Korea"
     ],
-    "source": "full text"
+    "source": "full text",
+    "titleKo": "지리정보시스템을 이용한 형태학적 분석과 우리나라 주요 댐 유역의 확률강우량과의 관계",
+    "tldrKo": "우리나라 주요 댐 유역 7곳을 분석한 결과, 폭이 넓은 유역일수록 길고 좁은 유역보다 더 크고 공간적으로 고르게 분포하는 극한강우를 받는 경향이 있어, 유역 형상과 댐 홍수를 일으키는 강우 사이의 연관성을 보여 줍니다.",
+    "backgroundKo": "하천 유역의 형상과 하천망의 배치는 비가 얼마나 빨리 하천 유량으로 바뀌는지를 좌우하며, 이는 홍수 위험과 댐 안전에 중요합니다. 이러한 '형태학적(morphometric)' 특성은 GIS로 쉽게 측정할 수 있고, 극한강우는 이제 장기간의 위성 기록으로 추정할 수 있습니다. 그러나 유역 형상과 극한강우 통계 사이의 관계를 살펴본 연구는 드뭅니다.",
+    "approachKo": "저자들은 충주, 화천, 대청, 소양강, 안동, 섬진강, 괴산의 7개 댐 유역을 연구했습니다. 90 m 수치표고모델에서 Horton–Strahler 차수 체계로 하천망을 추출하고, 형상 지수(형상계수(form factor), 신장비(elongation ratio), 세장비(fineness ratio), 형태계수(shape factor), 원형비(circularity ratio))와 하천망 비(분기비, 길이비, 면적비)를 계산했습니다. 극한강우는 PERSIANN-CCS-CDR 위성 자료(0.04° 격자, 3시간 간격, 1983–2020)에서 얻었으며, 지상 관측소 60곳의 자료와 비교해 검증했습니다. 12개 지속기간별 연최대치에 Gumbel 분포를 적합하고, 모든 격자에 대해 100년 빈도 강우량을 계산했습니다. 이후 이 값들의 유역 평균과 공간 표준편차를 형태학적 지수와 상관 분석했습니다.",
+    "relevanceKo": "댐 운영자와 기술자는 한 유역에 극한강우가 얼마나 많이 내릴 수 있는지뿐 아니라 얼마나 불균등하게 내릴 수 있는지도 알아야 합니다. 불균등한 강우는 댐 안전을 위협하는 급격한 홍수를 일으킬 수 있기 때문입니다. 이 연구는 무료로 이용할 수 있는 표고 자료와 위성 자료를 사용하여, 쉽게 측정되는 유역 형상 지수가 극한강우 패턴에 관한 정보를 담고 있음을 보여 줍니다. 이는 수백만 명에게 물을 공급하는 우리나라 주요 다목적댐의 홍수 안전성을 검토하는 데 유용합니다.",
+    "findingsKo": [
+      "대부분의 댐 유역은 산지 지형을 반영하여 폭이 넓고 방사형에 가까운 형상과 많은 하천 분기를 보였습니다. 예를 들어 충주댐 유역에는 5차 하천까지 299개의 하천이 있으며 분기비는 4.125입니다.",
+      "위성 기반 24시간 Gumbel 매개변수와 100년 빈도 강우량은 지상 관측소 결과와 중앙값 및 평균이 거의 같았습니다.",
+      "폭이 넓은 유역일수록 강우 통계값이 크고 유역 내 변동이 작은 경향이 있었던 반면, 길쭉하거나 원형에 가까운 유역은 값이 작고 공간적 변동이 컸습니다. 유역 크기와의 관련성은 약 9시간 이상의 지속기간에서 더 뚜렷해졌습니다.",
+      "강우의 공간 변동성은 하천망의 발달 정도와도 관련이 있었지만, 논문은 이 관계가 복잡하다고 언급합니다.",
+      "민감도 실험에서 Gumbel 척도 매개변수가 1 표준편차만큼 변하면 100년 빈도 강우량이 약 105.8 mm 달라졌으며, 위치 매개변수의 경우에는 약 19.2 mm 달라졌습니다."
+    ],
+    "keywordsKo": [
+      "형태학적 분석",
+      "GIS",
+      "PERSIANN-CCS-CDR",
+      "확률강우량",
+      "댐 유역",
+      "대한민국"
+    ]
   },
   {
     "id": "our-2024-lee-hydraulic-geometry",
@@ -713,7 +1109,8 @@
     "figure": {
       "src": "assets/img/study/our-2024-lee-hydraulic-geometry.webp",
       "caption": "Peak velocity, depth and width at gauging stations plotted against peak discharge for one storm in each basin (log scales): width and depth grow with discharge as the river moves downstream, while peak velocity stays almost flat.",
-      "credit": "Figure 3 from Lee and Yoo (2024), Journal of Hydrology. © 2024 Elsevier B.V. Reproduced with the authors' reuse rights."
+      "credit": "Figure 3 from Lee and Yoo (2024), Journal of Hydrology. © 2024 Elsevier B.V. Reproduced with the authors' reuse rights.",
+      "captionKo": "각 유역의 호우 사상 하나에 대해 수위관측소별 첨두유속, 수심, 하폭을 첨두유량에 대해 도시한 그림(로그 축): 하천이 하류로 갈수록 하폭과 수심은 유량과 함께 증가하지만, 첨두유속은 거의 일정하게 유지됩니다."
     },
     "tldr": "As a river grows downstream during a storm, its channel gets wider and deeper but the peak flow speed barely changes, which supports the 'constant velocity' assumption used in many flood models.",
     "background": "As a river collects more water downstream, its channel tends to get wider and deeper, and the water may speed up. These patterns are described by 'downstream hydraulic geometry' – simple power laws that tie discharge to velocity, width, depth, slope and roughness. Many rainfall–runoff models assume that the flow velocity stays about the same throughout a basin during one storm, but this assumption has rarely been checked against storm-time measurements.",
@@ -734,7 +1131,27 @@
       "power law",
       "Korea"
     ],
-    "source": "full text"
+    "source": "full text",
+    "titleKo": "국내 두 유역의 하류 방향 수리기하 산정 방법 비교: 첨두유속을 중심으로",
+    "tldrKo": "호우 동안 하천이 하류로 가며 커질 때 하도는 넓고 깊어지지만 첨두유속은 거의 변하지 않으며, 이는 많은 홍수 모형에서 쓰이는 '일정 유속' 가정을 뒷받침합니다.",
+    "backgroundKo": "하천이 하류로 가면서 더 많은 물을 모으면 하도는 넓어지고 깊어지는 경향이 있으며, 물의 흐름도 빨라질 수 있습니다. 이러한 양상은 '하류 방향 수리기하(downstream hydraulic geometry)'로 설명되는데, 이는 유량을 유속, 하폭, 수심, 경사, 조도와 연결하는 간단한 멱법칙입니다. 많은 강우–유출 모형은 한 호우 동안 유역 전체에서 유속이 거의 같다고 가정하지만, 이 가정이 호우 시 실측 자료로 검증된 경우는 드뭅니다.",
+    "approachKo": "저자들은 두 가지 고전적 이론 경로, 즉 Leopold와 Langbein의 엔트로피 기반 분석(Leopold와 Maddock, 1953을 토대로 함)과 Huang과 Nanson(2000)의 최대 유사 이송 접근법을 검토하고, 연속방정식, Manning 공식, Du Boys 유사 이송식을 결합한 세 번째 접근법을 제안합니다. 이어서 상류에 댐이 없는 국내 두 댐 유역의 현장 측정 자료를 사용합니다. 충주댐 유역의 수위관측소 21곳과 남강댐 유역의 8곳이며, 각 유역에서 16개 호우 사상을 분석했습니다. 각 호우에 대해 첨두유속, 하폭, 수심을 추출하고, t-검정으로 첨두유속이 하류 방향 거리에 따라 변하는지 확인했으며, 유량에 대한 멱법칙을 적합하여 이론값 및 세계 여러 연구 결과와 비교했습니다.",
+    "relevanceKo": "첨두유속이 일정하다고 가정하면, 측정 자료가 적은 곳에서도 홍수가 유역을 얼마나 빨리 통과하는지 추정할 수 있습니다. 이 연구는 국내 하천에서 이 간편한 가정에 더 확고한 이론적·관측적 근거를 제공합니다. 이는 단위도와 댐의 가능최대홍수량 산정 등 실무 홍수 설계를 뒷받침합니다.",
+    "findingsKo": [
+      "모든 이론적 접근법은 작은 유속 지수를 제시합니다. Leopold와 Langbein은 약 0.09, 엔트로피 이론을 적용한 Huang과 Nanson은 0.016, 새로운 결합 접근법은 약 0.10입니다.",
+      "32개 호우 사상 중 30개에서 첨두유속의 하류 방향 경향은 5% 유의수준에서 통계적으로 유의하지 않았고, 1% 유의수준에서는 유의한 사상이 하나도 없었습니다.",
+      "호우 사상 전체에 대한 유속, 수심, 하폭의 평균 지수는 충주 유역에서 0.114, 0.472, 0.420, 남강 유역에서 0.112, 0.442, 0.450이었습니다.",
+      "하폭과 수심은 모든 호우에서 유량과 함께 일관되게 증가했지만, 유속 경향은 호우마다 달라 약간 증가하기도 하고 약간 감소하기도 했습니다.",
+      "세계 여러 연구와 비교하면 하폭 지수는 0.4–0.6의 좁은 범위에 머무르는 반면, 수심(0.2–0.6)과 유속(0.0–0.4)은 더 넓게 분포합니다. 저자들은 많은 유사량이 국내 하천에서 수심 지수가 비교적 높은 이유일 수 있다고 봅니다."
+    ],
+    "keywordsKo": [
+      "수리기하",
+      "첨두유속",
+      "하폭",
+      "수심",
+      "멱법칙",
+      "한국"
+    ]
   },
   {
     "id": "our-2023-lee-wavelet-flow",
@@ -750,7 +1167,8 @@
     "figure": {
       "src": "assets/img/study/our-2023-lee-wavelet-flow.webp",
       "caption": "How strongly each long-term flow fluctuation index agrees with the dominant wavelet frequency, for the three calculation methods. Method (2) – averaging yearly flow characteristics first – gives the most consistent agreement.",
-      "credit": "Figure 12 from Lee et al. (2023), Water, CC BY 4.0."
+      "credit": "Figure 12 from Lee et al. (2023), Water, CC BY 4.0.",
+      "captionKo": "세 가지 계산 방법별로 각 장기 유량 변동 지수가 지배적인 웨이블릿 주파수와 얼마나 강하게 일치하는지를 나타낸 그림. 연별 유량 특성을 먼저 평균하는 방법 (2)가 가장 일관된 일치를 보입니다."
     },
     "tldr": "When summarising how much a river's flow swings over many years, the order of calculation matters a lot – and averaging the yearly flow statistics first, then computing the index, gives the most reliable result.",
     "background": "Korea's rain falls mostly in summer, so river flows swing sharply within a short time, affecting flood risk, water supply and river ecology. Several indices describe these swings, such as the ratio of maximum to minimum flow. However, past studies calculated long-term versions of these indices in different ways and over different periods, which made results hard to compare.",
@@ -770,7 +1188,26 @@
       "river regime coefficient",
       "regionalization"
     ],
-    "source": "full text"
+    "source": "full text",
+    "titleKo": "웨이블릿 분석의 주파수 특성을 이용한 장기 유량 변동 산정 방법의 평가",
+    "tldrKo": "하천 유량이 여러 해에 걸쳐 얼마나 크게 변동하는지를 요약할 때는 계산 순서가 결과에 큰 영향을 미치며, 연별 유량 통계를 먼저 평균한 뒤 지수를 계산하는 방법이 가장 신뢰할 만한 결과를 줍니다.",
+    "backgroundKo": "우리나라는 비가 주로 여름에 내리기 때문에 하천 유량이 짧은 기간에 크게 변동하며, 이는 홍수 위험, 용수 공급, 하천 생태에 영향을 미칩니다. 최대 유량과 최소 유량의 비처럼 이러한 변동을 나타내는 여러 지수가 있습니다. 그러나 과거 연구들은 이 지수들의 장기값을 서로 다른 방식과 기간으로 계산하여 결과를 비교하기 어려웠습니다.",
+    "approachKo": "이 연구는 국내 8개 댐 유역의 36년간(1986–2021) 일 유입량 자료를 사용합니다. 10개의 유량 변동 지수를 세 가지 방법으로 계산합니다. (1) 매년 지수를 계산한 뒤 평균하는 방법, (2) 연별 유량 특성을 평균한 뒤 지수를 계산하는 방법, (3) 전체 기록으로 지수를 한 번에 계산하는 방법입니다. 어떤 방법이 가장 의미 있는지 판단하기 위해, 저자들은 계절 차분한 유입량에 Morlet 웨이블릿 분석을 수행하고 전역 웨이블릿 파워가 가장 강한 주파수를 찾습니다. 그런 다음 각 지수와 이 주파수의 상관관계를 분석하고, Ward의 계층적 군집분석으로 유역을 분류합니다.",
+    "relevanceKo": "댐 운영자는 홍수 안전을 위한 방류와 가뭄에 대비한 저류 사이에서 균형을 잡아야 하며, 신뢰할 만한 유량 변동성 척도는 그 계획에 도움이 됩니다. 이 연구는 어떤 댐이나 하천 지점에도 적용할 수 있는, 명확하고 재현 가능한 장기 유량 지표 산정 절차를 제시합니다. 이는 어떤 유역에 신규 저류시설이나 하천 공사 같은 조치가 필요한지 판단하는 데 도움이 될 수 있습니다.",
+    "findingsKo": [
+      "계산 방법에 따라 결과가 극적으로 달라집니다. 충주댐의 최대/최소 유량비는 방법 (1)에서 약 8,724, 방법 (2)에서 1,060, 방법 (3)에서 151,264입니다.",
+      "지배적인 비계절 주파수가 커질수록 고유량 지수는 증가하고 저유량 지수는 감소합니다. 즉, 변동이 잦을수록 저유량에 비해 홍수가 상대적으로 더 강해집니다.",
+      "방법 (2)가 웨이블릿 주파수와 가장 잘 일치하여 평균 R²가 0.728이었고, 방법 (1)은 0.686, 방법 (3)은 0.559였습니다.",
+      "규모가 작은 댐 유역일수록 지배 주기가 짧게 나타납니다. 충주댐의 경우 가장 강한 비계절 주기는 약 11.7일마다 반복됩니다.",
+      "유역 군집분석에서 가장 큰 두 댐은 일관되게 별도의 그룹을 이루었으며, 방법 (2)가 웨이블릿 특성에 따른 군집 결과와 가장 잘 일치했습니다."
+    ],
+    "keywordsKo": [
+      "유량 변동",
+      "웨이블릿 분석",
+      "댐 유입량",
+      "하상계수",
+      "지역화"
+    ]
   },
   {
     "id": "our-2023-narimani-baseflow",
@@ -786,7 +1223,8 @@
     "figure": {
       "src": "assets/img/study/our-2023-narimani-baseflow.webp",
       "caption": "Overview of the study's three parts: checking separation methods against a conductivity-based mass balance filter, testing the effect of wet and dry years, and probing the uncertainty of digital filter methods.",
-      "credit": "Graphical abstract from Narimani et al. (2023), Journal of Hydrology: Regional Studies, CC BY-NC-ND 4.0."
+      "credit": "Graphical abstract from Narimani et al. (2023), Journal of Hydrology: Regional Studies, CC BY-NC-ND 4.0.",
+      "captionKo": "연구의 세 부분 개요: 전기전도도 기반 질량수지 필터로 분리 방법을 검증하고, 습윤년과 건조년의 영향을 시험하며, 디지털 필터 방법의 불확실성을 탐색합니다."
     },
     "tldr": "No single method wins everywhere: the Chapman filter best matched a chemistry-based baseflow reference in the Urmia Lake Basin, but Eckhardt's filter was the most dependable across wet and dry years, during floods, and for reflecting groundwater input.",
     "background": "Baseflow is the slow, steady part of river flow fed by groundwater, and it keeps rivers running between storms. In Iran's Urmia Lake Basin, where the lake level has fallen sharply, earlier work found that about 70% of river runoff into the lake comes from groundwater-fed baseflow. Because baseflow cannot be measured directly, different separation methods can give very different answers, and their uncertainties need to be understood.",
@@ -807,7 +1245,27 @@
       "Urmia Lake",
       "climate variability"
     ],
-    "source": "full text"
+    "source": "full text",
+    "titleKo": "이란 우르미아 호수 유역의 기저유출 분리에서 기후 조건과 지하수의 역할",
+    "tldrKo": "모든 곳에서 가장 좋은 단일 방법은 없습니다. 우르미아 호수 유역에서 Chapman 필터는 수질화학 기반 기저유출 기준값과 가장 잘 일치했지만, 습윤년과 건조년, 홍수 기간, 지하수 유입의 반영 측면에서는 Eckhardt 필터가 가장 믿을 만했습니다.",
+    "backgroundKo": "기저유출은 지하수가 공급하는 하천 흐름의 느리고 꾸준한 부분으로, 호우와 호우 사이에도 하천이 흐르게 해 줍니다. 호수 수위가 급격히 낮아진 이란의 우르미아 호수 유역에서는, 기존 연구에 따르면 호수로 유입되는 하천 유출의 약 70%가 지하수로 공급되는 기저유출입니다. 기저유출은 직접 측정할 수 없기 때문에 분리 방법에 따라 결과가 크게 달라질 수 있으며, 그 불확실성을 이해할 필요가 있습니다.",
+    "approachKo": "이 연구는 면적 51,876 km²의 유역에서 수위관측소 14곳의 장기 일 유량, 우량계 12곳의 연 강우량, 월별 전기전도도(EC) 자료를 사용합니다. 세 가지 도해법(고정 구간법, 이동 구간법, 국부 최소법)과 네 가지 디지털 필터(Lyne & Hollick, Chapman, Eckhardt, EWMA)를 기준으로 삼은 EC 기반 질량수지 필터와 비교했으며, RMSE, Taylor 기술 점수(Taylor skill score), 수정 Kling–Gupta 효율로 평가했습니다. 표준강수지수(Standardized Precipitation Index)로 습윤년과 건조년을 구분하여 기후가 각 방법에 미치는 영향을 살펴보았고, 두 가지 필터 불확실성을 시험했습니다. 하나는 감수상수 α(0.80에서 0.98까지 변화)에 대한 민감도이고, 다른 하나는 상류 관측소와 대수층 위에 위치한 하류 관측소를 이용하여 각 필터가 지하수 함양을 얼마나 잘 반영하는지입니다.",
+    "relevanceKo": "건기의 국내 하천을 포함하여 많은 하천은 지하수에 의존해 흐름을 유지합니다. 기저유출 분리 방법을 신중하게 선택하고 조정하면, 우르미아 호수에서 일어난 것처럼 하천과 호수를 마르게 하지 않으면서 지하수를 얼마나 이용할 수 있는지 물 관리자가 판단하는 데 도움이 됩니다. 또한 이 연구는 감수상수와 같은 방법의 설정값이 방법 자체의 선택만큼이나 결과를 크게 바꿀 수 있음을 학생들에게 보여 줍니다.",
+    "findingsKo": [
+      "하천의 EC는 습윤한 달(3–5월)에 낮고 9월부터 1월까지 높았으며, 이 덕분에 월별 EC를 질량수지 필터에 활용하여 기저유출을 분리할 수 있었습니다.",
+      "이 기준과 비교했을 때 Chapman 필터가 가장 좋은 점수(Taylor 점수 중앙값 0.49, KGE′ 0.1)를 얻었으며, EWMA는 유량의 95–99%를 기저유출로 분류하여 명백히 과대추정했습니다.",
+      "Eckhardt 방법은 습윤년과 건조년 모두에서 첨두유량 시기의 기저유출을 가장 잘 추적했고, Chapman 필터와 Lyne & Hollick 필터는 첨두보다 늦게 반응했습니다.",
+      "Eckhardt 필터와 Lyne & Hollick 필터가 α에 가장 민감했습니다. 한 관측소에서는 α가 0.80에서 0.98로 증가함에 따라 Eckhardt 기저유출지수가 0.98에서 0.023으로 떨어졌으며, α = 0.92를 넘으면 모든 필터가 제대로 작동하지 못했습니다.",
+      "Eckhardt 방법만이 대수층의 영향을 포착하여 상류에서는 34%, 대수층 위 하류 관측소에서는 78%의 기저유출지수를 보였지만, 다른 필터들은 두 지점에서 거의 같은 값을 주었습니다."
+    ],
+    "keywordsKo": [
+      "기저유출 분리",
+      "지하수 함양",
+      "전기전도도",
+      "디지털 필터",
+      "우르미아 호수",
+      "기후 변동성"
+    ]
   },
   {
     "id": "our-2023-lee-infrared-camera-dsd",
@@ -823,7 +1281,8 @@
     "figure": {
       "src": "assets/img/study/our-2023-lee-infrared-camera-dsd.webp",
       "caption": "Workflow of the method: rain streaks are separated from the background of night-time CCTV video, each streak is sized, and the drops are combined into a raindrop size distribution and a rain rate.",
-      "credit": "Figure 2 from Lee et al. (2023), Atmospheric Measurement Techniques, CC BY 4.0."
+      "credit": "Figure 2 from Lee et al. (2023), Atmospheric Measurement Techniques, CC BY 4.0.",
+      "captionKo": "방법의 흐름도: 야간 CCTV 영상의 배경에서 빗줄기를 분리하고, 각 빗줄기의 크기를 측정한 뒤, 빗방울들을 종합하여 우적크기분포와 강우강도를 산정합니다."
     },
     "tldr": "An ordinary infrared CCTV camera can measure raindrop sizes and rain rate at night, giving results broadly in line with a laser disdrometer.",
     "background": "Rain gauges and disdrometers give accurate rainfall data but are sparse and costly. Surveillance cameras, on the other hand, are everywhere in cities, and many have infrared lighting for night use. If their video could be turned into rainfall measurements, they could fill gaps in urban rainfall monitoring, including at night when visible-light methods fail.",
@@ -844,7 +1303,27 @@
       "computer vision",
       "disdrometer"
     ],
-    "source": "full text"
+    "source": "full text",
+    "titleKo": "어두운 조건에서 적외선 감시 카메라를 이용한 우적크기분포 및 강우강도 추정",
+    "tldrKo": "일반 적외선 CCTV 카메라로 야간에도 빗방울 크기와 강우강도를 측정할 수 있으며, 그 결과는 레이저 우적계와 대체로 일치합니다.",
+    "backgroundKo": "우량계와 우적계는 정확한 강우 자료를 제공하지만 설치 밀도가 낮고 비용이 많이 듭니다. 반면 감시 카메라는 도시 어디에나 있으며, 상당수는 야간 촬영을 위한 적외선 조명을 갖추고 있습니다. 이 영상을 강우 측정값으로 바꿀 수 있다면, 가시광 기반 방법이 작동하지 않는 야간을 포함하여 도시 강우 관측의 공백을 메울 수 있습니다.",
+    "approachKo": "서울 중앙대학교 옥상에 적외선 CCTV 카메라와 PARSIVEL 레이저 우적계를 설치했습니다. K-최근접 이웃(K-nearest-neighbour) 배경 차분기를 이용해 영상에서 빗줄기를 배경과 분리한 다음, 필터링, 라벨링, 측정을 수행했습니다. 광학 기하와 카메라의 피사계 심도를 이용해 각 빗줄기를 빗방울 직경과 낙하 속도로 변환하고, 이를 종합하여 우적크기분포와 강우강도를 산정했습니다. 결과는 2022년 3월과 9월의 야간 강우 사상 두 건(강우량 약 19.5 mm와 48.7 mm)에 대해 우적계 자료와 비교하여 검증했습니다.",
+    "relevanceKo": "도시에는 이미 수천 대의 CCTV 카메라가 있으므로, 이를 강우 센서로 바꾸면 도시 홍수 경보를 위한 조밀하고 저렴한 강우 자료를 얻을 수 있습니다. 이 연구는 많은 집중호우가 발생하는 어두운 시간대에도 이 아이디어가 작동함을 보여 줍니다. 이는 표준 관측기기를 대체하는 것이 아니라 함께 활용하는, 국내 도시의 카메라 기반 강우 관측망을 향한 한 걸음입니다.",
+    "findingsKo": [
+      "카메라로 산정한 빗방울 수농도는 mm당·m³당 100–1000개 범위였습니다.",
+      "0.5–1.5 mm 크기의 빗방울에서는 카메라가 우적계와 잘 일치했으며, 두 사상의 RMSE는 각각 mm당·m³당 72.3개와 131.6개였습니다.",
+      "15분 단위 우적계 강우강도와 비교했을 때 평균 절대 백분율 오차는 첫 번째 사상에서 49%, 두 번째 사상에서 23%였습니다.",
+      "카메라는 큰 빗방울을 과다 계수하는 경향이 있었는데, 겹친 빗줄기가 더 큰 빗방울처럼 보이는 것이 한 원인입니다.",
+      "15분 길이의 영상을 처리하는 데 일반 CPU로 약 50초가 걸렸습니다."
+    ],
+    "keywordsKo": [
+      "CCTV",
+      "적외선 카메라",
+      "우적크기분포",
+      "강우강도",
+      "컴퓨터 비전",
+      "우적계"
+    ]
   },
   {
     "id": "our-2023-lee-clark-pmf",
@@ -860,7 +1339,8 @@
     "figure": {
       "src": "assets/img/study/our-2023-lee-clark-pmf.webp",
       "caption": "Unit hydrographs for the Hapcheon Dam basin: the ordinary-condition hydrograph (thin line) versus versions adjusted for extreme rainfall. The study's method (thick line) gives a faster, higher peak than the ordinary case while avoiding the large scatter of earlier approaches.",
-      "credit": "Figure 6 from Lee and Yoo (2023), Hydrology Research, CC BY 4.0."
+      "credit": "Figure 6 from Lee and Yoo (2023), Hydrology Research, CC BY 4.0.",
+      "captionKo": "합천댐 유역의 단위도: 평상시 조건의 단위도(가는 선)와 극한강우에 맞게 조정한 단위도들의 비교. 이 연구의 방법(굵은 선)은 평상시보다 더 빠르고 높은 첨두를 주면서도 기존 방법들의 큰 편차를 피합니다."
     },
     "tldr": "Using the estimated channel flow speed during extreme rain, the study offers a consistent way to adjust unit hydrograph parameters for designing dams against the probable maximum flood in Korea.",
     "background": "Dams must be designed to survive the probable maximum flood (PMF) – the flood produced by the largest rainfall physically plausible. Engineers usually compute it with a unit hydrograph, but under such extreme rain a basin responds much faster and more sharply than in ordinary storms. Earlier Korean guidelines adjusted the Clark unit hydrograph parameters in data-dependent ways that gave inconsistent results and could not be used where no runoff records exist.",
@@ -880,7 +1360,26 @@
       "dam safety",
       "Korea"
     ],
-    "source": "full text"
+    "source": "full text",
+    "titleKo": "가능최대홍수량 산정을 위한 Clark 단위도 매개변수의 결정",
+    "tldrKo": "이 연구는 극한강우 시 추정한 하도 유속을 이용하여, 우리나라에서 가능최대홍수량에 대비한 댐 설계를 위해 단위도 매개변수를 일관되게 조정하는 방법을 제시합니다.",
+    "backgroundKo": "댐은 물리적으로 가능한 최대 강우로 발생하는 홍수인 가능최대홍수량(probable maximum flood, PMF)을 견디도록 설계되어야 합니다. 기술자들은 보통 단위도로 이를 계산하지만, 이런 극한강우에서는 유역이 평상시 호우보다 훨씬 빠르고 급격하게 반응합니다. 기존의 국내 지침은 Clark 단위도 매개변수를 자료에 의존하는 방식으로 조정하여 결과가 일관되지 않았고, 유출 기록이 없는 곳에서는 적용할 수 없었습니다.",
+    "approachKo": "이 연구는 국내 주요 댐 유역 16곳을 대상으로 합니다. 각 댐의 상류 소유역에 대해 가능최대강수량 조건의 첨두유량을 합리식(유출계수는 SCS 유출곡선지수로 산정)으로 추정하고, 이를 Manning 공식으로 하도 유속으로 환산하며, 값이 수렴할 때까지 Clark 모형과 반복 계산합니다. 한 호우 동안 첨두유속이 하류 방향으로 거의 일정하다고 가정하면, 이 유속으로 유역 전체의 도달시간을 구할 수 있고, 저류상수는 두 값 사이의 고정된 비율로부터 구해집니다. 이 방법은 관측된 극한 사상으로 검증했으며, 기존 국내 보고서 세 건 및 영국과 호주의 실무와 비교했습니다.",
+    "relevanceKo": "댐 안전은 댐이 겪을 수 있는 최악의 홍수를 신뢰성 있게 추정하는 데 달려 있습니다. 이 방법은 국내 기술자에게 이러한 설계홍수량을 정하는 더 간단하고 일관된 방법을 제공하며, 유출 기록이 없는 유역에서도 적용할 수 있습니다. 극한강우에 대한 우려가 커지는 가운데, 이는 하류 지역사회의 안전에 중요합니다.",
+    "findingsKo": [
+      "극한강우 시 추정한 하도 첨두유속은 5.1–7.1 m/s 범위였으며, 평균은 약 6.1 m/s였습니다.",
+      "관측된 극한 사상에 대해 모의한 댐 첨두 유입량은 실측 첨두값과 9% 미만의 차이를 보였습니다.",
+      "극한강우 조건의 Clark 매개변수는 평상시 값의 39–53%였으며, 평균은 약 44%였습니다.",
+      "이 비율을 적용하면 단위도의 첨두는 평상시의 44% 시점에 발생하고 첨두유량은 평상시의 227%에 이릅니다. 이는 영국이나 호주의 조정보다 큰 변화로, 우리나라의 몬순 기후를 반영한 것으로 보입니다.",
+      "그 결과 산정된 PMF는 100년 빈도 홍수량의 4.48–9.44배(평균 6.77배)로, 평균적으로는 기존 보고서와 비슷했지만 유역 간 일관성은 훨씬 높았습니다."
+    ],
+    "keywordsKo": [
+      "가능최대홍수량",
+      "Clark 단위도",
+      "하도 유속",
+      "댐 안전",
+      "한국"
+    ]
   },
   {
     "id": "our-2023-cha-seoul-rainstorm",
@@ -896,7 +1395,8 @@
     "figure": {
       "src": "assets/img/study/our-2023-cha-seoul-rainstorm.webp",
       "caption": "How the secondary peak constant (SPC) works: a storm is split into four quarters (Q1–Q4), the largest burst becomes the 1st peak, and any other quarter whose maximum exceeds the SPC share of that peak counts as an extra peak.",
-      "credit": "Figure 5 from Cha et al. (2023), Journal of Korea Water Resources Association, CC BY 4.0."
+      "credit": "Figure 5 from Cha et al. (2023), Journal of Korea Water Resources Association, CC BY 4.0.",
+      "captionKo": "2차 첨두 상수(SPC)의 작동 방식: 호우를 네 구간(Q1–Q4)으로 나누고, 가장 큰 강우 집중을 1차 첨두로 정하며, 최댓값이 그 첨두의 SPC 비율을 넘는 다른 구간은 추가 첨두로 계산합니다."
     },
     "tldr": "Minute-scale rain records from 24 Seoul gauges show that most heavy storms have more than one peak and that the biggest burst usually comes late in the storm, unlike the single third-quarter peak assumed in Korean design rainfall.",
     "background": "Korean design rainfall for drainage and flood works uses the modified Huff method, which places a single rainfall peak in the third quarter of a storm. Real storms, such as the August 2022 downpour that flooded parts of Seoul, often look different and can contain several bursts. Earlier studies mostly used hourly data and had no clear rule for deciding what counts as a separate peak.",
@@ -916,7 +1416,26 @@
       "Seoul",
       "urban flooding"
     ],
-    "source": "full text"
+    "source": "full text",
+    "titleKo": "서울 지역 독립 호우 사상의 시간적 특성에 대한 종합 분석: 단위시간과 2차 첨두 상수의 변화를 중심으로",
+    "tldrKo": "서울 우량계 24곳의 분 단위 강우 기록을 분석한 결과, 대부분의 강한 호우는 첨두가 둘 이상이며 가장 큰 강우 집중은 대개 호우 후반에 나타납니다. 이는 국내 설계강우에서 가정하는 3분위 단일 첨두와 다릅니다.",
+    "backgroundKo": "배수 및 치수 시설을 위한 국내 설계강우는 수정 Huff 방법을 사용하며, 이 방법은 호우의 3분위에 단일 강우 첨두를 배치합니다. 그러나 서울 일부 지역을 침수시킨 2022년 8월 집중호우처럼 실제 호우는 형태가 다른 경우가 많고, 여러 번의 강우 집중을 포함할 수 있습니다. 기존 연구는 주로 시간 단위 자료를 사용했고, 무엇을 별도의 첨두로 볼 것인지에 대한 명확한 기준이 없었습니다.",
+    "approachKo": "저자들은 서울의 기상청(KMA) ASOS/AWS 우량계 24곳의 분 단위 강우 자료(2000–2022)를 사용하여 6시간 무강우 간격으로 독립 호우를 분리하고, 자료를 10, 20, 30, 60분 단위로 집계했습니다. 그런 다음 새로운 지수인 2차 첨두 상수(secondary peak constant, SPC)를 제안했습니다. 호우를 Huff 4분위로 나눈 뒤, 어떤 분위의 최댓값이 가장 큰 첨두의 SPC배 이상이면 추가 첨두로 계산합니다. SPC 값은 0.3부터 0.8까지 시험했고, 이 방법을 동작(KMA) 우량계의 2022년 8월 8일 호우에 적용했습니다.",
+    "relevanceKo": "강우 집중의 시점과 횟수는 도시 배수시설에 한꺼번에 도달하는 물의 양을 결정하므로, 형태가 잘못된 설계호우는 홍수 첨두를 과소평가할 수 있습니다. 이 서울 분석은 기술자와 도시 계획가에게 국내 설계강우 패턴을 재검토할 근거를 제공하며, 어디서든 다중 첨두 호우를 기술할 수 있는 간단하고 조정 가능한 도구(SPC)를 제시합니다.",
+    "findingsKo": [
+      "10분 자료로 구성한 호우는 총강우량이 가장 크고(모든 우량계에서 평균 80 mm 이상), 지속기간이 가장 길며(약 12–13시간), 평균 강우강도가 가장 높았습니다(7.2 mm/h; 20, 30, 60분은 각각 5.4, 4.2, 3.6 mm/h).",
+      "시간 단위와 관계없이 가장 큰 첨두는 호우의 마지막 분위(Q4)에 가장 자주 나타났으며, 두 번째로 큰 첨두는 대개 첫 번째 첨두와 인접한 분위에 나타났습니다.",
+      "다중 첨두 호우는 흔했습니다. SPC 0.3에서는 호우의 88.8–98.6%, SPC 0.8에서도 여전히 30.2–47.0%가 다중 첨두였으며, SPC 0.7 이하에서는 그 비율이 대체로 50%를 넘었고 호우당 평균 첨두 수는 1.5–3.4개였습니다.",
+      "2022년 8월 8일 호우는 SPC 0.5에서 가장 큰 시간 첨두(133.5 mm)가 2분위에, 두 번째 첨두(69.0 mm)가 1분위에 나타나, Huff 설계 패턴의 Q3 단일 첨두와 일치하지 않았습니다."
+    ],
+    "keywordsKo": [
+      "호우 사상",
+      "2차 첨두 상수",
+      "시간 분포",
+      "Huff 방법",
+      "서울",
+      "도시 홍수"
+    ]
   },
   {
     "id": "our-2023-byun-cctv-rain-db",
@@ -932,7 +1451,8 @@
     "figure": {
       "src": "assets/img/study/our-2023-byun-cctv-rain-db.webp",
       "caption": "Workflow for turning CCTV rain videos into a training database: frames are extracted, rain streaks are separated from the background, informative regions are selected and resized, images are augmented, and the set is checked with a rainfall-estimation model.",
-      "credit": "Figure 3 from Byun et al. (2023), Journal of Korea Water Resources Association, CC BY 4.0."
+      "credit": "Figure 3 from Byun et al. (2023), Journal of Korea Water Resources Association, CC BY 4.0.",
+      "captionKo": "CCTV 강우 영상을 학습용 데이터베이스로 만드는 작업 흐름: 프레임을 추출하고, 빗줄기를 배경과 분리하며, 정보가 많은 영역을 선택해 크기를 조정하고, 이미지를 증강한 뒤, 강우 추정 모델로 데이터셋을 검증합니다."
     },
     "tldr": "Filming artificial rain under controlled conditions in a large climate chamber produced a CCTV image database that lets a simple neural network estimate rainfall intensity within ±10% for about 92% of test images.",
     "background": "CCTV cameras are everywhere in cities and could serve as dense rain sensors, but most image-based rainfall studies rely on synthetic rain images. Real outdoor footage rarely comes with a rain gauge next to the camera, and wind, moving objects and blurred lenses add noise. A clean, labelled set of real rain videos is needed before such models can be trusted.",
@@ -951,7 +1471,25 @@
       "CNN",
       "computer vision"
     ],
-    "source": "full text"
+    "source": "full text",
+    "titleKo": "CCTV 영상 기반 강우강도 산정을 위한 강우 이미지 DB 구축: 기후환경 챔버 실험 자료를 중심으로",
+    "tldrKo": "대형 기후 챔버에서 통제된 조건으로 인공강우를 촬영하여 CCTV 이미지 데이터베이스를 구축했으며, 이를 이용하면 간단한 신경망으로도 검증 이미지의 약 92%에서 강우강도를 ±10% 이내로 추정할 수 있습니다.",
+    "backgroundKo": "CCTV 카메라는 도시 어디에나 있어 조밀한 강우 센서로 활용될 수 있지만, 대부분의 이미지 기반 강우 연구는 합성 강우 이미지에 의존합니다. 실제 야외 영상에는 카메라 옆에 우량계가 함께 있는 경우가 드물고, 바람, 움직이는 물체, 흐려진 렌즈가 잡음을 더합니다. 이러한 모델을 신뢰하려면 먼저 깨끗하고 라벨이 붙은 실제 강우 영상 데이터셋이 필요합니다.",
+    "approachKo": "연구진은 한국건설생활환경시험연구원(Korea Conformity Laboratories)의 대형 기후환경 챔버(20 m × 15 m × 20 m, 8 m × 8 m 면적에 최대 150 mm/h의 강우 재현)에서 촬영 거리, 카메라 각도, 배경색, 강우강도(0–144 mm/h), 조명을 바꾸어 가며 1,728개 시나리오로 실험했습니다. 선별한 36개 영상(1,920 × 1,080, 30 fps)에서 97,200개 프레임을 추출하고, k-최근접 이웃 배경 모델로 빗줄기를 분리했으며, 픽셀 임곗값에 못 미치는 프레임은 제외했습니다. 창을 10 픽셀씩 이동시키며 픽셀 변동성이 가장 큰 180 × 180 영역을 선택하고, 이를 120 × 120으로 크기 조정한 뒤 뒤집기, 회전, 대비 증강을 적용했습니다. 그 결과 얻은 125,890장의 이미지로 기본 CNN을 학습하고 검증했으며, 챔버의 우량계를 기준값으로 사용했습니다.",
+    "relevanceKo": "기존 CCTV 망을 우량계로 활용하면 적은 추가 비용으로 도시 홍수 경보를 위한 거리 단위 강우 정보를 얻을 수 있습니다. 이처럼 세심하게 라벨링한 데이터베이스는 이러한 모델을 학습시키고 국내외 도시의 실제 카메라로 이전하는 기반이 됩니다.",
+    "findingsKo": [
+      "CNN 추정치의 중앙값은 설정한 강우강도와 매우 가까웠습니다. 차이는 최대 1.92 mm/h(72 mm/h에서), 최소 0.06 mm/h(144 mm/h에서)였습니다.",
+      "검증 이미지의 약 92%가 백분율 편의 ±10% 이내(수문 모델링에서 '매우 좋음' 등급), 약 98%가 ±15% 이내('좋음')에 들었습니다.",
+      "강우강도가 낮을수록 오차가 컸는데, 저자들은 이를 약한 비에서 빗줄기가 잘 보이지 않기 때문으로 보았으며, 모델은 96 mm/h에서 과소추정하는 경향이 있었습니다."
+    ],
+    "keywordsKo": [
+      "CCTV",
+      "강우강도",
+      "이미지 데이터베이스",
+      "기후 챔버",
+      "CNN",
+      "컴퓨터 비전"
+    ]
   },
   {
     "id": "our-2023-cha-air-quality",
@@ -967,7 +1505,8 @@
     "figure": {
       "src": "assets/img/study/our-2023-cha-air-quality.webp",
       "caption": "Three-step method: each air-quality station is paired with its nearest weather station, average wind speed and direction are assigned, and a wind-shaped (fan) zone of influence is drawn around the station for different angles and particle floating times.",
-      "credit": "Figure 2 from Cha et al. (2023), Journal of the Korean Society of Hazard Mitigation, CC BY-NC 4.0."
+      "credit": "Figure 2 from Cha et al. (2023), Journal of the Korean Society of Hazard Mitigation, CC BY-NC 4.0.",
+      "captionKo": "세 단계 방법: 각 대기질 측정소를 가장 가까운 기상관측소와 짝짓고, 평균 풍속과 풍향을 부여한 뒤, 여러 각도와 입자 부유 시간에 따라 측정소 주변에 바람 모양(부채꼴)의 영향권을 그립니다."
     },
     "tldr": "Drawing wind-shaped coverage zones around Korea's 568 air-quality stations shows that Gyeonggi and Jeju are well covered, while large parts of mountainous Gangwon remain outside any station's reach.",
     "background": "Fine dust (PM10 and PM2.5) harms human health, and Korea has expanded its air-quality monitoring network rapidly since 2016. Stations are concentrated in cities, but there has been little objective way to judge which areas the network actually 'sees'. Because wind carries pollutants, wind direction and speed offer a natural basis for such an assessment.",
@@ -986,7 +1525,25 @@
       "network evaluation",
       "Korea"
     ],
-    "source": "full text"
+    "source": "full text",
+    "titleKo": "우리나라 대기질 측정망의 평가: 풍향과 풍속을 중심으로",
+    "tldrKo": "우리나라 대기질 측정소 568곳 주변에 바람의 형태를 반영한 관측 범위를 그려 보면, 경기와 제주는 잘 포괄되지만 산지가 많은 강원의 넓은 지역은 어느 측정소의 범위에도 들지 않습니다.",
+    "backgroundKo": "미세먼지(PM10, PM2.5)는 인체 건강에 해로우며, 우리나라는 2016년 이후 대기질 측정망을 빠르게 확충해 왔습니다. 측정소는 도시에 집중되어 있지만, 측정망이 실제로 어느 지역을 '보고' 있는지 판단할 객관적인 방법은 거의 없었습니다. 바람이 오염물질을 실어 나르므로, 풍향과 풍속은 이러한 평가의 자연스러운 근거가 됩니다.",
+    "approachKo": "이 연구는 대기질 측정소 568곳의 위치(2020년, 에어코리아)와 ASOS 기상관측소 95곳의 월별 바람 자료(2010–2021)를 사용했습니다. 각 대기질 측정소에 가장 가까운 기상관측소의 바람 자료를 부여하고, 최다 풍향 쪽으로 향하는 부채꼴 모양의 영향권을 그렸습니다. 영향권의 반경은 평균 풍속에 가정한 입자 부유 시간(1, 2, 3, 6시간)을 곱한 값이며, 중심각은 30°에서 360°까지로 설정했습니다. 이후 각 시나리오에 대해 전국(및 시도별) 면적 가운데 어느 영향권에도 속하지 않는 비율, 즉 미측정 비율을 계산했습니다.",
+    "relevanceKo": "미세먼지 경보의 품질은 그 뒤에 있는 측정소에 달려 있으며, 관측 범위가 부족한 지역에 사는 사람들은 정확한 경보를 받지 못할 수 있습니다. 자료가 많이 필요하지 않은 이 간단한 방법은 국내 환경 당국이 새 측정소를 어디에 두어야 가장 많은 정보를 더할 수 있는지 판단하는 데 도움이 되며, 측정소와 바람 자료가 있는 곳이라면 어디서든 반복 적용할 수 있습니다.",
+    "findingsKo": [
+      "미측정 비율은 시나리오에 따라 0.01%에서 48.86%까지였으며, 영향 각도와 거리가 커질수록 감소했고 거리의 영향이 더 컸습니다.",
+      "부유 시간 1, 2, 3, 6시간에 대한 평균 영향 거리는 2.37, 4.74, 7.11, 14.22 km였으며, 평균 미측정 비율은 42.46%, 14.16%, 3.89%, 0.02%였습니다(각도 90°와 180°).",
+      "측정소가 33곳인 강원(측정소당 약 510 km², 경기는 57.6 km²)은 모든 시나리오에서 미측정 지역이 있었습니다. 90° 각도에서 강원의 미측정 비율은 69.84%(1시간), 45.54%(2시간)였고, 경기는 27.31%와 3.22%였습니다.",
+      "지도는 강원 중부, 충청과 전라 일부, 경상 북부, 제주 중부·동부를 추가 측정소 후보지로 제시합니다."
+    ],
+    "keywordsKo": [
+      "대기질 측정",
+      "미세먼지",
+      "풍향",
+      "측정망 평가",
+      "한국"
+    ]
   },
   {
     "id": "our-2022-osmani-dry-days",
@@ -1002,7 +1559,8 @@
     "figure": {
       "src": "assets/img/study/our-2022-osmani-dry-days.webp",
       "caption": "Observed (black) and forecast (red) monthly dry days at six stations in northern Bangladesh, using the exponential Gaussian process regression model one year ahead. The model follows the seasonal rise and fall of dry days closely.",
-      "credit": "Figure 4 from Osmani et al. (2022), Scientific Reports, CC BY 4.0."
+      "credit": "Figure 4 from Osmani et al. (2022), Scientific Reports, CC BY 4.0.",
+      "captionKo": "방글라데시 북부 6개 관측소의 월별 무강우일수 관측값(검은색)과 지수 가우스 과정 회귀 모델로 1년 앞서 예측한 값(빨간색). 모델은 무강우일수의 계절적 증감을 잘 따라갑니다."
     },
     "tldr": "Machine learning, especially an exponential Gaussian process regression model, can predict how many dry days each month will have in northern Bangladesh with good accuracy, even a year ahead.",
     "background": "Farming in Bangladesh depends heavily on rain, so long stretches without rain can hurt crops and livelihoods. The number of dry days in a month is a simple, practical signal of dry spells. Reliable predictions of it could help farmers and water managers plan irrigation and planting.",
@@ -1022,7 +1580,26 @@
       "drought",
       "Bangladesh"
     ],
-    "source": "full text"
+    "source": "full text",
+    "titleKo": "기계학습 알고리즘을 이용한 월별 무강우일수 예측: 방글라데시 북부 사례 연구",
+    "tldrKo": "기계학습, 특히 지수 가우스 과정 회귀 모델을 사용하면 방글라데시 북부에서 매달 무강우일이 며칠일지를 1년 앞서서도 좋은 정확도로 예측할 수 있습니다.",
+    "backgroundKo": "방글라데시의 농업은 강우에 크게 의존하므로, 비가 오지 않는 기간이 길어지면 작물과 생계가 피해를 입을 수 있습니다. 한 달 동안의 무강우일수는 건조 기간을 나타내는 간단하고 실용적인 신호입니다. 이를 신뢰성 있게 예측할 수 있다면 농민과 물 관리자가 관개와 파종을 계획하는 데 도움이 됩니다.",
+    "approachKo": "이 연구는 방글라데시 기상청(Bangladesh Meteorological Department) 관측소 27곳의 35년간(1982–2016) 일 강우 자료를 사용하며, 북부의 6개 관측소를 대상으로 하고, 기록의 약 3분의 2를 학습에, 3분의 1을 검증에 사용합니다. 무강우일은 강우량이 2 mm 미만인 날로 정의합니다. MATLAB으로 구축한 여섯 가지 알고리즘(배깅 트리, 지수 및 Matern 5/2 가우스 과정 회귀, 선형 서포트 벡터 머신, 파인 트리, 선형 회귀)이 다른 관측소의 무강우일수 및/또는 강우일수를 이용해 각 대상 관측소의 무강우일수를 예측합니다. 최적 모델은 1년 선행시간 예측, 관측소별 민감도 분석, 입력값을 무작위로 교란한 Monte Carlo 시험으로 추가 검증했습니다.",
+    "relevanceKo": "앞으로 몇 달이 얼마나 건조할지 미리 알면 농민은 작물을 선택하고 관개 일정을 세울 수 있으며, 당국은 건조 기간에 대비할 수 있습니다. 이 접근법은 우량계 기록만 있으면 되므로, 계절적 건조가 농업과 용수 공급에 영향을 미치는 한국 등 다른 몬순 지역에도 적용할 수 있습니다.",
+    "findingsKo": [
+      "다른 관측소의 무강우일수를 입력으로 사용했을 때 지수 가우스 과정 회귀(EGPR) 모델은 평균 R² 0.91과 가장 낮은 평균 RMSE 2.14일을 기록했습니다.",
+      "무강우일수는 약한 강우일(10–25 mm)과 보통 강우일(26–50 mm)의 수와 밀접한 관련이 있었습니다.",
+      "1년 선행시간에서 EGPR과 배깅 트리 모두 평균 R² 0.78에 도달했으며, 오차는 EGPR이 더 작았습니다.",
+      "개별 입력 관측소를 제거해도 대부분 영향이 작았지만, 일부 대상 관측소에서는 Sylhet와 Dinajpur의 영향이 컸습니다.",
+      "EGPR 모델은 입력 관측소 한두 곳을 변동계수 0.1까지의 무작위 잡음으로 채워도 안정적으로 유지되었습니다."
+    ],
+    "keywordsKo": [
+      "무강우일수",
+      "기계학습",
+      "가우스 과정 회귀",
+      "가뭄",
+      "방글라데시"
+    ]
   },
   {
     "id": "our-2022-lee-outlet-velocity",
@@ -1038,7 +1615,8 @@
     "figure": {
       "src": "assets/img/study/our-2022-lee-outlet-velocity.webp",
       "caption": "Events at one gauging station in the Chungju Dam basin: as the peak flow velocity rises, both the concentration time (a) and the storage coefficient (b) shrink, while the two parameters stay in a straight-line relation (c). Darker dots mark larger floods.",
-      "credit": "Figure 3 from Lee and Yoo (2022), Hydrology Research, CC BY 4.0."
+      "credit": "Figure 3 from Lee and Yoo (2022), Hydrology Research, CC BY 4.0.",
+      "captionKo": "충주댐 유역 한 수위관측소의 사상들: 첨두유속이 증가할수록 도달시간(a)과 저류상수(b)가 모두 줄어들며, 두 매개변수는 직선 관계를 유지합니다(c). 진한 점일수록 큰 홍수를 나타냅니다."
     },
     "tldr": "The faster water flows at a basin outlet during a flood, the quicker the basin responds, and the study shows that this single velocity can be used to set both key unit-hydrograph parameters because their ratio stays fixed for a given basin.",
     "background": "Flood design in Korea relies on the Clark unit hydrograph, which needs two parameters: the concentration time (how long water takes to travel from the farthest point to the outlet) and the storage coefficient (how much the basin delays and damps the flow). Empirical formulas give typical values for ordinary floods, but in very large floods water moves faster and the basin reacts more quickly. Using ordinary-condition values for extreme design floods can therefore underestimate peak flows at major hydraulic structures.",
@@ -1058,7 +1636,26 @@
       "Clark unit hydrograph",
       "Chungju Dam basin"
     ],
-    "source": "full text"
+    "source": "full text",
+    "titleKo": "유역 출구 유속을 이용한 유역 도달시간 및 저류상수의 결정",
+    "tldrKo": "홍수 시 유역 출구에서 물이 빨리 흐를수록 유역은 더 빨리 반응합니다. 이 연구는 주어진 유역에서 두 핵심 단위도 매개변수의 비율이 일정하게 유지되므로, 이 하나의 유속으로 두 매개변수를 모두 정할 수 있음을 보여 줍니다.",
+    "backgroundKo": "우리나라의 홍수 설계는 Clark 단위도에 의존하며, 이 단위도에는 두 가지 매개변수가 필요합니다. 도달시간(유역의 가장 먼 지점에서 출구까지 물이 이동하는 데 걸리는 시간)과 저류상수(유역이 흐름을 얼마나 지체시키고 감쇠시키는지)입니다. 경험식은 평상시 홍수에 대한 대표값을 주지만, 매우 큰 홍수에서는 물이 더 빨리 움직이고 유역이 더 빠르게 반응합니다. 따라서 극한 설계홍수에 평상시 조건의 값을 사용하면 주요 수공구조물의 첨두유량을 과소평가할 수 있습니다.",
+    "approachKo": "저자들은 먼저 도달시간과 유속, 그리고 저류상수와 도달시간을 연결하는 이론을 검토했습니다. 이어서 충주댐 유역(6,648 km²)의 수위관측소 21곳에서 1979년부터 2018년까지의 시간 단위 강우·유출 자료를 분석했으며, 우량계 57곳의 자료와 강우량 30 mm 이상인 강우 사상 162개의 관측 첨두유속을 사용했습니다. 각 사상에 대해 관측 수문곡선으로부터 두 Clark 매개변수를 추정하고, 이들과 첨두유속의 관계를 적합한 뒤 통계적으로 검정했습니다. 마지막으로 유역을 미계측 유역으로 간주하여 첨두유속만으로 매개변수를 재구성하고, 이를 관측값과 비교했습니다.",
+    "relevanceKo": "댐, 제방, 교량은 하천이 평소보다 훨씬 빠르게 흐르는 드물고 극한적인 홍수에 대비해 설계됩니다. 이 연구는 측정 가능한 단일 물리량인 출구 유속을 이용하여 그러한 조건에 맞게 홍수 응답 매개변수를 조정하는, 간단하고 물리적 근거가 있는 방법을 제시합니다. 이는 평상시 홍수를 바탕으로 만들어진 공식에 대해 국내 기술자와 물 관리자에게 실용적인 점검 수단을 제공하며, 미계측 유역에서 설계홍수 시 유속을 추정하는 것을 다음 과제로 제시합니다.",
+    "findingsKo": [
+      "도달시간과 저류상수는 모두 첨두유속이 증가할수록 반비례에 가까운 관계로 감소했으며, 한 관측소에서는 적합한 유하 거리(84.5 km)가 실제 하도 길이(90.3 km)와 비슷했습니다.",
+      "모든 관측소에서 저류상수는 도달시간에 선형 비례했으며(R² 0.93 이상), 그 비율은 0.8–1.6 사이로 유역이 클수록 커지는 경향이 있었습니다.",
+      "가설 검정 결과 어느 관측소에서도 이 비율이 첨두유속에 따라 유의한 경향을 보이지 않았으므로, 이 비율은 사상의 규모와 관계없이 고정된 유역 특성으로 취급할 수 있습니다.",
+      "첨두유속만으로 도출한 매개변수는 관측값과 평균적으로 약 10%(도달시간), 13%(저류상수) 차이가 났으며, 이에 따른 첨두유량과 첨두발생시간의 차이는 평균 1.7%에 불과했습니다.",
+      "큰 유역에서는 유속 기반 방법이 매개변수를 과대추정하는 경향이 있어 첨두유량을 다소 낮게 추정하게 되며, 큰 유역을 소유역으로 나누면 이를 줄일 수 있습니다."
+    ],
+    "keywordsKo": [
+      "도달시간",
+      "저류상수",
+      "첨두유속",
+      "Clark 단위도",
+      "충주댐 유역"
+    ]
   },
   {
     "id": "our-2022-lee-wavelet-extension",
@@ -1074,7 +1671,8 @@
     "figure": {
       "src": "assets/img/study/our-2022-lee-wavelet-extension.webp",
       "caption": "The three ways of resampling a wavelet spectrum: blocks of different length at each scale (Method 1), equal-length blocks drawn independently at each scale (Method 2), and equal-length blocks drawn at the same time for all scales (Method 3).",
-      "credit": "Figure 2 from Lee and Yoo (2022), Journal of the Korean Society of Hazard Mitigation, CC BY-NC 4.0."
+      "credit": "Figure 2 from Lee and Yoo (2022), Journal of the Korean Society of Hazard Mitigation, CC BY-NC 4.0.",
+      "captionKo": "웨이블릿 스펙트럼을 재표집하는 세 가지 방식: 각 스케일마다 길이가 다른 블록(방법 1), 각 스케일에서 독립적으로 추출한 같은 길이의 블록(방법 2), 모든 스케일에서 같은 시점으로 추출한 같은 길이의 블록(방법 3)."
     },
     "tldr": "Resampling a series' wavelet spectrum in time blocks that keep all scales together, then transforming it back, produces long synthetic records that preserve both the original distribution and the co-movement between two series.",
     "background": "Climate and hydrological records are usually too short to capture long-term variability, so synthetic extensions are often generated. Classic tools such as ARMA models assume stationarity, while many climate-related series are non-stationary or quasi-periodic. Wavelet analysis captures how periodic behaviour changes over time and offers a way to build longer series that keep these features.",
@@ -1093,7 +1691,25 @@
       "block resampling",
       "wavelet coherence"
     ],
-    "source": "full text"
+    "source": "full text",
+    "titleKo": "웨이블릿 분석에 기반한 비정상 시계열의 확장 기법",
+    "tldrKo": "시계열의 웨이블릿 스펙트럼을 모든 스케일을 함께 묶은 시간 블록 단위로 재표집한 뒤 역변환하면, 원래의 분포와 두 시계열 간의 동조 변동을 모두 보존하는 긴 합성 기록을 만들 수 있습니다.",
+    "backgroundKo": "기후 및 수문 기록은 대개 장기 변동성을 포착하기에는 너무 짧기 때문에, 합성 확장 자료를 생성하는 경우가 많습니다. ARMA 모형 같은 고전적 도구는 정상성을 가정하지만, 기후 관련 시계열 상당수는 비정상적이거나 준주기적입니다. 웨이블릿 분석은 주기적 거동이 시간에 따라 어떻게 변하는지를 포착하며, 이러한 특징을 유지하는 더 긴 시계열을 만드는 방법을 제공합니다.",
+    "approachKo": "저자들은 시계열에 연속 Morlet 웨이블릿 변환을 적용하고, 블록 재표집으로 스펙트럼을 확장한 뒤, 역변환으로 시계열을 재구성했습니다. 세 가지 변형을 비교했습니다. 스케일에 따라 블록 길이가 다른 방법(방법 1), 모든 스케일에 하나의 블록 길이를 쓰되 스케일별로 독립적으로 추출하는 방법(방법 2), 하나의 블록 길이를 쓰고 모든 스케일에 같은 시간 블록을 추출하는 방법(방법 3)입니다. 블록 길이는 각 스케일에서 스펙트럼의 상관 길이로 정했습니다(최대 약 114개월, 약 9.5년). 이 방법들을 비선형 이동평균(NMA) 모형과 비선형 자기회귀(NAR) 모형으로 만든 672개월 길이의 두 합성 비정상 시계열에 적용하여 원래 길이의 다섯 배로 확장하고, 상자 그림, 이변량 웨이블릿 분석, 5,000개의 무작위 실현으로 검증했습니다.",
+    "relevanceKo": "물 계획가는 저수지와 가뭄 대책을 시험하기 위해 길고 현실적인 기후 또는 유량 시계열이 필요한 경우가 많지만, 관측 기록은 짧습니다. 이 연구는 변화하는 주기성을 유지하면서 기록을 늘리는 실용적인 방법을 보여 주며, 현실적인 극값을 얻으려면 시간 스케일 간의 관계가 보존되어야 함을 강조합니다.",
+    "findingsKo": [
+      "세 방법 모두 원본과 대체로 비슷해 보이는 확장 스펙트럼과 시계열을 만들었지만, 방법 1은 작은 스케일에서 스펙트럼이 조각난 상태로 남았습니다.",
+      "방법 1과 2는 스케일마다 서로 다른 시점을 추출하여 스케일 간 연결을 끊기 때문에, 값을 중앙값 쪽으로 압축하고 최댓값과 최솟값을 놓쳤습니다.",
+      "방법 3이 원래 분포를 가장 잘 재현했으며, 웨이블릿 일관성(wavelet coherence)을 보면 두 시계열 간의 동조 변동이 유지되었습니다. 방법 간 차이는 왜도가 더 큰 NMA 시계열에서 더 컸습니다.",
+      "두 시계열 간의 위상(선행–지연) 관계는 보존되지 않았으며, 원래 기록보다 긴 주기는 재현할 수 없습니다."
+    ],
+    "keywordsKo": [
+      "웨이블릿 분석",
+      "시계열 확장",
+      "비정상성",
+      "블록 재표집",
+      "웨이블릿 일관성"
+    ]
   },
   {
     "id": "our-2022-baik-gk2a-lst",
@@ -1109,7 +1725,8 @@
     "figure": {
       "src": "assets/img/study/our-2022-baik-gk2a-lst.webp",
       "caption": "Number of days with valid observations (top) and the resulting 2020 annual mean land surface temperature (bottom) for S-VISSR, MODIS and GK-2A AMI over Korea; the polar-orbiting MODIS sees far fewer days and gives a much warmer annual mean.",
-      "credit": "Figure 6 from Baik et al. (2022), Journal of the Korean Society of Hazard Mitigation, CC BY-NC 4.0."
+      "credit": "Figure 6 from Baik et al. (2022), Journal of the Korean Society of Hazard Mitigation, CC BY-NC 4.0.",
+      "captionKo": "우리나라에 대한 S-VISSR, MODIS, GK-2A AMI의 유효 관측일수(위)와 이에 따른 2020년 연평균 지표면온도(아래). 극궤도 위성인 MODIS는 관측일수가 훨씬 적고 연평균이 훨씬 높게 나타납니다."
     },
     "tldr": "Korea's geostationary satellite GK-2A estimated land surface temperature more accurately than MODIS and China's FY-2H S-VISSR at 106 ground stations, though it still runs a few degrees cold and loses accuracy at higher elevations.",
     "background": "Land surface temperature drives energy and water exchange between the ground and the air and is used for evapotranspiration, heat-wave and urban heat island studies. Ground stations are sparse, so satellites fill the gaps, but most validation work has focused on polar-orbiting sensors. The GEO-KOMPSAT-2A (GK-2A) satellite, launched in 2018, provides temperature every 10 minutes at 2 km resolution but had not been widely checked.",
@@ -1129,7 +1746,26 @@
       "geostationary satellite",
       "urban heat island"
     ],
-    "source": "full text"
+    "source": "full text",
+    "titleKo": "지리적 요인에 따른 GK-2A AMI 지표면온도 산출물의 적정성 및 타 위성 산출물(MODIS, S-VIRRS)과의 비교",
+    "tldrKo": "우리나라의 정지궤도 위성 GK-2A는 지상 관측소 106곳에서 MODIS와 중국의 FY-2H S-VISSR보다 지표면온도를 더 정확하게 추정했지만, 여전히 몇 도 낮게 추정하며 고도가 높아질수록 정확도가 떨어집니다.",
+    "backgroundKo": "지표면온도는 지면과 대기 사이의 에너지 및 물 교환을 좌우하며, 증발산, 폭염, 도시 열섬 연구에 활용됩니다. 지상 관측소는 드물기 때문에 위성이 그 공백을 메우지만, 대부분의 검증 연구는 극궤도 센서에 집중되어 왔습니다. 2018년에 발사된 천리안위성 2A호(GEO-KOMPSAT-2A, GK-2A)는 2 km 해상도로 10분마다 온도를 제공하지만, 아직 폭넓게 검증되지 않았습니다.",
+    "approachKo": "2020년 GK-2A AMI 일별 지표면온도를 ASOS 95곳과 농업기상관측소(AAOS) 11곳의 지상 측정값, 그리고 다른 두 산출물인 MODIS/Terra MOD11A1(극궤도, 1 km)과 FY-2H S-VISSR(정지궤도, 5 km)과 비교했습니다. 관측소는 내륙(73곳)과 해안(33곳, 해안선에서 5 km 이내)으로, 그리고 100 m 간격의 고도 구간으로 분류했습니다. 편의, MAE, RMSE, 상대 RMSE, 상관계수를 계산하고, 연평균 지도와 관측 횟수를 비교했습니다.",
+    "relevanceKo": "신뢰할 수 있고 자주 갱신되는 지표면온도 지도는 국내 도시에서 공중 보건과 에너지 사용에 영향을 미치는 폭염과 도시 열섬을 추적하는 데 도움이 됩니다. 이 연구는 우리나라의 자체 위성이 이를 위한 유력한 수단임을 보여 주는 한편, 해안과 지형에 대한 보정이 여전히 필요함을 지적합니다.",
+    "findingsKo": [
+      "모든 위성이 계절 변동을 따라갔지만 GK-2A의 오차가 가장 작았습니다. 편의는 내륙 −3.12 °C, 해안 −2.70 °C, RMSE는 4.85 °C와 4.49 °C, 상관계수는 0.94와 0.91이었습니다.",
+      "MODIS는 내륙에서 과대추정(편의 +4.62 °C)하고 해안에서 과소추정(−3.50 °C)했으며, S-VISSR은 RMSE가 가장 컸고(6.31 °C와 5.61 °C) 해안 33곳 중 20곳만 관측했습니다.",
+      "GK-2A는 구름과 비가 잦은 4월부터 9월까지 가장 크게 과소추정했고(−5.28 ~ −3.64 °C), RMSE는 고도에 따라 증가하여(4.52–5.71 °C) 고지대 지점이 저지대보다 약 1 °C 나빴습니다.",
+      "정지궤도 센서는 유효 자료가 있는 날이 훨씬 많았습니다(AMI 약 339일, S-VISSR 301일, MODIS 약 125일). MODIS는 맑은 날이 적어 연평균이 약 20.45 °C로 높아진 반면, AMI는 7.29 °C, S-VISSR은 8.27 °C였습니다.",
+      "연평균 지도에는 서울, 대전, 대구, 광주, 부산 등 도시 지역이 더 따뜻하게 뚜렷이 나타났습니다."
+    ],
+    "keywordsKo": [
+      "GK-2A",
+      "지표면온도",
+      "MODIS",
+      "정지궤도 위성",
+      "도시 열섬"
+    ]
   },
   {
     "id": "our-2022-lee-grid-quantile",
@@ -1145,7 +1781,8 @@
     "figure": {
       "src": "assets/img/study/our-2022-lee-grid-quantile.webp",
       "caption": "Percent difference between satellite-based (PERSIANN-CCS-CDR) and gauge-based (ASOS) design rainfall in South Korea for each duration and return period: large for short durations, small for durations of about 18 hours or more.",
-      "credit": "Figure 8 from Lee et al. (2022), Journal of Korea Water Resources Association, CC BY 4.0."
+      "credit": "Figure 8 from Lee et al. (2022), Journal of Korea Water Resources Association, CC BY 4.0.",
+      "captionKo": "우리나라에서 지속기간과 재현기간별로 위성 기반(PERSIANN-CCS-CDR) 설계강우와 지상 관측 기반(ASOS) 설계강우의 백분율 차이: 짧은 지속기간에서는 크고, 약 18시간 이상의 지속기간에서는 작습니다."
     },
     "tldr": "A 38-year satellite rainfall record gives gridded design rainfall for the whole Korean Peninsula, including North Korea, that agrees with gauge results to within about 20% for durations of 18 hours or longer.",
     "background": "Dams, levees and drains are designed for rainfall of a given return period, which is estimated from long rain-gauge records. Many places, including most of North Korea, lack long and reliable gauge data, and interpolating between stations adds uncertainty. Satellite-based reanalysis rainfall offers continuous coverage over decades and could fill this gap.",
@@ -1165,7 +1802,26 @@
       "Korean Peninsula",
       "North Korea"
     ],
-    "source": "full text"
+    "source": "full text",
+    "titleKo": "위성 기반 재분석 강수 자료를 이용한 한반도 격자형 확률강우량 산정",
+    "tldrKo": "38년간의 위성 강우 기록으로 북한을 포함한 한반도 전역의 격자형 설계강우를 산정할 수 있으며, 18시간 이상의 지속기간에서는 지상 관측 결과와 약 20% 이내로 일치합니다.",
+    "backgroundKo": "댐, 제방, 배수시설은 특정 재현기간의 강우에 맞추어 설계되며, 이 강우는 장기간의 우량계 기록으로 추정합니다. 북한 대부분을 비롯한 많은 지역에는 길고 신뢰할 만한 우량계 자료가 없으며, 관측소 사이를 내삽하면 불확실성이 커집니다. 위성 기반 재분석 강우는 수십 년에 걸쳐 연속적인 공간 정보를 제공하므로 이 공백을 메울 수 있습니다.",
+    "approachKo": "저자들은 한반도에 대해 1983–2020년의 PERSIANN-CCS-CDR 위성 강우(0.04°, 3시간 간격)를 사용했습니다. 연최대치는 우량계 자료로 구축한 회귀식을 이용해 3시간 해상도에서 1시간 해상도로 보정한 뒤, 국가 환산계수를 적용해 임의시간 값으로 변환했습니다. 확률가중모멘트법으로 적합한 Gumbel 분포를 이용해 12개 지속기간(3–144시간)과 2년부터 500년까지의 재현기간에 대한 확률강우량을 산정했습니다. 결과는 38년 기록이 완전한 ASOS 우량계 60곳에 대한 같은 분석과 비교했으며, 남한과 북한도 비교했습니다.",
+    "relevanceKo": "설계강우는 우수관거부터 댐에 이르기까지 일상적인 기반시설의 안전을 떠받칩니다. 위성 기반 격자 자료는 우량계가 없는 곳에서 기술자에게 일관된 1차 추정치를 제공하며, 이는 공유 하천 유역의 북한 쪽과 향후 남북 물 협력에 특히 유용합니다.",
+    "findingsKo": [
+      "3시간에서 1시간으로의 보정은 짧은 지속기간에서 가장 중요했으며, 상관계수는 3시간에서 약 0.95, 18시간 이상에서는 0.99를 넘었습니다.",
+      "위성 자료의 위치 매개변수는 3시간에서 지상 관측값보다 약 57% 높았지만, 18시간 이상의 지속기간에서는 차이가 3% 이내였습니다.",
+      "위성 확률강우량은 3시간에서 지상 관측 확률강우량보다 약 70–144% 컸지만, 18시간 이상에서는 차이가 약 20% 미만이었습니다. 24시간의 평균 차이는 1.3%(2년 빈도)에서 11.6%(500년 빈도)였습니다.",
+      "북한의 확률강우량은 더 작아서, 3시간에서는 남한 값의 약 84%, 144시간에서는 70–75%였습니다. 24시간 기준으로 2년 빈도 값은 남한 149.5 mm, 북한 110.6 mm였고, 500년 빈도 값은 496.0 mm와 397.4 mm였습니다."
+    ],
+    "keywordsKo": [
+      "설계강우",
+      "빈도해석",
+      "PERSIANN-CCS-CDR",
+      "위성 강수",
+      "한반도",
+      "북한"
+    ]
   },
   {
     "id": "our-2022-lee-pm10",
@@ -1181,7 +1837,8 @@
     "figure": {
       "src": "assets/img/study/our-2022-lee-pm10.webp",
       "caption": "Mean (left) and standard deviation (right) of annual mean PM10 over 2001–2019 on a 0.01° grid; concentrations and year-to-year swings were highest around the capital region and in the north.",
-      "credit": "Figure 10 from Lee et al. (2022), Journal of the Korean Society of Hazard Mitigation, CC BY-NC 4.0."
+      "credit": "Figure 10 from Lee et al. (2022), Journal of the Korean Society of Hazard Mitigation, CC BY-NC 4.0.",
+      "captionKo": "0.01° 격자에서 산정한 2001–2019년 연평균 PM10의 평균(왼쪽)과 표준편차(오른쪽)입니다. 농도와 연도별 변동 폭은 수도권 주변과 북부에서 가장 컸습니다."
     },
     "tldr": "Gridded PM10 maps for 2001–2019 show a clear yearly cycle and a statistically significant fall of about 1 µg/m³ per year, with the capital region remaining the most polluted area.",
     "background": "Fine dust is a major health concern in Korea and has been declared a social disaster, prompting national reduction plans. Monitoring stations cluster in cities, so simply averaging them distorts the national picture. Few studies had combined spatial patterns, changing seasonal cycles and long-term trends in one analysis.",
@@ -1201,7 +1858,26 @@
       "Mann-Kendall test",
       "Korea"
     ],
-    "source": "full text"
+    "source": "full text",
+    "titleKo": "격자 기반 공간 보간 기법을 이용한 국내 PM10 자료 변동성의 시공간 분석",
+    "tldrKo": "2001–2019년의 격자화된 PM10 지도는 뚜렷한 1년 주기와 함께 연간 약 1 µg/m³씩 통계적으로 유의하게 감소하는 경향을 보여 주며, 수도권은 여전히 가장 오염이 심한 지역으로 남아 있습니다.",
+    "backgroundKo": "미세먼지는 우리나라의 주요한 건강 문제로, 사회재난으로 지정되어 국가 차원의 저감 계획이 추진되고 있습니다. 측정소가 도시에 몰려 있어 측정값을 단순히 평균하면 전국적인 상황이 왜곡됩니다. 공간 분포, 변화하는 계절 주기, 장기 경향을 하나의 분석에서 함께 다룬 연구는 거의 없었습니다.",
+    "approachKo": "에어코리아(AirKorea)의 연도별 175–484개 측정소에서 관측한 2001–2019년 시간 단위 PM10 자료를 역거리가중법(inverse distance weighting)으로 0.01° 격자에 보간하고 일 평균값으로 집계했습니다. 이동평균과 달력 도표(calendar plot)로 계절 패턴을 살펴보았고, Morlet 웨이블릿 분석으로 전체 기간과 각 연도 안의 주기적 거동을 파악했으며, 계절 Mann-Kendall 검정과 일반 Mann-Kendall 검정 및 Sen의 기울기(Sen's slope)로 월평균과 연평균의 경향을 정량화했습니다. 연평균 지도와 각 격자의 장기 평균 및 표준편차로 지역 간 차이를 기술했습니다.",
+    "relevanceKo": "명확한 지도와 경향 수치는 시민과 정책 결정자가 미세먼지 정책이 효과를 내고 있는지, 어느 지역에 여전히 관심이 필요한지 파악하는 데 도움을 줍니다. 격자 기반 접근은 도시에 편중된 측정망의 편향을 피할 수 있으며, 더 긴 자료가 확보되면 PM2.5로도 확장할 수 있습니다.",
+    "findingsKo": [
+      "PM10은 겨울과 봄에 높고 여름에 낮은 매우 규칙적인 1년 주기로 반복됩니다. 봄과 가을의 짧은(1개월 미만) 신호는 2000년대에 강했으나, 가을 신호는 시간이 지나며 약해졌습니다.",
+      "두 검정 모두 유의한 감소를 보였습니다(p < 0.0001). Sen의 기울기는 월평균 기준 연간 −1.014 µg/m³, 연평균 기준 연간 −1.071 µg/m³였으며, 분석 기간 동안 약 60에서 41 µg/m³로 낮아졌습니다.",
+      "농도는 대체로 남부보다 북부에서 높았고, 지역 간 차이와 절대 농도 모두 시간이 지나며 줄어들었습니다(격자 연평균 최고값은 2001년의 102.1 µg/m³였습니다).",
+      "2001–2019년 동안 평균과 변동성은 수도권 부근에서 가장 컸고, 강원도와 경상도 동해안 공업 지대에서도 비교적 높았으며, 전라남도에서는 변동성이 컸습니다."
+    ],
+    "keywordsKo": [
+      "PM10",
+      "미세먼지",
+      "공간 보간",
+      "웨이블릿 분석",
+      "Mann-Kendall 검정",
+      "한국"
+    ]
   },
   {
     "id": "our-2020-yoo-peace-dam",
@@ -1217,7 +1893,8 @@
     "figure": {
       "src": "assets/img/study/our-2020-yoo-peace-dam.webp",
       "caption": "Simulated releases and reservoir water levels for a 200-year flood under four storage-allocation options (a–d) and four constant release rates R. Lower R values hold back more of the flood peak but raise the water level further.",
-      "credit": "Figure 6 from Yoo et al. (2020), Water, CC BY 4.0."
+      "credit": "Figure 6 from Yoo et al. (2020), Water, CC BY 4.0.",
+      "captionKo": "네 가지 저수용량 배분 대안(a–d)과 네 가지 일정 방류율 R에서 200년 빈도 홍수에 대해 모의한 방류량과 저수지 수위입니다. R이 작을수록 홍수 첨두를 더 많이 붙잡아 두지만 수위는 더 높이 올라갑니다."
     },
     "tldr": "If the Peace Dam near the DMZ were turned into a multi-purpose dam with active gate operation, its flood-control ability could rise from a storage coefficient of 3.9 h to about 22.6 h while also storing water for supply.",
     "background": "The Peace Dam was built as a flood-control-only dam to protect Seoul against a possible failure of North Korea's Imnam Dam. It has no gates or reservoir operation: water simply drains through four discharge tunnels. Easing tensions between the two Koreas raised the idea of redeveloping it into a multi-purpose dam, but it was unclear how this would change its ability to control floods.",
@@ -1236,7 +1913,25 @@
       "reservoir operation",
       "nonlinear reservoir model"
     ],
-    "source": "full text"
+    "source": "full text",
+    "titleKo": "평화의 댐 재개발 대안을 고려한 저류효과 평가",
+    "tldrKo": "비무장지대(DMZ) 인근의 평화의 댐을 수문을 적극적으로 운영하는 다목적댐으로 전환하면, 용수 공급을 위한 물을 저장하면서도 홍수조절 능력을 나타내는 저류상수(storage coefficient)를 3.9시간에서 약 22.6시간까지 높일 수 있습니다.",
+    "backgroundKo": "평화의 댐은 북한 임남댐이 붕괴할 가능성에 대비해 서울을 보호하려고 홍수조절 전용 댐으로 건설되었습니다. 수문이나 저수지 운영이 없어, 물은 4개의 방류 터널을 통해 그대로 빠져나갑니다. 남북 간 긴장이 완화되면서 다목적댐으로 재개발하자는 구상이 나왔지만, 이것이 홍수조절 능력을 어떻게 바꿀지는 분명하지 않았습니다.",
+    "approachKo": "저자들은 국내 다른 대형 다목적댐을 참고하여 재개발 시나리오를 설정했습니다. 이수용량 대 치수용량 비(C/F)를 3, 5, 7, 9로 두고, 0.2, 0.4, 0.6, 0.8의 일정 방류율 R로 Rigid 저수지 운영 방식을 적용했습니다. 200년 빈도 설계유입량은 NRCS 유출곡선지수 방법과 Clark 단위도로 생성했으며, 임계 강우지속기간은 72시간으로 나타났습니다. 16가지 운영 경우를 모의하고, 각 저류량–방류량 관계에 지수형 비선형 저수지 모형을 적합하여 홍수조절 능력을 나타내는 단일 지표로 저류상수를 계산했습니다. 수위가 계획홍수위(EL. 269.3 m)를 넘는 경우는 안전하지 않은 것으로 간주했습니다.",
+    "relevanceKo": "평화의 댐은 남북한이 공유하는 하천에 있어, 그 미래는 서울 지역의 홍수 안전, 용수 공급, 남북 협력과 맞닿아 있습니다. 이 연구는 댐을 어떻게 운영하느냐가 댐의 규모만큼 중요할 수 있음을 보여 주며, 재개발 대안을 견주어 볼 수 있는 비교 가능한 단일 수치를 제공합니다. 같은 절차는 기술자가 다른 댐의 대안을 비교하는 데에도 도움이 됩니다.",
+    "findingsKo": [
+      "현재의 평화의 댐은 저류상수가 3.9시간에 불과하여, 저수용량과 유역 규모가 비슷한 국내 다른 댐들보다 훨씬 작습니다.",
+      "방류율 0.2와 0.4는 모든 시나리오에서 수위를 계획홍수위 이상으로 올려 이 댐에는 안전하지 않았습니다. R = 0.6은 C/F = 3과 5에서, R = 0.8은 모든 비에서 안전했습니다.",
+      "저류상수는 방류율에 크게 좌우되어, R = 0.8에서 약 5.8시간, R = 0.2에서 88.3–89.3시간이었습니다.",
+      "홍수조절과 용수 공급을 함께 고려할 때 가장 합리적인 대안은 C/F = 3, R = 0.5였습니다. 전체 저수용량의 25%만 홍수조절용으로 배정하더라도 저류상수가 22.6시간으로, 현재 값의 5배가 넘고 충주댐(22.5시간)에 근접했습니다."
+    ],
+    "keywordsKo": [
+      "평화의 댐",
+      "홍수조절",
+      "저류상수",
+      "저수지 운영",
+      "비선형 저수지 모형"
+    ]
   },
   {
     "id": "our-2019-yoo-flash-flood-warning",
@@ -1252,7 +1947,8 @@
     "figure": {
       "src": "assets/img/study/our-2019-yoo-flash-flood-warning.webp",
       "caption": "Range of the flash flood guidance (warning rainfall threshold) across the 18 parameter combinations, relative to the current system, for 30 small mountain basins in Gyeonggi Province and rainfall durations of (a) 10 and (b) 30 minutes. Most arrows span roughly −50% to +50%; crosses mark the values built from field measurements at the four surveyed basins (red boxes).",
-      "credit": "Figure 10 from Yoo et al. (2019), Journal of Mountain Science. © 2019 Science Press, Institute of Mountain Hazards and Environment, CAS and Springer-Verlag GmbH Germany, part of Springer Nature. Reproduced with the authors' reuse rights."
+      "credit": "Figure 10 from Yoo et al. (2019), Journal of Mountain Science. © 2019 Science Press, Institute of Mountain Hazards and Environment, CAS and Springer-Verlag GmbH Germany, part of Springer Nature. Reproduced with the authors' reuse rights.",
+      "captionKo": "경기도의 30개 산지 소유역과 (a) 10분, (b) 30분 강우지속기간에 대해, 18가지 매개변수 조합에 따른 돌발홍수 한계우량(경보 강우 기준값)의 범위를 현행 체계 대비로 나타낸 것입니다. 대부분의 화살표는 대략 −50%에서 +50%에 걸쳐 있으며, 십자 표시는 현장 조사한 4개 유역(빨간 상자)에서 실측값으로 산정한 값입니다."
     },
     "tldr": "The rainfall threshold used to issue flash-flood warnings in Korea's small mountain basins can shift by roughly ±50% depending on how a few key parameters are estimated, and the river channel width at the warning point is the biggest source of that uncertainty.",
     "background": "Flash floods in small, steep mountain valleys rise very quickly and leave little time to react. Korea's flash flood warning system for mountainous regions (FFWS_MR) covers 300 small basins, many of them summer tourist spots, and issues a warning when forecast rainfall exceeds the flash flood guidance (FFG) — the rainfall needed to make the stream reach a danger level. All of these sites are ungauged, so the FFG is built from map- and formula-based estimates, and the system fell out of use partly because it warned too often.",
@@ -1272,7 +1968,26 @@
       "ungauged basin",
       "sensitivity analysis"
     ],
-    "source": "full text"
+    "source": "full text",
+    "titleKo": "국내 미계측 산지 소유역에 도입된 돌발홍수 경보체계의 민감도 평가",
+    "tldrKo": "우리나라 산지 소유역에서 돌발홍수 경보 발령에 쓰이는 강우 기준값은 몇몇 핵심 매개변수를 어떻게 추정하느냐에 따라 대략 ±50%까지 달라질 수 있으며, 경보 지점의 하폭이 이 불확실성의 가장 큰 원인입니다.",
+    "backgroundKo": "작고 경사가 급한 산간 계곡의 돌발홍수는 매우 빠르게 불어나 대응할 시간이 거의 없습니다. 우리나라의 산악지역 돌발홍수 예경보체계(FFWS_MR)는 여름 관광지가 많은 300개 소유역을 대상으로 하며, 예측 강우량이 돌발홍수 한계우량(flash flood guidance, FFG), 즉 하천이 위험 수위에 이르게 하는 데 필요한 강우량을 넘으면 경보를 발령합니다. 이 지점들은 모두 미계측 지점이어서 FFG는 지도와 경험식에 기반한 추정값으로 산정되며, 경보가 너무 자주 발령된 것도 이 체계가 쓰이지 않게 된 이유 중 하나였습니다.",
+    "approachKo": "저자들은 FFG를 산정하는 세 단계를 되짚었습니다. 유역 출구의 한계유량(수심 0.5 m 또는 유속 3 m/s), GIUH 기반 NRCS 단위도로 구한 이에 대응하는 유효우량, 그리고 NRCS 유출곡선지수 방법으로 구한 총강우량입니다. 가장 영향이 큰 세 매개변수인 하폭, 특성유속, 유출곡선지수에 대해 현행 체계의 선택을 다른 경험식 및 수정된 유출곡선지수 분류와 비교하여 18가지 조합을 구성했습니다. 이를 경기도의 30개 유역에 10분과 30분 강우지속기간으로 적용했으며, 4개 시범 유역은 현장 조사를 통해 실제 하도와 유역 조건을 측정했습니다.",
+    "relevanceKo": "산간 계곡의 돌발홍수는 특히 우리나라 여름 장마철에 등산객, 야영객, 작은 마을을 위협합니다. 경보 기준이 너무 낮으면 잦은 오경보로 사람들이 체계를 믿지 않게 되고, 너무 높으면 실제 위험을 놓치게 됩니다. 이 연구는 미계측 유역의 경보를 더 신뢰할 수 있게 하려면 운영자가 어디에 노력을 집중해야 하는지, 즉 경보 지점 하도의 현장 측정이 중요함을 보여 줍니다.",
+    "findingsKo": [
+      "사용한 하폭 산정식에 따라 한계유량은 현행 체계 값의 약 −40%에서 +160%까지 달라졌고, 4개 시범 유역 모두에서 실측 기반 한계유량이 현행 값보다 컸습니다. 이는 현행 FFG가 너무 낮다는 것을 시사하며, 경보가 지나치게 자주 발령된 이유를 설명할 수 있습니다.",
+      "특성유속을 다른 방법으로 추정하면 대부분의 유역에서 한계 유효우량이 약 −30%에서 +60%까지 변했고, 약 절반의 유역에서는 변화가 30% 미만이었습니다.",
+      "수정된 유출곡선지수 분류는 한계 총강우량을 최대 46.66%(평균 16.24%) 낮추었습니다.",
+      "세 매개변수를 모두 조합하면 FFG는 현행 체계 대비 −54.36%에서 +52.55%(10분 지속기간), −49.55%에서 +65.80%(30분 지속기간)까지 변했습니다.",
+      "현장 조사한 4개 유역에서는 실측값으로 산정한 FFG가 현행 값과 평균 약 +5.7%밖에 차이 나지 않았지만, 이는 개별 매개변수의 큰 오차가 우연히 서로 상쇄되었기 때문이었습니다. 저자들은 하폭, 그리고 출구의 하도 단면이 가장 중요하다고 결론지었습니다."
+    ],
+    "keywordsKo": [
+      "돌발홍수",
+      "돌발홍수 한계우량",
+      "경보체계",
+      "미계측 유역",
+      "민감도 분석"
+    ]
   },
   {
     "id": "our-2019-lee-bivariate-wavelet",
@@ -1288,7 +2003,8 @@
     "figure": {
       "src": "assets/img/study/our-2019-lee-bivariate-wavelet.webp",
       "caption": "Wavelet coherence between two sine waves with 4- and 8-year periods computed with four mother wavelets; only the Morlet wavelet clearly shows the expected regular co-movement, while Mexican hat and Paul smear the signal across scales.",
-      "credit": "Figure 10 from Lee et al. (2019), Journal of Korea Water Resources Association, CC BY-NC 3.0."
+      "credit": "Figure 10 from Lee et al. (2019), Journal of Korea Water Resources Association, CC BY-NC 3.0.",
+      "captionKo": "4년과 8년 주기의 두 사인파 사이의 웨이블릿 응집도를 네 가지 모 웨이블릿으로 계산한 결과입니다. 기대되는 규칙적인 공동 변동을 뚜렷하게 보여 주는 것은 Morlet 웨이블릿뿐이며, Mexican hat과 Paul은 신호를 여러 스케일에 걸쳐 번지게 합니다."
     },
     "tldr": "Comparing four common mother wavelets on synthetic and real climate-index data shows that the Morlet wavelet is the safest default for analysing how two time series vary together.",
     "background": "Bivariate wavelet tools, such as cross wavelet power and wavelet coherence, reveal when and at which periods two series (for example, a climate index and river flow) move together. The result, however, depends on the chosen 'mother wavelet', and the same data can give very different pictures. Clear guidance on this choice for bivariate analysis was lacking.",
@@ -1307,7 +2023,25 @@
       "co-movement",
       "climate indices"
     ],
-    "source": "full text"
+    "source": "full text",
+    "titleKo": "이변량 웨이블릿 분석을 위한 모 웨이블릿 선정",
+    "tldrKo": "널리 쓰이는 네 가지 모 웨이블릿을 합성 자료와 실제 기후지수 자료에 적용해 비교한 결과, 두 시계열이 함께 변동하는 양상을 분석할 때는 Morlet 웨이블릿이 가장 안전한 기본 선택임을 보여 줍니다.",
+    "backgroundKo": "교차 웨이블릿 파워(cross wavelet power)와 웨이블릿 응집도(wavelet coherence) 같은 이변량 웨이블릿 기법은 두 시계열(예: 기후지수와 하천 유량)이 언제, 어떤 주기에서 함께 움직이는지 보여 줍니다. 그러나 결과는 선택한 '모 웨이블릿(mother wavelet)'에 따라 달라지며, 같은 자료라도 매우 다른 그림이 나올 수 있습니다. 이변량 분석에서 이 선택에 관한 명확한 지침은 부족했습니다.",
+    "approachKo": "널리 쓰이는 네 가지 모 웨이블릿(Bump, Mexican hat, Morlet, Paul)을 672개월 길이의 세 가지 합성 시계열 쌍, 즉 균등 백색잡음과 4년 주기 사인파, 백색잡음과 8년 주기 사인파, 4년 주기와 8년 주기 사인파에 적용했고, 주기가 바뀌는 경우도 추가로 다루었습니다. 교차 웨이블릿 파워와 웨이블릿 응집도를 이론적으로 기대되는 패턴과 비교했습니다. 이어서 같은 기법을 1961–2016년의 월별 북극진동지수(AOI)와 남방진동지수(SOI)에 적용했습니다.",
+    "relevanceKo": "웨이블릿 기법은 우리나라를 포함한 여러 지역에서 엘니뇨 같은 기후 패턴을 강우, 홍수, 가뭄과 연결하는 데 널리 쓰입니다. 적합하지 않은 모 웨이블릿을 고르면 없는 관계가 만들어지거나 있는 관계가 가려질 수 있으므로, 이 연구는 학생과 연구자에게 근거에 기반한 실용적인 기본 선택을 제시합니다.",
+    "findingsKo": [
+      "Bump와 Morlet의 결과가 이론적 기대와 가장 잘 일치했으며, Mexican hat은 단주기 변동을, Paul은 장주기 변동을 강조했습니다.",
+      "Mexican hat과 Paul은 강한 '스케일 간섭(scale interference)'(인접한 스케일로 신호가 새어 나가는 현상)을 보였고 사인파 주기가 두 배가 되면 이 간섭도 두 배가 되었지만, Bump와 Morlet은 거의 영향을 받지 않았습니다.",
+      "두 사인파 사이의 공동 변동(co-movement)을 드러낸 것은 Morlet과 Paul뿐이었으며, 특히 웨이블릿 응집도에서 Morlet이 가장 뚜렷하게 보여 주었습니다. 주기 변화 실험에서 교차 파워와 응집도가 서로 일치한 것도 Morlet뿐이었습니다.",
+      "AOI와 SOI의 경우 2–4년 성분이 대략 20년에 한 번씩 함께 움직였고, Morlet에서는 약 16년의 강한 성분도 나타났는데, 이 성분은 1990년 이후 약 10년으로 짧아졌습니다."
+    ],
+    "keywordsKo": [
+      "웨이블릿 분석",
+      "모 웨이블릿",
+      "웨이블릿 응집도",
+      "공동 변동",
+      "기후지수"
+    ]
   },
   {
     "id": "our-2019-lee-modified-rational",
@@ -1323,7 +2057,8 @@
     "figure": {
       "src": "assets/img/study/our-2019-lee-modified-rational.webp",
       "caption": "Peak flow plotted against basin area for 24 artificial basins: (a) results of the modified rational formula, and (b) on log–log axes, the modified rational formula (solid) versus the ordinary rational formula (dashed), which gives lower peaks for smaller basins.",
-      "credit": "Figure 9 from Lee & Yoo (2019), Journal of the Korean Society of Hazard Mitigation, CC BY-NC 4.0."
+      "credit": "Figure 9 from Lee & Yoo (2019), Journal of the Korean Society of Hazard Mitigation, CC BY-NC 4.0.",
+      "captionKo": "24개 가상 유역의 유역 면적에 따른 첨두유량입니다. (a) 수정합리식의 결과, (b) 양대수 축에서 수정합리식(실선)과 일반 합리식(점선)의 비교로, 일반 합리식은 작은 유역일수록 더 낮은 첨두유량을 줍니다."
     },
     "tldr": "When a storm's intensity changes over time, the classic rational formula can seriously underestimate peak flow from small basins; slicing the storm into horizontal layers and applying the modified rational formula avoids this.",
     "background": "The rational formula is the go-to tool for sizing drains and culverts in small basins because it is so simple, but it assumes rain falls at one steady intensity. Real storms rise and fall, so engineers usually plug in the highest average intensity over the basin's time of concentration. The modified rational formula instead produces a full triangular or trapezoidal hydrograph and can handle uneven rainfall. The two approaches rest on the same idea yet can give different peak flows, and it was not clear how large or why the gap is.",
@@ -1342,7 +2077,25 @@
       "peak flow",
       "design flood"
     ],
-    "source": "full text"
+    "source": "full text",
+    "titleKo": "시간분포 강우사상에 대한 수정합리식의 적용 및 합리식 적용 결과와의 비교",
+    "tldrKo": "호우의 강도가 시간에 따라 변할 때 고전적인 합리식은 소유역의 첨두유량을 크게 과소추정할 수 있으며, 호우를 수평 층으로 나누어 수정합리식을 적용하면 이를 피할 수 있습니다.",
+    "backgroundKo": "합리식(rational formula)은 매우 간단해서 소유역의 배수로와 암거 규모를 정하는 데 가장 먼저 쓰이는 도구이지만, 비가 하나의 일정한 강도로 내린다고 가정합니다. 실제 호우는 강해졌다 약해지므로, 기술자들은 보통 유역의 도달시간 동안의 최대 평균강도를 대입합니다. 반면 수정합리식(modified rational formula)은 삼각형 또는 사다리꼴의 전체 수문곡선을 만들어 내며 고르지 않은 강우도 다룰 수 있습니다. 두 방법은 같은 개념에 바탕을 두지만 서로 다른 첨두유량을 줄 수 있으며, 그 차이가 얼마나 크고 왜 생기는지는 분명하지 않았습니다.",
+    "approachKo": "저자들은 수정합리식을 적용하는 새로운 방법을 제안했습니다. 호우의 우량주상도를 수직 시간 구간으로 자르는 대신, 각각 고유한 지속기간을 가진 일정 강도 블록인 수평 층으로 쌓아 나누고 모든 층의 수문곡선을 더했습니다. 이렇게 하면 첨두발생시간과 첨두유량에 대한 간단한 식을 얻을 수 있습니다. 이 방법을 도달시간이 1–24시간인 24개의 가상 유역(국내 경험식으로 역산한 면적 약 2–8,826 km²)에 적용했으며, Yen & Chow 모형으로 분포시킨 대칭형 12시간 400 mm 설계호우와 유출계수 1.0을 사용했습니다. 결과는 평균강도 방식을 사용한 합리식과 비교했습니다.",
+    "relevanceKo": "도로 암거에서 도시 우수관거에 이르기까지 수많은 소규모 배수 구조물이 여전히 합리식으로 설계됩니다. 이 연구는 호우 안에서 강우가 시간에 따라 변하는 것을 무시하면 이러한 설계가 지나치게 작아질 수 있음을 보여 주며, 이는 반응이 빠른 국내 도시 및 산지 유역의 홍수 안전에 중요합니다. 또한 합리식의 편리함을 유지하면서 호우의 형태를 반영할 수 있는 간단하고 실용적인 방법을 제시합니다.",
+    "findingsKo": [
+      "수평 층 방식을 쓰면 첨두발생시간과 첨두유량을 쉽게 계산할 수 있으며, 대칭형 호우에서는 첨두발생시간이 호우 지속기간과 도달시간에 기초한 간단한 규칙을 따릅니다.",
+      "도달시간이 6, 12, 18시간인 유역에서 수정합리식으로 구한 첨두유량의 예는 각각 약 3,195, 13,186, 25,558 m³/s였습니다.",
+      "두 방법의 차이는 호우 지속기간이 도달시간보다 길 때 가장 크게 나타납니다. 이때 평균강도 방식의 합리식은 첨두유량을 뚜렷하게 낮게 주어, 특히 소유역에서 홍수를 과소추정할 위험이 있습니다.",
+      "도달시간이 호우 지속기간보다 길고 유역을 직사각형으로 가정하면 두 방법은 사실상 같은 첨두유량을 주며, 이는 다른 호우 지속기간에서도 마찬가지였습니다."
+    ],
+    "keywordsKo": [
+      "합리식",
+      "수정합리식",
+      "강우의 시간분포",
+      "첨두유량",
+      "설계홍수량"
+    ]
   },
   {
     "id": "our-2019-lee-univariate-wavelet",
@@ -1358,7 +2111,8 @@
     "figure": {
       "src": "assets/img/study/our-2019-lee-univariate-wavelet.webp",
       "caption": "Wavelet power of a test signal (a 200-step sine wave plus white noise) analysed with four mother wavelets. Bump shows only a thin, constant band; Morlet and Paul show the 200-step period with realistic spread; Mexican Hat produces a confusing pattern of separate blobs.",
-      "credit": "Figure 7 from Lee et al. (2019), Journal of Korea Water Resources Association, CC BY-NC 3.0."
+      "credit": "Figure 7 from Lee et al. (2019), Journal of Korea Water Resources Association, CC BY-NC 3.0.",
+      "captionKo": "시험 신호(200 스텝 사인파와 백색잡음)를 네 가지 모 웨이블릿으로 분석한 웨이블릿 파워입니다. Bump는 가늘고 일정한 띠만 보이고, Morlet과 Paul은 200 스텝 주기를 현실적인 퍼짐과 함께 보여 주며, Mexican Hat은 분리된 덩어리들로 이루어진 혼란스러운 패턴을 만듭니다."
     },
     "tldr": "Comparing four common mother wavelets on synthetic signals and two climate indices, the study finds Morlet the most dependable all-round choice for single-series wavelet analysis.",
     "background": "Wavelet analysis is widely used in hydrology and climate science to see how cycles in a time series (for example, rainfall or climate indices) strengthen or fade over time, something ordinary spectral analysis cannot show. Every wavelet analysis starts by choosing a 'mother wavelet', the basic wave shape used to scan the data, and this choice changes the result. Yet there is little guidance on how to choose, and earlier studies usually compared only one or two options.",
@@ -1378,7 +2132,26 @@
       "Arctic Oscillation",
       "Southern Oscillation"
     ],
-    "source": "full text"
+    "source": "full text",
+    "titleKo": "시계열 자료의 단변량 웨이블릿 분석을 위한 모 웨이블릿 선정",
+    "tldrKo": "네 가지 대표적인 모 웨이블릿을 합성 신호와 두 기후지수에 적용해 비교한 결과, 단일 시계열의 웨이블릿 분석에는 Morlet이 가장 믿을 만한 범용 선택임을 확인했습니다.",
+    "backgroundKo": "웨이블릿 분석은 수문학과 기후과학에서 시계열(예: 강우나 기후지수)에 담긴 주기가 시간에 따라 어떻게 강해지거나 약해지는지 살펴보는 데 널리 쓰이며, 이는 일반적인 스펙트럼 분석으로는 알 수 없는 정보입니다. 모든 웨이블릿 분석은 자료를 훑는 기본 파형인 '모 웨이블릿(mother wavelet)'을 고르는 데서 시작하며, 이 선택이 결과를 바꿉니다. 그러나 선택 방법에 관한 지침은 거의 없고, 기존 연구는 대개 한두 가지 대안만 비교했습니다.",
+    "approachKo": "저자들은 널리 쓰이는 네 가지 연속 모 웨이블릿, 즉 Bump, Morlet, Paul, Mexican Hat을 비교했습니다. 먼저 백색잡음만으로 된 시계열과 백색잡음에 한두 개의 사인파(주기 200 및 100 스텝)를 더한 1,000 스텝 길이의 인공 시계열에 적용했는데, 이 경우에는 '정답'을 알고 있습니다. 이어서 1961–2016년의 실제 월별 기후지수 두 가지, 즉 기억이 짧고 잡음에 가깝게 거동하는 북극진동지수(AOI)와 기억이 길고 주기가 더 뚜렷한 남방진동지수(SOI)를 분석했습니다.",
+    "relevanceKo": "웨이블릿 지도는 국내 강우, 가뭄, 홍수를 엘니뇨나 북극진동 같은 대규모 기후 패턴과 연결하는 흔한 방법입니다. 그림이 모 웨이블릿에 따라 달라지므로, 잘못 고르면 없는 주기가 나타나거나 있는 주기가 가려질 수 있습니다. 이 연구는 학생과 연구자에게 실용적인 출발점(Morlet)을 제시하고, 결론을 내리기 전에 웨이블릿이 목적에 맞는지 확인해야 함을 일깨워 줍니다.",
+    "findingsKo": [
+      "Bump는 사인파의 주기를 가장 깨끗하게 재현했지만 시간에 따른 변화를 거의 보이지 않아, 결과가 사실상 고전적인 스펙트럼과 같아지고 웨이블릿의 주된 장점을 잃습니다.",
+      "Morlet과 Paul은 실제 주기와 그 비정상적(non-stationary) 거동을 모두 포착했지만, Paul은 잡음을 더 넓게 퍼뜨리고 두 사인파의 주기를 뒤섞어 흐리게 했습니다.",
+      "Mexican Hat은 해석하기 어려웠습니다. 200 스텝 사인파에 대해 주기 자체보다 마루와 골을 부각했습니다.",
+      "기후지수의 경우 Morlet은 1980년 무렵 강했다가 이후 약해진 AOI의 15–20년 주기와, 1980년대 이후 강해진 약 11–12년의 SOI 주기를 보여 주었습니다. Paul은 이 실제 자료에서 Mexican Hat과 비슷하게 일관성 없이 거동했습니다.",
+      "종합적으로 Morlet이 가장 안정적인 선택으로 판단되었으며, 이는 최근 웨이블릿 연구에서 Morlet이 자주 쓰이는 것과도 부합합니다."
+    ],
+    "keywordsKo": [
+      "웨이블릿 분석",
+      "모 웨이블릿",
+      "Morlet",
+      "북극진동",
+      "남방진동"
+    ]
   },
   {
     "id": "our-2018-lee-areal-reduction",
@@ -1394,7 +2167,8 @@
     "figure": {
       "src": "assets/img/study/our-2018-lee-areal-reduction.webp",
       "caption": "Ratios of peak flows at all sub-basin outlets of the Chungju Dam basin, comparing the three ways of applying the areal reduction factor with each other (a–c) and with the 50 realistic storm patterns, labelled Case 2 (d–f). Points near 1.0 in panel (f) show that Method (3) closely matches the realistic storms.",
-      "credit": "Figure 10 from Lee et al. (2018), KSCE Journal of Civil Engineering, CC BY-NC-ND 4.0."
+      "credit": "Figure 10 from Lee et al. (2018), KSCE Journal of Civil Engineering, CC BY-NC-ND 4.0.",
+      "captionKo": "충주댐 유역의 모든 소유역 출구에서 첨두유량의 비를 나타낸 것으로, 면적우량환산계수를 적용하는 세 가지 방법을 서로 비교하고(a–c), Case 2로 표시한 50개의 현실적인 호우 패턴과 비교했습니다(d–f). 패널 (f)에서 점들이 1.0 근처에 있는 것은 방법 (3)이 현실적인 호우와 잘 일치함을 보여 줍니다."
     },
     "tldr": "When converting point design rainfall to basin-wide rainfall, computing the areal reduction factor from the area accumulated up to each design point comes closest to realistic storms, underestimating the basin-outlet peak flow by only about 5%.",
     "background": "Design rainfall is derived for a single point, but a storm rarely delivers that intensity over a whole basin at once, so an areal reduction factor (ARF) is used to scale it down. When a basin is split into sub-basins, the ARF can be taken from the whole-basin area (Method 1), from each sub-basin's own area (Method 2), or from the total area upstream of the point where the design flood is needed (Method 3). Korean practice has switched between these methods since 2000, and their bias had never been checked against realistic storms.",
@@ -1414,7 +2188,26 @@
       "rainfall spatial distribution",
       "Chungju Dam basin"
     ],
-    "source": "full text"
+    "source": "full text",
+    "titleKo": "면적우량환산계수 적용에서 강우의 공간분포에 따른 편의",
+    "tldrKo": "지점 설계강우를 유역 전체 강우로 환산할 때, 각 설계 지점까지 누적된 면적으로 면적우량환산계수를 산정하는 방법이 현실적인 호우에 가장 가까우며, 유역 출구의 첨두유량을 약 5%만 과소추정합니다.",
+    "backgroundKo": "설계강우는 한 지점에 대해 산정되지만, 호우가 유역 전체에 동시에 그 강도로 내리는 경우는 드물기 때문에 면적우량환산계수(areal reduction factor, ARF)를 사용해 이를 줄입니다. 유역을 소유역으로 나누면 ARF는 전체 유역 면적(방법 1), 각 소유역 자체의 면적(방법 2), 또는 설계홍수량이 필요한 지점 상류의 전체 면적(방법 3)으로 산정할 수 있습니다. 국내 실무는 2000년 이후 이 방법들 사이를 오갔으며, 현실적인 호우에 대해 각 방법의 편의를 검토한 적은 없었습니다.",
+    "approachKo": "충주댐 유역(약 6,648 km², 50개 소유역으로 분할)을 대상으로 100년 빈도 24시간 설계강우량 400.1 mm를 사용했습니다. 호우 중심과 방향을 무작위로 배치하고 ARF를 소유역 단위로 바깥쪽으로 퍼뜨려 원형 호우 패턴 50개와 타원형(2:1) 호우 패턴 50개를 생성했습니다. 유출은 Clark 단위도와 Muskingum 홍수추적 매개변수를 적용한 HEC-HMS로 모의했으며, 사전에 관측 사상 3개에 대해 모의 유출량이 관측값과 2% 이내로 일치함을 확인했습니다. 이어서 세 가지 ARF 방법으로 구한 첨두유량을 모든 소유역 출구에서 현실적인 호우 패턴에 따른 최대 첨두유량과 비교했습니다.",
+    "relevanceKo": "면적우량환산계수는 배수로에서 댐 안전에 이르기까지 거의 모든 설계홍수량 계산에 등장합니다. 이를 잘못 적용하면 상류 지점에서는 설계홍수량이 너무 낮아지고 출구에서는 너무 높아질 수 있습니다. 이 연구는 현재 국내에서 쓰이는 방법이 타당함을 확인하고 남아 있는 작은 편의를 수치로 제시하여, 기술자가 얼마만큼의 안전 여유를 둘지 판단하는 데 도움을 줍니다.",
+    "findingsKo": [
+      "첨두유량은 주로 호우 중심의 위치에 좌우되었습니다. 호우 중심이 유역 상류부에 있을 때 가장 컸고 출구 부근에 있을 때 가장 작았으며, 원형과 타원형 호우는 유역 출구에서 거의 같은 첨두유량을 주었습니다(차이 0.08%).",
+      "방법 2는 항상 방법 1보다 큰 첨두유량을 주었으며, 유역 출구에서 약 26.8% 컸습니다(19,703.9 대 15,544.8 m³/s).",
+      "방법 3은 상류 소유역에서는 방법 2와, 유역 출구 부근에서는 방법 1과 일치했으며, 현실적인 호우 패턴에 따른 첨두유량에 가장 가까웠습니다.",
+      "유역 출구에서 현실적인 호우의 첨두유량은 16,334.3 m³/s로 방법 3보다 약 5% 크고 방법 2보다 약 17% 작았습니다. 따라서 현재 실무에서 쓰이는 방법 3은 설계홍수량을 약간 과소추정합니다.",
+      "저자들은 이 편의가 유역 규모와 소유역 개수에 따라 달라지며, 더 작은 유역에서는 5% 미만일 수 있다고 언급합니다."
+    ],
+    "keywordsKo": [
+      "면적우량환산계수",
+      "설계홍수량",
+      "호우 중심",
+      "강우의 공간분포",
+      "충주댐 유역"
+    ]
   },
   {
     "id": "our-2017-yoo-dam-storage",
@@ -1430,7 +2223,8 @@
     "figure": {
       "src": "assets/img/study/our-2017-yoo-dam-storage.webp",
       "caption": "Storage–outflow data of Hwacheon Dam fitted with (a) linear, (b) exponential, (c) logarithmic and (d) power models, using only the points above the restricted water level (filled circles). The exponential model gives the best fit (R² = 0.9927), while the logarithmic and power curves bend away from the data.",
-      "credit": "Figure 3 from Yoo et al. (2017), Water Science and Technology: Water Supply. © 2017 IWA Publishing. Reproduced with the authors' reuse rights."
+      "credit": "Figure 3 from Yoo et al. (2017), Water Science and Technology: Water Supply. © 2017 IWA Publishing. Reproduced with the authors' reuse rights.",
+      "captionKo": "화천댐의 저류량–방류량 자료를 (a) 선형, (b) 지수형, (c) 로그형, (d) 멱함수형 모형으로 적합한 결과로, 제한수위 이상의 점(채운 원)만 사용했습니다. 지수형 모형이 가장 잘 맞으며(R² = 0.9927), 로그형과 멱함수형 곡선은 자료에서 벗어나 휘어집니다."
     },
     "tldr": "Of three nonlinear models for how a reservoir's storage relates to its outflow, only an exponential model gives a usable storage coefficient, and for four Han River dams this coefficient (6.1–42.8 h) is best explained by flood-control volume divided by channel length.",
     "background": "A dam reduces floods by temporarily storing part of the flood and releasing it more slowly. This storage effect can be summarised by a storage coefficient, but real reservoirs do not behave linearly, because storage grows much faster than outflow as the water rises. Without a suitable nonlinear model, the only way to judge a dam's flood-control ability has been to simulate its operation for each inflow.",
@@ -1449,7 +2243,25 @@
       "flood control",
       "Han River Basin"
     ],
-    "source": "full text"
+    "source": "full text",
+    "titleKo": "댐 저수지의 저류효과: 세 가지 비선형 저수지 모형의 평가",
+    "tldrKo": "저수지의 저류량과 방류량의 관계를 나타내는 세 가지 비선형 모형 가운데 지수형 모형만이 쓸 만한 저류상수(storage coefficient)를 주며, 한강 수계 4개 댐의 저류상수(6.1–42.8시간)는 홍수조절용량을 하도 길이로 나눈 값으로 가장 잘 설명됩니다.",
+    "backgroundKo": "댐은 홍수의 일부를 일시적으로 저류했다가 더 천천히 방류함으로써 홍수를 줄입니다. 이러한 저류효과는 저류상수로 요약할 수 있지만, 실제 저수지는 수위가 오를수록 저류량이 방류량보다 훨씬 빠르게 늘어나므로 선형적으로 거동하지 않습니다. 적절한 비선형 모형이 없어서, 지금까지 댐의 홍수조절 능력을 판단하는 유일한 방법은 각 유입량에 대해 댐 운영을 모의하는 것이었습니다.",
+    "approachKo": "저자들은 세 가지 비선형 저류량–방류량 관계, 즉 멱함수형, 로그형, 새로 제안한 지수형 함수를 선형 저수지 모형과 비교했습니다. 각 관계에 대해 순간 유입에 대한 연속방정식을 풀어 저수지의 응답함수(impulse response)를 구하고, 변곡점에서의 방류량과 그 변화율로 저류상수를 정의했습니다. 홍수조절용량을 가진 한강 수계의 4개 댐(충주댐, 소양강댐, 화천댐, 횡성댐)의 저류량–방류량 곡선에 제한수위 이상의 홍수조절 구간을 이용해 모형을 적합했습니다. 이렇게 구한 저류상수를 유역 및 저수지 특성과 비교했습니다.",
+    "relevanceKo": "댐 운영자와 계획자에게는 저수지가 홍수를 얼마나 완화하는지 나타내는 간단하고 비교 가능한 척도가 필요합니다. 이 연구는 그러한 척도와 함께 홍수조절용량과 하도 길이에 기초한 손쉬운 예측 방법을 제시하며, 연구진은 이후 이를 평화의 댐 재개발 대안 평가에 활용했습니다. 이는 국내 주요 댐 하류 지역 사회의 홍수 방어를 강화하는 데 기여합니다.",
+    "findingsKo": [
+      "로그형과 멱함수형 모형은 변곡점에서 저류상수가 0이 되어 저수지의 저류효과를 설명할 수 없으며, 지수형 모형만이 현실적인 값(두 매개변수의 곱보다 약 72% 큰 값)을 줍니다.",
+      "제한수위 이상에서 적합했을 때, 지수형 모형은 모든 댐에서 네 모형 가운데 가장 높은 R²(0.9927–0.9982)를 보였습니다.",
+      "저류상수는 6.1시간(횡성댐)과 9.9시간(화천댐)에서 22.5시간(충주댐), 42.8시간(소양강댐)까지 분포했습니다.",
+      "홍수조절용량만으로는 이러한 차이를 설명할 수 없었지만(소양강댐의 저류상수는 홍수조절용량이 비슷한데도 충주댐의 약 두 배였습니다), 홍수조절용량을 하도 길이로 나눈 값은 저류상수와 강한 선형 관계를 보였습니다."
+    ],
+    "keywordsKo": [
+      "댐 저수지",
+      "저류상수",
+      "비선형 저수지 모형",
+      "홍수조절",
+      "한강 유역"
+    ]
   },
   {
     "id": "our-2017-yoo-muskingum",
@@ -1465,7 +2277,8 @@
     "figure": {
       "src": "assets/img/study/our-2017-yoo-muskingum.webp",
       "caption": "Flood routing of the 2004 Daecheong Dam release experiment on the Geum River for three reaches: (a) Daecheong Dam–Kumnam, (b) Kumnam–Gongju and (c) Daecheong Dam–Gongju. Hydrographs routed with parameters from the proposed gauge-free method (dash-dot) are almost identical to those using parameters fitted graphically from observations (dashed), and both follow the measured outflow (circles).",
-      "credit": "Figure 9 from Yoo et al. (2017), Journal of Hydrologic Engineering. © 2017 American Society of Civil Engineers. Reproduced with the authors' reuse rights."
+      "credit": "Figure 9 from Yoo et al. (2017), Journal of Hydrologic Engineering. © 2017 American Society of Civil Engineers. Reproduced with the authors' reuse rights.",
+      "captionKo": "금강에서 시행된 2004년 대청댐 방류 실험의 세 구간에 대한 홍수추적 결과입니다. (a) 대청댐–금남, (b) 금남–공주, (c) 대청댐–공주. 관측소 없이 매개변수를 정하는 제안 방법(일점쇄선)으로 추적한 수문곡선은 관측 자료로부터 도식적으로 적합한 매개변수(점선)를 사용한 결과와 거의 같으며, 둘 다 실측 유출량(원)을 잘 따라갑니다."
     },
     "tldr": "The parameters of the widely used Muskingum flood-routing model can be set without any flow measurements, using the concentration time and storage coefficient at the two ends of a river reach, and they route floods about as well as parameters fitted to observed data.",
     "background": "The Muskingum model is one of the most popular tools for tracking how a flood wave moves and flattens as it travels down a river reach, and it is widely used in Korea. Its two parameters — the storage coefficient K and the weighting factor x — are normally fitted from measured inflow and outflow hydrographs, so the model is hard to apply on reaches without gauges. A way to set the parameters from basin characteristics would extend it to ungauged rivers.",
@@ -1484,7 +2297,25 @@
       "storage coefficient",
       "Geum River"
     ],
-    "source": "full text"
+    "source": "full text",
+    "titleKo": "미계측 하도 구간에서 Muskingum 하도 홍수추적 모형의 매개변수 추정",
+    "tldrKo": "널리 쓰이는 Muskingum 홍수추적 모형의 매개변수는 유량 측정 없이도 하도 구간 양 끝의 도달시간과 저류상수를 이용해 정할 수 있으며, 이렇게 정한 매개변수는 관측 자료로 적합한 매개변수와 거의 비슷한 수준으로 홍수를 추적합니다.",
+    "backgroundKo": "Muskingum 모형은 홍수파가 하도 구간을 따라 이동하면서 어떻게 움직이고 완만해지는지를 추적하는 가장 대중적인 도구 중 하나로, 국내에서도 널리 쓰입니다. 두 매개변수인 저류상수 K와 가중인자 x는 보통 실측 유입·유출 수문곡선으로부터 적합하므로, 관측소가 없는 구간에는 모형을 적용하기 어렵습니다. 유역 특성으로부터 매개변수를 정하는 방법이 있다면 미계측 하천으로 모형의 적용을 넓힐 수 있습니다.",
+    "approachKo": "저자들은 먼저 수문곡선의 모멘트를 이용해 K가 구간을 통과하는 홍수의 유하시간과 같고 x는 0과 0.5 사이에 있어야 함을 보였습니다. 순간 유입에 대해 모형의 연속방정식을 풀어, 그 응답함수를 선형 저수지(순수 저류)와 디랙 델타 함수(Dirac delta function, 순수 이동)의 가중 결합으로 표현했습니다. 이로부터 구간의 도달시간과 저류상수로 x와 K를 구하는 간단한 식을 유도했으며, 이 도달시간과 저류상수는 구간 출구와 입구에서 경험식으로 구한 값의 차로 취할 수 있습니다. 이 방법을 2004년 대청댐 방류 실험에 적용해 검증했으며, 유량은 금강의 36.39 km 하류 지점과 그로부터 17.27 km 더 하류 지점에서 측정되었습니다.",
+    "relevanceKo": "대부분의 하도 구간에는 양 끝에 유량 관측소가 없지만, 홍수 예보 담당자는 여전히 홍수가 언제, 얼마나 높게 하류에 도달할지 알아야 합니다. 이 방법을 쓰면 기술자가 이미 가지고 있는 유역 정보만으로 익숙하고 간단한 홍수추적 모형을 이러한 구간에 적용할 수 있습니다. 이는 국내 하천의 홍수 예보와 댐 방류 계획에 직접 활용될 수 있습니다.",
+    "findingsKo": [
+      "Muskingum 모형의 응답함수는 x로 가중된 선형 저수지와 디랙 델타 함수의 합이므로, 저수지의 저류상수는 K(1−x)이며 두 매개변수 모두에 의존합니다.",
+      "제안한 방법으로 구한 매개변수(세 구간 모두 x = 0.34)는 관측 자료로부터 도식적으로 추정한 범위(x = 0.31–0.40) 안에 있었고, K 값도 비슷했습니다(예: 첫 번째 구간에서 7.15시간 대 6.95시간).",
+      "두 매개변수 세트로 추적한 수문곡선 모두 관측 유출량과 잘 일치했으며, 세 구간의 RMSE는 각각 10.42 대 10.02 m³/s, 2.25 대 1.79 m³/s, 8.89 대 13.66 m³/s(제안 방법 대 도식적 방법)였습니다.",
+      "또한 주어진 K와 x에 대해 유효한 추적 시간간격의 범위를 유도하고, 가장 짧은 유효 시간간격이 구간의 도달시간에 해당함을 밝혔습니다."
+    ],
+    "keywordsKo": [
+      "Muskingum 모형",
+      "홍수추적",
+      "미계측 구간",
+      "저류상수",
+      "금강"
+    ]
   },
   {
     "id": "our-2017-song-nk-hydrology",
@@ -1500,7 +2331,8 @@
     "figure": {
       "src": "assets/img/study/our-2017-song-nk-hydrology.webp",
       "caption": "Simulated annual evapotranspiration ratios, 1983–2013, for three major South Korean basins (left) and two North Korean basins (right). The South Korean basins move together, whereas the Cheongcheon River basin in the North drops sharply after the mid-1990s, when its forest cover was lost.",
-      "credit": "Figure 13 from Song et al. (2017), Journal of Wetlands Research. © 2017 Korean Wetlands Society. Reproduced with the authors' reuse rights."
+      "credit": "Figure 13 from Song et al. (2017), Journal of Wetlands Research. © 2017 Korean Wetlands Society. Reproduced with the authors' reuse rights.",
+      "captionKo": "1983–2013년 남한의 3개 주요 유역(왼쪽)과 북한의 2개 유역(오른쪽)에 대해 모의한 연간 증발산 비율입니다. 남한 유역들은 함께 움직이는 반면, 북한의 청천강 유역은 산림이 사라진 1990년대 중반 이후 급격히 떨어집니다."
     },
     "tldr": "A 30-year land surface model simulation suggests that the water cycles of South and North Korea have drifted apart since the 1990s, consistent with large-scale deforestation in the North.",
     "background": "North Korea has suffered heavy losses from floods and droughts, and widespread forest loss after its economic collapse in the 1990s is often blamed for making these disasters worse. Testing this is hard because almost no hydrological data from North Korea are available: streamflow records are lacking and only 27 weather stations report through the WMO. Large-scale land surface models driven by global soil, vegetation and weather data offer a way around this gap.",
@@ -1520,7 +2352,26 @@
       "water balance",
       "land surface model"
     ],
-    "source": "full text"
+    "source": "full text",
+    "titleKo": "지표면 모형을 이용한 남북한 물순환의 비교 평가",
+    "tldrKo": "30년에 걸친 지표면 모형 모의 결과는 1990년대 이후 남북한의 물순환이 서로 달라졌음을 시사하며, 이는 북한의 대규모 산림 황폐화와 부합합니다.",
+    "backgroundKo": "북한은 홍수와 가뭄으로 큰 피해를 입어 왔으며, 1990년대 경제 붕괴 이후의 광범위한 산림 손실이 이러한 재해를 악화시켰다고 흔히 지적됩니다. 그러나 북한의 수문 자료는 거의 구할 수 없어 이를 검증하기 어렵습니다. 하천 유량 기록이 없고 WMO를 통해 자료를 보고하는 기상관측소도 27곳뿐입니다. 전 지구 토양, 식생, 기상 자료로 구동하는 대규모 지표면 모형(land surface model)은 이러한 공백을 메울 방법을 제공합니다.",
+    "approachKo": "저자들은 남한 45곳과 북한 27곳의 WMO 관측소 일 기상자료를 이용해 1981–2013년 동안 한반도 전체에 대해 VIC(Variable Infiltration Capacity) 지표면 모형을 구동했습니다. 토양 매개변수는 FAO 전 지구 토양도를 USDA 토양 분류로 재분류하여 얻었습니다. 식생 변화를 반영하기 위해 기간별로 서로 다른 세 가지 토지피복도, 즉 NASA(1981–1992), University of Maryland(1993–2002), ESA CCI(2003–2013)를 사용했습니다. 매개변수는 충주댐과 소양강 유역의 관측 유출량으로 검증했으며, 이어서 유출, 토양수분, 증발산을 남북한 간, 그리고 각각의 주요 유역 간에 비교했습니다.",
+    "relevanceKo": "산림은 강우가 하천 유량으로 바뀌는 과정을 안정시키는 스펀지 역할을 합니다. 이 연구는 산림 손실이 북한의 물순환을 더 불안정하게 만들어 홍수와 가뭄 위험을 높였을 수 있음을 보여 주는 드문 정량적 근거를 제시합니다. 또한 전 지구 자료와 모형이 자료가 부족한 지역의 공백을 어떻게 메울 수 있는지 보여 주며, 한반도의 공유하천 관리, 산림 복원, 수자원 계획을 위한 기초를 제공합니다.",
+    "findingsKo": [
+      "검증 유역에서 모의 유출률(63.6%, 66.0%)은 관측값(61.4%, 59.0%)과 비슷했습니다.",
+      "유출률은 남한에서 약 55–70%, 북한에서 38–56%였지만, 연도별 변동은 북한에서 더 컸습니다(약 28% 대 15%).",
+      "증발산 비율은 남한에서 20–35%, 북한에서 25–46%였으며, 역시 북한에서 변동 폭이 더 컸습니다(21% 대 15%).",
+      "평균 토양수분은 남한에서 더 높았고(약 34% 대 27%), 그 변동성은 양쪽이 비슷했습니다.",
+      "남북한 간의 차이는 1990년대 이후 커졌습니다. 토지피복이 낙엽수림에서 초지, 농경지, 나지로 바뀐 청천강 유역에서는 증발산 비율이 1997년 이전 최대 45%에서 1999년 이후 많아야 약 25%로 떨어졌습니다."
+    ],
+    "keywordsKo": [
+      "VIC 모형",
+      "북한",
+      "산림 황폐화",
+      "물수지",
+      "지표면 모형"
+    ]
   },
   {
     "id": "our-2017-na-storm-tracking",
@@ -1536,7 +2387,8 @@
     "figure": {
       "src": "assets/img/study/our-2017-na-storm-tracking.webp",
       "caption": "How the proposed correction works: the gauge-to-radar (G/R) ratio is measured at 9 AM over area A′, where the storm is located, and then applied to the 2-hour-ahead forecast for target area A at 11 AM, when the storm has moved there.",
-      "credit": "Figure 3 from Na et al. (2017), Journal of the Korean Society of Hazard Mitigation. © 2017 Korean Society of Hazard Mitigation. Reproduced with the authors' reuse rights."
+      "credit": "Figure 3 from Na et al. (2017), Journal of the Korean Society of Hazard Mitigation. © 2017 Korean Society of Hazard Mitigation. Reproduced with the authors' reuse rights.",
+      "captionKo": "제안한 보정 방법의 원리입니다. 우량계 대 레이더(G/R) 비를 오전 9시에 호우가 위치한 영역 A′에서 측정한 다음, 호우가 대상 영역 A로 이동한 오전 11시에 대한 2시간 선행 예측에 적용합니다."
     },
     "tldr": "Correcting radar rainfall forecasts with a bias factor measured where the storm was two hours earlier, found by tracking the storm backward in time, gives far more realistic forecasts than measuring the factor at the warning site itself.",
     "background": "Flash flood warnings in Korea rely on very short-range radar rainfall forecasts (MAPLE), which are adjusted with a G/R ratio: the ratio of rain-gauge rainfall to radar-estimated rainfall. In the current system this ratio is computed at the warning site and then applied to the forecast for that same site. But before a fast-moving convective storm arrives, there is often little rain at the site, so the ratio can be wildly over- or underestimated, or impossible to compute at all.",
@@ -1555,7 +2407,25 @@
       "G/R ratio",
       "storm tracking"
     ],
-    "source": "full text"
+    "source": "full text",
+    "titleKo": "역방향 호우 추적을 이용한 강우예측의 평균장 편의 보정",
+    "tldrKo": "레이더 강우예측을 보정할 때, 경보 지점 자체에서 편의 보정계수를 산정하는 대신 호우를 시간적으로 역추적해 찾은 2시간 전 호우 위치에서 산정하면 훨씬 현실적인 예측을 얻을 수 있습니다.",
+    "backgroundKo": "국내 돌발홍수 경보는 초단기 레이더 강우예측(MAPLE)에 의존하며, 이 예측은 G/R 비, 즉 레이더 추정 강우량에 대한 우량계 강우량의 비로 보정됩니다. 현행 체계에서는 이 비를 경보 지점에서 계산한 뒤 같은 지점의 예측에 적용합니다. 그러나 빠르게 이동하는 대류성 호우가 도달하기 전에는 그 지점에 비가 거의 내리지 않는 경우가 많아, 이 비가 크게 과대 또는 과소추정되거나 아예 계산할 수 없을 수도 있습니다.",
+    "approachKo": "저자들은 다가오는 호우가 현재 위치한 곳에서 G/R 비를 추정한 다음, 이를 대상 지역의 예측에 적용하는 방법을 제안했습니다. 그 위치를 찾기 위해 레이더 강우장 사이의 패턴 상관계수(20 × 20 km 창, 60 km 탐색 반경, 호우 이동속도 약 30 km/h 가정)를 이용해 호우를 시간적으로 역추적했습니다. 이 방법은 돌발홍수 위험지역으로 지정된 곳을 포함하는 경기도 양평과 가평 일대의 20 × 20 km 지역을 대상으로, 2016년 7–8월의 대류성 호우 5개에 대해 2시간 MAPLE 예측과 우량계 5개를 사용하여 검증했습니다.",
+    "relevanceKo": "국내 산간 계곡과 소하천의 돌발홍수는 한 시간 안에 닥칠 수 있으므로, 경보의 성패는 단기 강우예측이 합리적으로 보정되는지에 달려 있습니다. 이 연구는 경보 지점에 비가 내리기를 기다리는 대신 호우를 따라가면 오경보를 일으키거나 실제 위험을 가릴 수 있는 터무니없는 보정을 피할 수 있음을 보여 줍니다. 이는 야영객, 등산객, 하천변 지역 사회를 보호하는 현업 경보체계를 위한 간단하고 실용적인 개선 방향을 제시합니다.",
+    "findingsKo": [
+      "역추적은 잘 작동했습니다. 7월 16일 호우의 경우 2시간 전에 찾은 영역은 대상 지역과의 패턴 상관계수가 0.84였으며 우량계 11개를 포함하고 있었습니다.",
+      "기존 방법은 세 호우에서 7.4–11.2, 나머지 두 호우에서 100이 넘는 G/R 비를 주었지만, 추적 방법은 네 호우에서 2.8–5.3, 다섯 번째 호우에서 13.1을 주었습니다.",
+      "보정 후 기존 방법은 우량계에 약 13 mm/h와 12 mm/h가 기록된 두 호우에 대해 약 459 mm/h와 1,007 mm/h라는 비현실적인 강우강도를 산출했습니다.",
+      "추적 방법을 사용하면 보정된 강우강도(6.3–38.2 mm/h)가 관측값 7.5–16.8 mm/h에 훨씬 가까웠고, 전반적으로 1:1 선에 더 가깝게 분포했습니다."
+    ],
+    "keywordsKo": [
+      "돌발홍수",
+      "레이더 강우예측",
+      "평균장 편의",
+      "G/R 비",
+      "호우 추적"
+    ]
   },
   {
     "id": "our-2017-ro-regionalization",
@@ -1571,7 +2441,8 @@
     "figure": {
       "src": "assets/img/study/our-2017-ro-regionalization.webp",
       "caption": "K-means clustering of the 30 flash-flood risk districts, plotted on the study basins: circles are cluster 1 (warning range below about 410 mm), triangles cluster 2 (410–1,000 mm) and the cross cluster 3 (Jangheung, above 1,000 mm). Cluster 1 districts lie mostly in the north.",
-      "credit": "Figure 4 from Ro et al. (2017), Journal of the Korean Society of Hazard Mitigation. © 2017 Korean Society of Hazard Mitigation. Reproduced with the authors' reuse rights."
+      "credit": "Figure 4 from Ro et al. (2017), Journal of the Korean Society of Hazard Mitigation. © 2017 Korean Society of Hazard Mitigation. Reproduced with the authors' reuse rights.",
+      "captionKo": "30개 돌발홍수 위험지구의 K-평균 군집분석 결과를 연구 유역 위에 나타낸 것입니다. 원은 군집 1(경보 범위 약 410 mm 미만), 삼각형은 군집 2(410–1,000 mm), 십자는 군집 3(장흥, 1,000 mm 초과)입니다. 군집 1 지구는 대부분 북부에 있습니다."
     },
     "tldr": "Combining factor, cluster and regression analysis for 30 small flash-flood-prone basins in Gyeonggi-do groups them into three types and identifies stream network ratios as the basin traits most tied to uncertainty in flash flood warning thresholds.",
     "background": "Effective flash flood warnings need to reflect local conditions: the same rainfall can cause very different damage depending on a basin's shape, slope, soil and stream network. Grouping basins that behave alike, known as regionalization, helps transfer knowledge to ungauged places and tailor warnings. However, with many basin characteristics to consider, it is hard to group basins sensibly and to tell which characteristics matter most.",
@@ -1590,7 +2461,25 @@
       "cluster analysis",
       "basin characteristics"
     ],
-    "source": "full text"
+    "source": "full text",
+    "titleKo": "다변량 통계분석을 이용한 유역의 수문학적 지역화: 경기도 30개 지구를 대상으로",
+    "tldrKo": "경기도의 돌발홍수에 취약한 소유역 30곳에 요인분석, 군집분석, 회귀분석을 결합해 적용한 결과, 유역들을 세 유형으로 묶을 수 있었고 돌발홍수 경보 기준값의 불확실성과 가장 밀접한 유역 특성은 하천망 비율임을 확인했습니다.",
+    "backgroundKo": "효과적인 돌발홍수 경보는 지역 조건을 반영해야 합니다. 같은 강우라도 유역의 형상, 경사, 토양, 하천망에 따라 피해가 크게 달라질 수 있기 때문입니다. 비슷하게 거동하는 유역끼리 묶는 지역화(regionalization)는 미계측 지역으로 지식을 전이하고 경보를 지역에 맞게 조정하는 데 도움이 됩니다. 그러나 고려해야 할 유역 특성이 많아 유역을 합리적으로 묶고 어떤 특성이 가장 중요한지 가려내기가 어렵습니다.",
+    "approachKo": "이 연구는 경기도와 인접한 강원도의 소규모 돌발홍수 위험지구 30곳을 대상으로 했습니다. 각 지구에 대해 11개 유역 특성(현장 측정 하폭, 하도 길이, 면적, 평균 폭, 형상계수, 하도 경사와 유역 경사, 하천 면적비·길이비·분기비, 유출곡선지수)과 함께, 기존 자료와 새로 구축한 자료로 산정한 강우 기준값의 차이인 '돌발홍수 경보 범위'를 경보 불확실성의 척도로 정리했습니다. 요인분석으로 특성들을 소수의 공통 요인으로 축약했고, Ward 계층적 군집분석으로 군집 수를 정한 뒤 K-평균(K-means) 군집분석으로 유역을 각 군집에 배정했으며, 다중회귀분석으로 요인과 경보 범위를 연결했습니다.",
+    "relevanceKo": "우리나라에는 갑작스러운 홍수가 방문객과 주민을 위협하는 작은 산간 계곡이 수백 곳 있으며, 대부분 유량 기록이 없습니다. 어떤 유역들이 서로 비슷하고 어떤 특성이 경보 불확실성을 좌우하는지 알면, 관계 기관이 지점별 기준값을 설정하고 모니터링의 우선순위를 정하는 데 도움이 됩니다. 단계별 통계 분석 절차는 수문 자료의 지역화를 배우는 학생에게도 유용한 본보기가 됩니다.",
+    "findingsKo": [
+      "관련성이 약한 변수를 제거한 뒤 7개 특성이 분산의 89.6%를 설명하는 세 요인으로 축약되었습니다. 하천망 비율(면적비, 길이비, 분기비), 유역 규모(면적과 평균 폭), 경사(하도 경사와 유역 경사)입니다.",
+      "세 군집이 도출되었습니다. 경보 범위가 약 410 mm 미만인 20개 지구, 410–1,000 mm인 9개 지구, 그리고 1,000 mm를 넘는 1개 지구(장흥)입니다.",
+      "경보 범위가 작은 군집의 지구는 주로 연구 지역의 북부에 있었고, 일부 중부와 남부 지구가 두 번째 군집을 이루었습니다.",
+      "하천 비율 요인이 군집 간에 가장 뚜렷하게 달랐으므로, 면적비, 길이비, 분기비가 경보 불확실성에 가장 큰 영향을 주는 것으로 판단했습니다."
+    ],
+    "keywordsKo": [
+      "돌발홍수",
+      "지역화",
+      "요인분석",
+      "군집분석",
+      "유역 특성"
+    ]
   },
   {
     "id": "our-2016-yoo-markov-rainfall",
@@ -1606,7 +2495,8 @@
     "figure": {
       "src": "assets/img/study/our-2016-yoo-markov-rainfall.webp",
       "caption": "Workflow of the study: from historical daily rainfall and GCM monthly projections to wet/dry transition probabilities, the number of wet days and, finally, the change in rainfall intensity under current and doubled CO2.",
-      "credit": "Figure 4 from Yoo et al. (2016), Advances in Meteorology, CC BY 4.0."
+      "credit": "Figure 4 from Yoo et al. (2016), Advances in Meteorology, CC BY 4.0.",
+      "captionKo": "연구의 흐름도입니다. 과거 일강우량과 GCM 월강우량 전망으로부터 강우/무강우 전이확률, 강우일수, 그리고 최종적으로 현재 및 CO2 배증 조건에서의 강우강도 변화를 산정합니다."
     },
     "tldr": "For Seoul, only about 30% of the projected change in monthly rainfall under doubled CO2 comes from more or fewer rainy days; the remaining 70% comes from heavier rain on each wet day, which raises flood risk.",
     "background": "Climate models (GCMs) give projections of monthly rainfall, but floods and droughts depend on how that rain is spread across days. A change in monthly rainfall can come from more wet days, from more intense rain per wet day, or both. Knowing which dominates matters for judging future flood risk.",
@@ -1626,7 +2516,26 @@
       "rainfall intensity",
       "Seoul"
     ],
-    "source": "full text"
+    "source": "full text",
+    "titleKo": "Markov 연쇄를 이용한 월강우량의 일강우량 분해: 기후변화 영향 평가",
+    "tldrKo": "서울에서 CO2 배증 시 예상되는 월강우량 변화 가운데 강우일수의 증감으로 설명되는 부분은 약 30%에 불과하며, 나머지 70%는 강우일마다 더 강해지는 비에서 비롯되어 홍수 위험을 높입니다.",
+    "backgroundKo": "기후모형(GCM)은 월강우량 전망을 제공하지만, 홍수와 가뭄은 그 비가 날짜별로 어떻게 분포하는지에 좌우됩니다. 월강우량의 변화는 강우일수의 증가, 강우일당 강우강도의 증가, 또는 둘 다에서 비롯될 수 있습니다. 어느 쪽이 우세한지 아는 것은 미래 홍수 위험을 판단하는 데 중요합니다.",
+    "approachKo": "저자들은 일별 강우 발생 여부가 1차 Markov 연쇄를 따른다고 가정하고, 1960–2014년 서울 기상관측소의 일강우량 자료를 사용했습니다. 월별 강우일→강우일 및 무강우일→무강우일 전이확률을 월강우량에 대해 회귀분석했습니다. CO2 배증 시기(2080–2099년, RCP8.5)의 월강우량 변화는 16개 CMIP5 GCM에서 얻었으며, 극단값을 제외한 뒤 평균, 최솟값, 최댓값으로 요약했습니다. 이 변화로부터 새로운 전이확률과 정상확률(stationary probability)을 구하고, 이를 바탕으로 강우일수와 필요한 강우강도 변화를 도출했습니다.",
+    "relevanceKo": "많은 기후변화 영향 연구는 강우량을 단순히 늘리거나 줄이는데, 이렇게 하면 호우가 더 잦아질지 더 강해질지가 가려집니다. 이 연구는 서울의 미래 강우 변화가 주로 강우일에 내리는 비가 더 강해지는 데서 비롯됨을 보여 주며, 이는 돌발홍수와 도시 배수에 더 중요한 문제입니다. 이 결과는 국내 계획가가 홍수 설계를 위해 더 현실적인 미래 강우 시나리오를 구축하는 데 도움을 줍니다.",
+    "findingsKo": [
+      "월별 전이확률은 월강우량과 뚜렷한 관계를 보였습니다. 비가 많은 달일수록 강우일→강우일 확률은 높고 무강우일→무강우일 확률은 낮았습니다(R²는 대부분 0.2–0.4였지만 통계적으로 유의했습니다).",
+      "월강우량이 70% 증가한 경우에도 대부분의 달에서 강우일수의 변화는 2일 미만이었으며, 가장 높은 GCM 전망에서 강우일수가 하루 넘게 늘어난 달은 2월, 3월, 5월, 6월, 12월뿐이었습니다.",
+      "월강우량 변화의 약 30%는 강우일수의 변화로, 약 70%는 강우강도의 변화로 설명되었습니다.",
+      "강우일수로 설명되는 비율은 10월의 약 16%에서 5월의 40%까지였으며, 나머지는 강우강도의 몫이었습니다."
+    ],
+    "keywordsKo": [
+      "Markov 연쇄",
+      "일강우량",
+      "기후변화",
+      "강우일수",
+      "강우강도",
+      "서울"
+    ]
   },
   {
     "id": "our-2016-cho-cmip5-cseof",
@@ -1642,7 +2551,8 @@
     "figure": {
       "src": "assets/img/study/our-2016-cho-cmip5-cseof.webp",
       "caption": "Taylor diagram comparing the first CSEOF of annual precipitation from ten CMIP5 models with GPCP observations: higher pattern correlation (angle) and lower normalized error (distance from the origin) mean better performance. NorESM1-M (filled circle) scores best, and CSIRO-Mk3.6.0 (filled square) worst.",
-      "credit": "Figure 5 from Cho et al. (2016), Journal of the Korean Society of Hazard Mitigation. © 2016 Korean Society of Hazard Mitigation. Reproduced with the authors' reuse rights."
+      "credit": "Figure 5 from Cho et al. (2016), Journal of the Korean Society of Hazard Mitigation. © 2016 Korean Society of Hazard Mitigation. Reproduced with the authors' reuse rights.",
+      "captionKo": "10개 CMIP5 모형의 연강수량 첫 번째 CSEOF를 GPCP 관측과 비교한 Taylor 도표입니다. 패턴 상관계수(각도)가 높고 정규화 오차(원점으로부터의 거리)가 작을수록 성능이 좋습니다. NorESM1-M(채운 원)이 가장 우수하고 CSIRO-Mk3.6.0(채운 사각형)이 가장 낮습니다."
     },
     "tldr": "By comparing the dominant spatial patterns of global annual precipitation, the study ranks ten CMIP5 climate models and finds NorESM1-M and NCAR-CAM5 closest to satellite-gauge observations.",
     "background": "Climate change studies depend on global climate models (GCMs), but the many models in the CMIP5 project give noticeably different results, so choosing reliable ones matters. Many evaluations simply compare raw values or basic statistics, which struggle with the complex, non-linear variability of global climate fields. Pattern-based methods that extract the main modes of variability offer a more informative comparison.",
@@ -1661,7 +2571,25 @@
       "precipitation",
       "climate change"
     ],
-    "source": "full text"
+    "source": "full text",
+    "titleKo": "CSEOF 분석을 이용한 CMIP5 GCM의 성능 평가",
+    "tldrKo": "전 지구 연강수량의 주요 공간 패턴을 비교하여 10개 CMIP5 기후모형의 순위를 매긴 결과, NorESM1-M과 NCAR-CAM5가 위성-우량계 관측 자료에 가장 가까웠습니다.",
+    "backgroundKo": "기후변화 연구는 전지구기후모형(GCM)에 의존하지만, CMIP5 프로젝트의 여러 모형은 결과가 눈에 띄게 달라 신뢰할 수 있는 모형을 고르는 일이 중요합니다. 많은 평가는 원시 값이나 기본 통계량만 비교하는데, 이런 방식은 전 지구 기후장의 복잡하고 비선형적인 변동성을 다루기 어렵습니다. 주요 변동 모드를 추출하는 패턴 기반 방법은 더 많은 정보를 주는 비교를 가능하게 합니다.",
+    "approachKo": "저자들은 RCP8.5 시나리오에 따른 10개 CMIP5 GCM의 연강수량을, 두 자료가 겹치는 2006–2014년 동안 GPCP v2.2 관측 강수 자료와 비교했습니다. 각 자료에 주기정상 경험직교함수(cyclostationary empirical orthogonal function, CSEOF) 분석을 적용해 주요 공간 패턴을 추출했으며, 모형과 관측 자료의 격자 크기를 일치시켰습니다. 각 모형의 첫 번째 패턴을 패턴 상관계수(유사도)와 정규화 평균제곱근오차(NRMSE)로 관측 패턴과 비교하고, 그 결과를 Taylor 도표로 요약했습니다.",
+    "relevanceKo": "홍수 방어, 용수 공급 계획, 가뭄 대책은 점점 더 기후모형 전망에 의존하므로, 어떤 모형이 실제 강우 패턴을 재현하는지 알면 취약한 기반 위에 계획을 세우는 일을 피할 수 있습니다. 이 연구는 또한 성능이 좋은 모형도 관측 패턴의 약 60–70%만 포착한다는 점을 보여 주어, 전망을 신중하게 다루어야 함을 일깨워 줍니다. 패턴 기반 접근법은 국내 연구자가 지역 기후변화 영향 연구에 쓸 모형을 고르는 데 도움이 될 수 있습니다.",
+    "findingsKo": [
+      "모든 자료에서 첫 번째 CSEOF가 분산의 95% 이상을 설명했으며, 이는 적도 부근과 동남아시아의 많은 강우처럼 연강수량의 평균적인 공간 배치를 나타냅니다.",
+      "10개 모형 모두 첫 번째 CSEOF의 패턴 상관계수가 0.4를 넘었고, NCAR-CAM5, HadGEM2-ES, NorESM1-M은 0.6을 넘었으며, 0.7을 넘은 것은 NorESM1-M뿐이었습니다.",
+      "7개 모형의 NRMSE가 0.7 미만이었으며, NorESM1-M이 가장 낮았고 BCC-CSM과 NCAR-CAM5가 그 뒤를 이었습니다.",
+      "두 척도를 함께 고려하면 NorESM1-M이 가장 우수했고 NCAR-CAM5가 두 번째였으며, CSIRO-Mk3.6.0은 상관계수가 가장 낮고 오차가 가장 컸습니다."
+    ],
+    "keywordsKo": [
+      "CMIP5",
+      "GCM 평가",
+      "CSEOF",
+      "강수",
+      "기후변화"
+    ]
   },
   {
     "id": "our-2015-yoo-rain-garden",
@@ -1677,7 +2605,8 @@
     "figure": {
       "src": "assets/img/study/our-2015-yoo-rain-garden.webp",
       "caption": "Design of the test rain garden in Haman: (a) plan view with three roof-runoff inlets, a central drainage well and the collecting well; (b, c) cross-sections showing the planted soil and gravel layers through which water infiltrates (blue arrows) and the overflow outlet to the collecting well. Dimensions in mm.",
-      "credit": "Figure 2 from Yoo et al. (2015), Journal of Wetlands Research. © 2015 Korean Wetlands Society. Reproduced with the authors' reuse rights."
+      "credit": "Figure 2 from Yoo et al. (2015), Journal of Wetlands Research. © 2015 Korean Wetlands Society. Reproduced with the authors' reuse rights.",
+      "captionKo": "함안 시험 빗물정원의 설계도입니다. (a) 지붕 유출 유입구 3개, 중앙 배수정, 집수정을 보여 주는 평면도, (b, c) 물이 침투하는 식재 토양층과 자갈층(파란 화살표) 및 집수정으로 이어지는 월류 출구를 보여 주는 단면도입니다. 치수 단위는 mm입니다."
     },
     "tldr": "A field-tested rain garden in Haman, Korea, soaked up about 90% of ten years of roof runoff in simulations and could offset an impervious area roughly 30 times its own surface.",
     "background": "As cities pave over land, rain that once soaked into the soil runs off quickly, raising flood peaks and disturbing the local water balance. Low Impact Development (LID) tackles this at the source, and rain gardens, shallow planted hollows that collect and infiltrate runoff, are one of its cheapest tools. To size them properly, their real infiltration performance needs to be measured and evaluated.",
@@ -1696,6 +2625,24 @@
       "runoff reduction",
       "curve number"
     ],
-    "source": "full text"
+    "source": "full text",
+    "titleKo": "빗물정원의 침투 능력 및 유출 저감 효율 평가",
+    "tldrKo": "함안에서 현장 시험한 빗물정원은 모의 결과 10년 동안의 지붕 유출량 중 약 90%를 침투시켰으며, 자체 면적의 약 30배에 이르는 불투수 면적의 영향을 상쇄할 수 있습니다.",
+    "backgroundKo": "도시가 땅을 포장하면서, 예전에는 토양으로 스며들던 비가 빠르게 유출되어 홍수 첨두를 높이고 지역의 물수지를 교란합니다. 저영향개발(Low Impact Development, LID)은 이 문제를 발생원에서 다루며, 유출수를 모아 침투시키는 얕은 식생 오목지인 빗물정원은 가장 저렴한 LID 기법 중 하나입니다. 빗물정원의 규모를 적절히 정하려면 실제 침투 성능을 측정하고 평가해야 합니다.",
+    "approachKo": "저자들은 함안군의 군 관사 이전 부지에 있는 건물의 지붕 유출수를 받는 빗물정원(약 2 m × 8.5 m, 표면적 13.35 m²)을 연구했습니다. 2014년 10월 현장 시험에서 통제된 유입량을 공급하면서 수위와 배수관 유출량을 기록했으며, 투수계수는 변수위법(falling-head method)으로 추정했습니다. Darcy 법칙에 따른 침투와 Manning 공식에 따른 유출을 포함한 간단한 1차원 탱크 모형을 구축하고 관측값으로 검증했습니다. 이어서 인근 기상관측소의 2014년 6–11월 및 2004–2013년 10분 강우자료로 모형을 구동하면서 208 m² 지붕의 4분의 1, 절반, 전체를 각각 연결한 경우를 모의했고, 연최대 호우에 적용해 SCS 유출곡선지수(CN)를 역산했습니다.",
+    "relevanceKo": "빗물정원은 홍수를 줄이고 지하수를 함양하기 위해 국내 도시와 신규 개발지에서 점점 더 많이 쓰이고 있습니다. 이 연구는 드문 현장 기반 수치와 함께, 빗물정원 하나가 얼마만큼의 지붕이나 포장면을 감당할 수 있는지에 대한 간단한 경험 법칙을 제시하여, 계획가가 토지를 낭비하지 않고 그린 인프라의 규모를 정하도록 돕습니다. 또한 소박하고 저렴한 조경 요소가 도시 유출을 자연 상태에 더 가깝게 되돌릴 수 있음을 보여 줍니다.",
+    "findingsKo": [
+      "빗물정원의 투수계수는 약 0.0188 m/h(18.84 mm/h)였으며, 모형은 관측 수위와 유출량을 잘 재현했습니다(상관계수 0.95와 0.90).",
+      "2004–2013년 동안 지붕의 4분의 1, 절반, 전체가 빗물정원으로 배수될 때 유입량의 각각 약 99.9%, 97.6%, 90.4%가 침투했으며, 지붕 전체를 연결한 경우 10년 동안 월류가 373회 발생했습니다.",
+      "10개 연최대 호우에 대해 역산한 CN은 평균 약 50이었고 43.1에서 77.7까지 분포했습니다(작은 호우 하나에서는 유출이 전혀 발생하지 않았습니다).",
+      "부지의 개발 전 CN이 약 75였으므로, 저자들은 빗물정원이 자체 면적의 약 30배에 이르는 불투수 면적을 상쇄할 수 있다고 추정했습니다."
+    ],
+    "keywordsKo": [
+      "빗물정원",
+      "저영향개발",
+      "침투",
+      "유출 저감",
+      "유출곡선지수"
+    ]
   }
 ]

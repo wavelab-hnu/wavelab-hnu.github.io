@@ -2,12 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script>try{var l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("wave-lang");document.documentElement.lang=l==="ko"?"ko":"en"}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-ko="스터디 | WAVE Lab">Study | WAVE Lab</title>
   <meta name="description" content="Study notes from WAVE Lab — plain-language summaries of our own papers, one open-access paper a day, and the basic concepts of hydrology explained step by step.">
   <link rel="icon" href="assets/img/logo.svg?v=2" type="image/svg+xml">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-  <link rel="stylesheet" href="assets/css/style.css?v=202612112300">
+  <link rel="stylesheet" href="assets/css/style.css?v=202612121600">
   <style>
     /* Collection switch: Our Papers / Daily Papers / Fundamentals */
     .coll { display: flex; gap: 0; border-bottom: 2px solid var(--line); margin-bottom: 20px; }
@@ -51,6 +52,8 @@
     .post .doi-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 22px; }
     .post .doi-row .btn { padding: 8px 16px; font-size: .88rem; }
     .doi-text { font-family: ui-monospace, Consolas, monospace; font-size: .85rem; color: var(--muted); align-self: center; word-break: break-all; }
+    .post .title-en { margin: -6px 0 10px; color: var(--muted); font-size: .95rem; }
+    .en-only { font-size: .85rem; color: var(--muted); margin: 0 0 10px; }
     .tldr { background: var(--teal-light); border-left: 4px solid var(--teal); border-radius: 8px; padding: 14px 18px; font-weight: 600; color: var(--navy); margin: 0 0 22px; }
     .fig { margin: 0 0 26px; border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: #fff; }
     .fig img { display: block; width: auto; max-width: 100%; height: auto; max-height: 75vh; margin: 0 auto; border-radius: 6px; cursor: zoom-in; }
@@ -164,27 +167,31 @@
   </main>
 
   <footer id="site-footer"></footer>
-  <script src="assets/js/data.js?v=202612112300"></script>
-  <script src="assets/js/main.js?v=202612112300"></script>
+  <script src="assets/js/data.js?v=202612121600"></script>
+  <script src="assets/js/main.js?v=202612121600"></script>
   <script>
   (function () {
     const root = document.getElementById("study");
-    const T = (window.WAVE && window.WAVE.t) || ((en) => en);   // English / Korean UI text (summaries stay in English)
+    const T = (window.WAVE && window.WAVE.t) || ((en) => en);   // English / Korean UI text
     const KO = !!(window.WAVE && window.WAVE.ko);
     const THEMES = ["All", "Hydrology", "AI Forecasting", "Vision & Sensing", "Earth Observation"];
+    // Korean content sits next to the English in the JSON as <field>Ko (titleKo, tldrKo, findingsKo, figure.captionKo, blocksKo …).
+    // K(o, "tldr") gives the Korean when the page is in Korean and it exists, otherwise the English.
+    const has = (v) => v != null && v !== "" && !(Array.isArray(v) && !v.length);
+    const K = (o, k) => (KO && o && has(o[k + "Ko"]) ? o[k + "Ko"] : o ? o[k] : undefined);
     const THEME_KO = { All: "전체", Hydrology: "수문", "AI Forecasting": "AI 예측", "Vision & Sensing": "영상·음향 센싱", "Earth Observation": "위성 관측" };
     const themeName = (x) => T(x, THEME_KO[x]);
     const PER_PAGE = 15;
     // Our Papers and Daily Papers share the board/post layout; Fundamentals has its own course list and note layout
     const COLL = {
       our:   { label: T("Our Papers", "우리 연구실 논문"), file: "assets/data/our-papers.json", hash: "",
-               lead: T("Our own journal papers, explained in plain language — each with a key figure and its DOI.", "우리 연구실 논문을 핵심 그림, DOI와 함께 쉽게 풀어 소개합니다. 요약은 영어로 제공됩니다."),
+               lead: T("Our own journal papers, explained in plain language — each with a key figure and its DOI.", "우리 연구실 논문을 핵심 그림, DOI와 함께 쉽게 풀어 소개합니다."),
                sort: (a, b) => (b.year - a.year) || 0, when: (p) => String(p.year), whenHead: T("Year", "연도") },
       daily: { label: T("Daily Papers", "오늘의 논문"), file: "assets/data/study.json", hash: "daily",
-               lead: T("One open-access paper a day on hydrology, AI forecasting, rainfall sensing and Earth observation — summarized, with a key figure and its DOI.", "수문, AI 예측, 강우 센싱, 위성 관측 분야의 오픈액세스 논문을 매일 한 편씩 핵심 그림, DOI와 함께 요약합니다. 요약은 영어로 제공됩니다."),
+               lead: T("One open-access paper a day on hydrology, AI forecasting, rainfall sensing and Earth observation — summarized, with a key figure and its DOI.", "수문, AI 예측, 강우 센싱, 위성 관측 분야의 오픈액세스 논문을 매일 한 편씩 핵심 그림, DOI와 함께 요약합니다."),
                sort: (a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id), when: (p) => p.date, whenHead: T("Date", "날짜") },
       basics: { label: T("Fundamentals", "기본 개념"), file: "assets/data/basics.json", hash: "basics",
-               lead: T("The basic concepts behind our research, one idea at a time. Every note has a diagram, the key equation, a worked example and a quick self-check.", "연구의 바탕이 되는 기본 개념을 하나씩 정리합니다. 노트마다 그림, 핵심 식, 풀이 예제, 확인 문제가 있습니다. 본문은 영어로 제공됩니다.") }
+               lead: T("The basic concepts behind our research, one idea at a time. Every note has a diagram, the key equation, a worked example and a quick self-check.", "연구의 바탕이 되는 기본 개념을 하나씩 정리합니다. 노트마다 그림, 핵심 식, 풀이 예제, 확인 문제가 있습니다.") }
     };
     const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
     const safeSrc = (s) => (/^assets\/img\/(study|basics)\/[\w.-]+$/.test(s || "") ? s : "");
@@ -263,7 +270,7 @@
       const posts = data[key], st = state[key], c = COLL[key];
       const q = st.query.trim().toLowerCase();
       const shown = posts.filter((p) => (st.theme === "All" || p.theme === st.theme) &&
-        (!q || [p.title, p.authors, p.journal, (p.keywords || []).join(" "), p.tldr].join(" ").toLowerCase().includes(q)));
+        (!q || [p.title, p.titleKo, p.authors, p.journal, (p.keywords || []).join(" "), (p.keywordsKo || []).join(" "), p.tldr, p.tldrKo].join(" ").toLowerCase().includes(q)));
       const pages = Math.max(1, Math.ceil(shown.length / PER_PAGE));
       st.page = Math.min(st.page, pages);
       root.querySelector(".study-count").textContent = T(`${shown.length} paper${shown.length === 1 ? "" : "s"}`, `${shown.length}편`);
@@ -276,7 +283,7 @@
           <a class="board-row" href="#${encodeURIComponent(p.id)}">
             <span class="no">${no}</span>
             <span class="thw"><span class="thumb${src ? "" : " none"}" style="${src ? `background-image:url('${src}')` : ""}"></span></span>
-            <span class="tt"><strong>${esc(p.title)}</strong><span>${esc(p.journal)} · ${esc(p.year)}</span></span>
+            <span class="tt"><strong>${esc(K(p, "title"))}</strong><span>${esc(p.journal)} · ${esc(p.year)}</span></span>
             <span class="th"><span class="theme">${esc(themeName(p.theme))}</span></span>
             <span class="dt">${esc(c.when(p))}</span>
             <span class="meta" style="display:none"><span class="theme">${esc(themeName(p.theme))}</span>${esc(c.when(p))}</span>
@@ -294,33 +301,35 @@
       const src = safeSrc(p.figure && p.figure.src);
       const doi = String(p.doi || "").trim();
       const authors = key === "our" ? boldPI(esc(p.authors)) : esc(p.authors);
-      document.title = `${p.title} | ${T("Study", "스터디")} | WAVE Lab`;
+      document.title = `${K(p, "title")} | ${T("Study", "스터디")} | WAVE Lab`;
+      const fig = p.figure || {}, enOnly = KO && !has(p.tldrKo);
       root.innerHTML = `
         ${collTabs(key)}
         <article class="post">
           <a class="back" href="#${c.hash}">← ${T("All " + c.label.toLowerCase(), c.label + " 목록")}</a>
           <div class="post-meta"><span class="theme">${esc(themeName(p.theme))}</span><span>${esc(c.when(p))}</span><span>${T("No.", "번호")} ${posts.length - i}</span></div>
-          <h2>${esc(p.title)}</h2>
+          <h2>${esc(K(p, "title"))}</h2>${KO && has(p.titleKo) ? `<p class="title-en" lang="en">${esc(p.title)}</p>` : ""}
           <p class="authors">${authors}</p>
           <p class="venue">${esc(p.journal)}${p.volume ? ", " + esc(p.volume) : ""}${p.pages ? ", " + esc(p.pages) : ""} (${esc(p.year)})</p>
           <div class="doi-row">
             ${doi ? `<a class="btn btn-primary" href="https://doi.org/${esc(doi)}" target="_blank" rel="noopener">DOI ${ext}</a><span class="doi-text">doi:${esc(doi)}</span>` : ""}
           </div>
-          ${p.tldr ? `<p class="tldr">${esc(p.tldr)}</p>` : ""}
+          ${enOnly ? `<p class="en-only">이 글은 아직 한국어로 옮기지 못해 영어로 보여 드립니다.</p>` : ""}
+          ${p.tldr ? `<p class="tldr">${esc(K(p, "tldr"))}</p>` : ""}
           ${src ? `
           <figure class="fig">
-            <a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${esc(p.figure.caption || "Figure from the paper")}" loading="lazy"></a>
-            <figcaption>${esc(p.figure.caption)}<span class="credit">${esc(p.figure.credit)}</span></figcaption>
+            <a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${esc(K(fig, "caption") || T("Figure from the paper", "논문 그림"))}" loading="lazy"></a>
+            <figcaption>${esc(K(fig, "caption"))}<span class="credit">${esc(fig.credit)}</span></figcaption>
           </figure>` : ""}
-          ${p.background ? `<h3>${T("Background", "연구 배경")}</h3><p class="body">${esc(p.background)}</p>` : ""}
-          ${p.approach ? `<h3>${T("Approach", "연구 방법")}</h3><p class="body">${esc(p.approach)}</p>` : ""}
-          ${(p.findings || []).length ? `<h3>${T("Key findings", "주요 결과")}</h3><ul class="findings">${p.findings.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
-          ${p.relevance ? `<h3>${T("Why it matters to us", "왜 우리에게 중요한가")}</h3><p class="body">${esc(p.relevance)}</p>` : ""}
-          ${(p.keywords || []).length ? `<div class="tags kw">${p.keywords.map((k) => `<span class="tag">${esc(k)}</span>`).join("")}</div>` : ""}
+          ${p.background ? `<h3>${T("Background", "연구 배경")}</h3><p class="body">${esc(K(p, "background"))}</p>` : ""}
+          ${p.approach ? `<h3>${T("Approach", "연구 방법")}</h3><p class="body">${esc(K(p, "approach"))}</p>` : ""}
+          ${(p.findings || []).length ? `<h3>${T("Key findings", "주요 결과")}</h3><ul class="findings">${K(p, "findings").map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
+          ${p.relevance ? `<h3>${T("Why it matters to us", "왜 우리에게 중요한가")}</h3><p class="body">${esc(K(p, "relevance"))}</p>` : ""}
+          ${(p.keywords || []).length ? `<div class="tags kw">${K(p, "keywords").map((k) => `<span class="tag">${esc(k)}</span>`).join("")}</div>` : ""}
           ${p.source === "abstract only" ? `<p class="rank-note" style="color:var(--muted);font-size:.85rem;margin-top:14px">${T("This summary is based on the paper's abstract.", "이 요약은 논문 초록을 바탕으로 작성했습니다.")}</p>` : ""}
           <nav class="post-nav">
-            ${older ? `<a href="#${encodeURIComponent(older.id)}"><small>← ${T("Previous", "이전 글")}</small>${esc(older.title)}</a>` : "<span></span>"}
-            ${newer ? `<a class="next" href="#${encodeURIComponent(newer.id)}"><small>${T("Next", "다음 글")} →</small>${esc(newer.title)}</a>` : "<span></span>"}
+            ${older ? `<a href="#${encodeURIComponent(older.id)}"><small>← ${T("Previous", "이전 글")}</small>${esc(K(older, "title"))}</a>` : "<span></span>"}
+            ${newer ? `<a class="next" href="#${encodeURIComponent(newer.id)}"><small>${T("Next", "다음 글")} →</small>${esc(K(newer, "title"))}</a>` : "<span></span>"}
           </nav>
         </article>`;
     }
@@ -332,21 +341,21 @@
       root.innerHTML = collTabs("basics") + `<p class="coll-lead">${c.lead}</p>` + courses.map((co) => {
         const mine = notes.filter((n) => n.course === co.key);
         const done = new Set(mine.map((n) => n.unit));
-        const next = co.outline.map((o, k) => [k + 1, o[0]]).filter((x) => !done.has(x[0]));
+        const next = co.outline.map((o, k) => [k + 1, KO ? o[1] : o[0]]).filter((x) => !done.has(x[0]));
         return `
         <div class="course">
           <header class="course-head">
-            <h2>${esc(co.subject)}<span lang="ko">${esc(co.ko)}</span></h2>
+            <h2>${KO ? `${esc(co.ko)}<span lang="en">${esc(co.subject)}</span>` : `${esc(co.subject)}<span lang="ko">${esc(co.ko)}</span>`}</h2>
             <span class="course-count">${T(`${mine.length} of ${co.outline.length} units`, `${co.outline.length}개 중 ${mine.length}개`)}</span>
           </header>
-          <p class="course-lead">${esc(co.lead)}</p>
+          <p class="course-lead">${esc(K(co, "lead"))}</p>
           <ol class="units">${mine.map((n) => {
             const src = safeSrc(n.figure && n.figure.src);
             return `
             <li><a class="unit" href="#${encodeURIComponent(n.id)}">
               <span class="u-no">${n.unit}</span>
               <span class="thumb${src ? "" : " none"}" style="${src ? `background-image:url('${src}')` : ""}"></span>
-              <span class="u-tt"><strong>${esc(n.title)}<em lang="ko">${esc(n.ko)}</em></strong><span>${esc(n.tldr)}</span></span>
+              <span class="u-tt"><strong>${KO ? `${esc(n.ko)}<em lang="en">${esc(n.title)}</em>` : `${esc(n.title)}<em lang="ko">${esc(n.ko)}</em>`}</strong><span>${rich(K(n, "tldr"))}</span></span>
             </a></li>`;
           }).join("")}</ol>
           ${next.length ? `<div class="upnext"><span>${T("Coming up", "다음 순서")}</span>${next.map((x) => `<i>${x[0]}. ${esc(x[1])}</i>`).join("")}</div>` : ""}
@@ -361,26 +370,31 @@
       const same = notes.filter((x) => x.course === n.course), j = same.indexOf(n);
       const prev = same[j - 1], next = same[j + 1];
       const src = safeSrc(n.figure && n.figure.src);
+      // Korean blocks follow the English one for one; equations and their symbols always come from the English
+      const blocks = KO && Array.isArray(n.blocksKo) && n.blocksKo.length === (n.blocks || []).length
+        ? n.blocks.map((b, k) => b.eq ? { eq: b.eq, where: (b.where || []).map((w, m) => [w[0], ((n.blocksKo[k].where || [])[m] || [])[1] || w[1]]) } : n.blocksKo[k])
+        : (n.blocks || []);
+      const fig = n.figure || {}, nt = (x) => (KO ? x.ko : x.title), nsub = (x) => (KO ? x.title : x.ko);
       const block = (b) =>
         b.h ? `<h3>${esc(b.h)}</h3>` :
         b.p ? `<p class="body">${rich(b.p)}</p>` :
         b.ul ? `<ul class="findings">${b.ul.map((x) => `<li>${rich(x)}</li>`).join("")}</ul>` :
         b.eq ? `<div class="eqbox"><div class="eq" data-tex="${esc(b.eq)}">${esc(b.eq)}</div>${(b.where || []).length ? `<dl class="where">${b.where.map((w) => `<div><dt><span class="tex" data-tex="${esc(w[0])}">${esc(w[0])}</span></dt><dd>${esc(w[1])}</dd></div>`).join("")}</dl>` : ""}</div>` : "";
-      const ex = n.example;
-      document.title = `${n.title} | ${T("Study", "스터디")} | WAVE Lab`;
+      const ex = K(n, "example");
+      document.title = `${nt(n)} | ${T("Study", "스터디")} | WAVE Lab`;
       root.innerHTML = `
         ${collTabs("basics")}
         <article class="post note">
           <a class="back" href="#basics">← ${T("All fundamentals", "기본 개념 목록")}</a>
-          <div class="post-meta"><span class="theme">${esc(co.subject)}</span><span>${T(`Unit ${n.unit} of ${co.outline.length}`, `${co.outline.length}개 중 ${n.unit}번째`)}</span></div>
-          <h2>${esc(n.title)}<span class="ko-term" lang="ko">${esc(n.ko)}</span></h2>
-          ${n.tldr ? `<p class="tldr">${rich(n.tldr)}</p>` : ""}
+          <div class="post-meta"><span class="theme">${esc(T(co.subject, co.ko))}</span><span>${T(`Unit ${n.unit} of ${co.outline.length}`, `${co.outline.length}개 중 ${n.unit}번째`)}</span></div>
+          <h2>${esc(nt(n))}<span class="ko-term" lang="${KO ? "en" : "ko"}">${esc(nsub(n))}</span></h2>
+          ${n.tldr ? `<p class="tldr">${rich(K(n, "tldr"))}</p>` : ""}
           ${src ? `
           <figure class="fig">
-            <a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${esc(n.figure.caption || n.title)}"></a>
-            <figcaption>${esc(n.figure.caption)}</figcaption>
+            <a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${esc(K(fig, "caption") || nt(n))}"></a>
+            <figcaption>${esc(K(fig, "caption"))}</figcaption>
           </figure>` : ""}
-          ${(n.blocks || []).map(block).join("")}
+          ${blocks.map(block).join("")}
           ${ex ? `
           <section class="ex">
             <h3>${T("Worked example", "풀이 예제")}</h3>
@@ -388,14 +402,14 @@
             <ol>${(ex.steps || []).map((x) => `<li>${rich(x)}</li>`).join("")}</ol>
             <p class="ans"><b>${T("Answer.", "답.")}</b> ${rich(ex.a)}</p>
           </section>` : ""}
-          ${(n.mistakes || []).length ? `<h3>${T("Common mistakes", "자주 하는 실수")}</h3><ul class="findings">${n.mistakes.map((x) => `<li>${rich(x)}</li>`).join("")}</ul>` : ""}
-          ${n.ours ? `<h3>${T("Where we use it", "우리 연구에서는")}</h3><p class="body">${rich(n.ours)}</p>` : ""}
-          ${(n.check || []).length ? `<h3>${T("Check yourself", "확인 문제")}</h3>${n.check.map((x) => `<details><summary>${rich(x.q)}</summary><p>${rich(x.a)}</p></details>`).join("")}` : ""}
+          ${(n.mistakes || []).length ? `<h3>${T("Common mistakes", "자주 하는 실수")}</h3><ul class="findings">${K(n, "mistakes").map((x) => `<li>${rich(x)}</li>`).join("")}</ul>` : ""}
+          ${n.ours ? `<h3>${T("Where we use it", "우리 연구에서는")}</h3><p class="body">${rich(K(n, "ours"))}</p>` : ""}
+          ${(n.check || []).length ? `<h3>${T("Check yourself", "확인 문제")}</h3>${K(n, "check").map((x) => `<details><summary>${rich(x.q)}</summary><p>${rich(x.a)}</p></details>`).join("")}` : ""}
           ${(n.terms || []).length ? `<h3>${T("Key terms", "핵심 용어")}</h3><dl class="terms">${n.terms.map((x) => `<div><dt>${esc(x[0])}</dt><dd lang="ko">${esc(x[1])}</dd></div>`).join("")}</dl>` : ""}
           ${(n.refs || []).length ? `<h3>${T("Further reading", "더 읽을거리")}</h3><ul class="refs">${n.refs.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
           <nav class="post-nav">
-            ${prev ? `<a href="#${encodeURIComponent(prev.id)}"><small>← ${T("Previous", "이전 글")}</small>${prev.unit}. ${esc(prev.title)}</a>` : "<span></span>"}
-            ${next ? `<a class="next" href="#${encodeURIComponent(next.id)}"><small>${T("Next", "다음 글")} →</small>${next.unit}. ${esc(next.title)}</a>` : "<span></span>"}
+            ${prev ? `<a href="#${encodeURIComponent(prev.id)}"><small>← ${T("Previous", "이전 글")}</small>${prev.unit}. ${esc(nt(prev))}</a>` : "<span></span>"}
+            ${next ? `<a class="next" href="#${encodeURIComponent(next.id)}"><small>${T("Next", "다음 글")} →</small>${next.unit}. ${esc(nt(next))}</a>` : "<span></span>"}
           </nav>
         </article>`;
       typeset();

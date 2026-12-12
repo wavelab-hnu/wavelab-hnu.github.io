@@ -174,6 +174,13 @@ def check_file(path, our):
         if f.get("src") and not (ROOT / f["src"]).is_file(): errs.append(f"{tag}: figure file not found {f['src']}")
         if f.get("src") and not re.fullmatch(r"assets/img/study/[\w.-]+", f["src"]): errs.append(f"{tag}: figure.src must be in assets/img/study/")
         if not isinstance(p.get("findings"), list): errs.append(f"{tag}: findings must be a list")
+        # Korean version (shown when the site is switched to 한국어): every text field has a <field>Ko twin
+        errs += [f"{tag}: missing {k}Ko (Korean)" for k in ("title", "tldr", "background", "approach", "relevance") if not p.get(k + "Ko")]
+        if not isinstance(p.get("findingsKo"), list) or len(p.get("findingsKo") or []) != len(p.get("findings") or []):
+            errs.append(f"{tag}: findingsKo must be a list as long as findings")
+        if not isinstance(p.get("keywordsKo"), list) or len(p.get("keywordsKo") or []) != len(p.get("keywords") or []):
+            errs.append(f"{tag}: keywordsKo must be a list as long as keywords")
+        if f and not f.get("captionKo"): errs.append(f"{tag}: figure.captionKo missing")
     print(f"{path.name}: {len(posts)} posts, {len(errs)} problems")
     for e in errs: print(" -", e)
     return len(errs)
