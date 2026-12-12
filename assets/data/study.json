@@ -1,5 +1,63 @@
 [
   {
+    "id": "2026-12-13",
+    "date": "2026-12-13",
+    "theme": "Hydrology",
+    "title": "Flood Types Reveal Non-Stationarity in Flood Peaks Masked by Annual-Maximum Series",
+    "authors": "Fischer, S., Laaha, G., Fitriana, F. S.",
+    "journal": "Water Resources Research",
+    "volume": "62",
+    "pages": "e2026WR044218",
+    "year": 2026,
+    "doi": "10.1029/2026wr044218",
+    "license": "CC BY 4.0",
+    "figure": {
+      "src": "assets/img/study/2026-12-13.webp",
+      "caption": "Which statistical model each European catchment prefers, for the annual maximum series (AMS) and for the five flood types (R1 heavy rainfall, R2 synoptic rainfall, R3 sequence of rain, S1 rain-on-snow, S2 snowmelt). Blue dots mean a stationary model is enough; black, purple and green dots mean the location, the scale, or both parameters change with time; grey means not available. The AMS panel is mostly blue, while the flood-type panels show far more non-stationary catchments.",
+      "credit": "Figure 3 from Fischer et al. (2026), Water Resources Research, CC BY 4.0.",
+      "captionKo": "유럽 각 유역이 연최대치 계열(AMS)과 다섯 가지 홍수 유형(R1 호우, R2 종관 강우, R3 연속 강우, S1 적설 위 강우, S2 융설)에 대해 선호하는 통계 모형을 나타낸 지도입니다. 파란색 점은 정상성 모형으로 충분한 유역이고, 검은색·보라색·초록색 점은 각각 위치 매개변수, 규모 매개변수, 또는 두 매개변수 모두가 시간에 따라 변하는 유역이며, 회색은 해당 없음을 뜻합니다. AMS 패널은 대부분 파란색이지만, 홍수 유형별 패널에서는 비정상성 유역이 훨씬 많이 나타납니다."
+    },
+    "tldr": "When floods are sorted by what causes them, clear trends appear that the usual annual-maximum series hides: heavy-rainfall floods are growing in many parts of Europe while snowmelt floods are shrinking, and ignoring this can underestimate the 100-year design flood by about 15% on average.",
+    "background": "Flood frequency analysis (FFA) gives the design floods used for levees, bridges, dams and flood-risk maps. The classical approach takes the largest flood of each year and assumes two things: that the flood distribution does not change over time (stationarity) and that all floods come from one common population (homogeneity). Both are doubtful, because the climate is changing and because floods caused by a short downpour, by long rain or by melting snow behave very differently. If one flood type is increasing and another is decreasing, the two trends can cancel each other in the annual-maximum series, so a real change goes unnoticed.",
+    "approach": "The authors used daily discharge from the Global Runoff Data Centre (GRDC) for 603 near-natural catchments in Europe over 1974–2016, with catchment precipitation and snowmelt taken from the ERA5-Land reanalysis. Flood events were separated from the discharge series (about 3–4 events per year) and classified into five types: three rainfall-driven types distinguished by the relation between flood peak and volume (R1 heavy rainfall, R2 synoptic rainfall, R3 sequences of rain) and two snow-driven types (S1 rain-on-snow, S2 snowmelt), where a flood counts as snow-driven if snowmelt supplies at least 20% of the water. For each type they fitted a peak-over-threshold model (Poisson occurrence with a Generalized Pareto distribution) and combined the types into one mixture distribution for the annual maximum, called TMPS. Non-stationarity was introduced by letting the location and scale parameters change linearly with time, and the same was done for a conventional GEV fitted to the annual maximum series (AMS). The best model for each catchment was chosen with AIC/BIC and accepted as non-stationary only if a likelihood ratio test at the 5% level confirmed it; design quantiles were then compared using parameters at the end of the record (2016).",
+    "findings": [
+      "With the conventional annual maximum series, around 74% of the catchments are judged stationary, so in most places no change is detected.",
+      "Looking at flood types separately, only 27% of catchments remain stationary for heavy-rainfall floods (R1): 47% need a time-varying location parameter and 13% a time-varying scale parameter. Synoptic-rainfall floods (R2) show a similar picture, with 36% needing a time-varying location.",
+      "The direction of change depends on the flood type and the region: heavy-rainfall floods are increasing in areas such as the Alps and the UK, whereas snowmelt floods are decreasing. In an example catchment in southern Finland the mixture-model quantiles drop by almost 50% for return periods of 20 years and more, while in an example catchment in the Austrian Alps the heavy-rainfall flood quantiles almost double for high return periods.",
+      "Compared with the traditional stationary AMS approach, the non-stationary type-based model changes the 100-year flood by a median of about 15% across catchments, and by up to about 170% in single catchments; the largest differences are found in the southern UK, around the Alps and in Scandinavia.",
+      "The authors note limits: the record is only 43 years long, time is the only driver of change in the model, the flood-event threshold is partly subjective, and the catchments do not cover the Mediterranean region."
+    ],
+    "relevance": "Design floods decide how high a levee is built and how large a bridge opening or spillway must be, so a hidden trend in floods is a safety issue, not just a statistical detail. This study shows that 'no trend in the annual maximum' does not mean 'nothing is changing': opposite changes in different flood mechanisms can cancel out in the combined record. The same idea is worth testing in Korea, where floods come from quite different sources — the summer monsoon front (Changma), typhoons and short, intense convective storms — which may not be changing in the same way, and where design values for small and medium rivers still rest largely on stationary frequency analysis. For students and engineers, the take-away is to ask what generated each flood before fitting a single distribution to all of them.",
+    "keywords": [
+      "flood frequency analysis",
+      "non-stationarity",
+      "flood types",
+      "mixture model",
+      "design flood",
+      "Europe"
+    ],
+    "titleKo": "연최대치 계열에 가려진 첨두홍수량의 비정상성을 홍수 유형이 드러내다",
+    "tldrKo": "홍수를 발생 원인별로 나누어 보면 일반적인 연최대치 계열에서는 보이지 않던 뚜렷한 경향이 드러납니다. 유럽의 많은 지역에서 호우 홍수는 커지고 융설 홍수는 작아지고 있으며, 이를 무시하면 100년 빈도 설계홍수량을 평균적으로 약 15% 과소 추정할 수 있습니다.",
+    "backgroundKo": "홍수 빈도해석(flood frequency analysis, FFA)은 제방, 교량, 댐, 홍수위험지도에 쓰이는 설계홍수량을 제공합니다. 전통적인 방법은 매년 가장 큰 홍수를 뽑아 두 가지를 가정합니다. 홍수의 분포가 시간에 따라 변하지 않는다는 것(정상성)과 모든 홍수가 하나의 공통 모집단에서 나온다는 것(동질성)입니다. 그러나 기후가 변하고 있고, 짧은 호우, 오래 지속되는 비, 눈 녹음으로 생기는 홍수는 거동이 매우 다르기 때문에 두 가정 모두 의심스럽습니다. 어떤 홍수 유형은 증가하고 다른 유형은 감소한다면 두 경향이 연최대치 계열 안에서 서로 상쇄되어, 실제 변화가 드러나지 않을 수 있습니다.",
+    "approachKo": "저자들은 Global Runoff Data Centre (GRDC)의 일유량 자료 가운데 1974–2016년 기간의 유럽 준자연 상태 유역 603개를 사용했고, 유역 강수량과 융설량은 ERA5-Land 재분석 자료에서 구했습니다. 유량 계열에서 홍수 사상을 분리한 뒤(연간 약 3–4개 사상) 다섯 유형으로 분류했습니다. 강우 기원 홍수는 첨두유량과 홍수 체적의 관계에 따라 세 유형(R1 호우, R2 종관 강우, R3 연속 강우)으로, 눈 기원 홍수는 두 유형(S1 적설 위 강우, S2 융설)으로 나누었으며, 융설이 물 공급의 20% 이상을 차지하면 눈 기원 홍수로 보았습니다. 각 유형에 임계값 초과(peak-over-threshold) 모형(Poisson 발생과 Generalized Pareto 분포)을 적합하고, 이들을 연최대치에 대한 하나의 혼합분포로 결합했는데 이를 TMPS라고 부릅니다. 비정상성은 위치 매개변수와 규모 매개변수가 시간에 따라 선형으로 변하도록 하여 반영했고, 연최대치 계열(AMS)에 적합한 기존 GEV 분포에도 같은 방식을 적용했습니다. 유역별 최적 모형은 AIC/BIC로 선택하고 유의수준 5%의 우도비 검정이 확인해 줄 때에만 비정상성 모형으로 채택했으며, 이후 관측 기간 말(2016년)의 매개변수를 사용해 설계 분위수를 비교했습니다.",
+    "findingsKo": [
+      "기존의 연최대치 계열을 사용하면 유역의 약 74%가 정상성으로 판정되어, 대부분의 지역에서 변화가 감지되지 않습니다.",
+      "홍수 유형별로 따로 보면 호우 홍수(R1)에서 정상성으로 남는 유역은 27%뿐이며, 47%는 시간에 따라 변하는 위치 매개변수가, 13%는 시간에 따라 변하는 규모 매개변수가 필요합니다. 종관 강우 홍수(R2)도 비슷한 양상으로, 36%가 시간에 따라 변하는 위치 매개변수를 필요로 합니다.",
+      "변화의 방향은 홍수 유형과 지역에 따라 다릅니다. 호우 홍수는 알프스와 영국 같은 지역에서 증가하는 반면 융설 홍수는 감소하고 있습니다. 핀란드 남부의 예시 유역에서는 재현기간 20년 이상에서 혼합 모형의 분위수가 거의 50% 감소했고, 오스트리아 알프스의 예시 유역에서는 높은 재현기간에서 호우 홍수의 분위수가 거의 두 배가 되었습니다.",
+      "전통적인 정상성 AMS 방법과 비교하면 비정상성 유형 기반 모형은 100년 빈도 홍수량을 유역 중앙값 기준 약 15%, 개별 유역에서는 최대 약 170%까지 바꾸며, 가장 큰 차이는 영국 남부, 알프스 주변, 스칸디나비아에서 나타납니다.",
+      "저자들은 한계도 밝혔습니다. 자료 기간이 43년에 불과하고, 모형에서 변화의 요인은 시간뿐이며, 홍수 사상 임계값에는 주관적인 면이 있고, 대상 유역에 지중해 지역이 포함되지 않았습니다."
+    ],
+    "relevanceKo": "설계홍수량은 제방을 얼마나 높이 쌓고 교량 경간이나 여수로를 얼마나 크게 만들지를 결정하므로, 홍수에 숨어 있는 경향은 단순한 통계 문제가 아니라 안전 문제입니다. 이 연구는 '연최대치에 경향이 없다'는 것이 '아무것도 변하지 않는다'는 뜻이 아님을 보여 줍니다. 서로 다른 홍수 발생 기구의 반대 방향 변화가 합쳐진 기록 안에서 상쇄될 수 있기 때문입니다. 같은 생각은 우리나라에서도 검토해 볼 만합니다. 우리나라의 홍수는 여름 장마전선, 태풍, 짧고 강한 대류성 호우처럼 서로 꽤 다른 원인에서 발생하고 이들이 같은 방식으로 변하지 않을 수 있으며, 중소하천의 설계값은 여전히 정상성 빈도해석에 크게 의존하고 있습니다. 학생과 기술자에게 주는 교훈은 모든 홍수에 하나의 분포를 적합하기 전에 각 홍수가 무엇 때문에 발생했는지를 먼저 묻자는 것입니다.",
+    "keywordsKo": [
+      "홍수 빈도해석",
+      "비정상성",
+      "홍수 유형",
+      "혼합 모형",
+      "설계홍수량",
+      "유럽"
+    ]
+  },
+  {
     "id": "2026-12-12",
     "date": "2026-12-12",
     "theme": "Earth Observation",
