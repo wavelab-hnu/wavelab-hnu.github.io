@@ -1,5 +1,63 @@
 [
   {
+    "id": "2026-12-14",
+    "date": "2026-12-14",
+    "theme": "AI Forecasting",
+    "title": "Multi-Source Adaptive-Fusion Transfer Learning for Streamflow Forecasting in Data-Scarce Catchments",
+    "authors": "Gao, Y., Liang, D., Borgomeo, E., Cho, H.",
+    "journal": "Water Resources Research",
+    "volume": "62",
+    "pages": "e2025WR042495",
+    "year": 2026,
+    "doi": "10.1029/2025wr042495",
+    "license": "CC BY 4.0",
+    "figure": {
+      "src": "assets/img/study/2026-12-14.webp",
+      "caption": "The MSAF-TL network. In stage 1 a separate three-layer LSTM is pre-trained on each similar source catchment. In stage 2 the target's weather data run through all of these LSTMs; a Static Similarity Module (SSM) turns catchment attributes into a weight for each source, and an Adaptive Fusion Module (AFM) uses cross-attention to merge the weighted features after every layer into the target streamflow.",
+      "captionKo": "MSAF-TL 네트워크 구조입니다. 1단계에서는 유사한 원천 유역마다 3층 LSTM을 따로 사전학습합니다. 2단계에서는 대상 유역의 기상 자료를 이 LSTM들에 모두 통과시키고, 정적 유사도 모듈(SSM)이 유역 특성으로부터 원천 유역별 가중치를 만들며, 적응형 융합 모듈(AFM)이 교차 어텐션(cross-attention)으로 층마다 가중된 특징을 합쳐 대상 유역의 하천 유량을 산출합니다.",
+      "credit": "Figure 1 from Gao et al. (2026), Water Resources Research, CC BY 4.0."
+    },
+    "tldr": "For a river with only a year of flow records, borrowing knowledge from just two well-matched gauged catchments and fusing it smartly forecast streamflow better than pre-training on all 668 catchments in Great Britain.",
+    "background": "Many rivers have no gauge, or only a few years of flow data, which is far too little to train a deep learning model on its own. Transfer learning helps by pre-training a model on data-rich catchments and then fine-tuning it on the data-poor target. The usual recipe pools hundreds of catchments into one model, but that needs a lot of data and computing, and catchments that behave very differently from the target can blur what is learned for it.",
+    "approach": "The authors propose MSAF-TL. First they rank all other catchments by how similar their standardized weekly hydrographs are to the target, using dynamic time warping, and keep only the top few. A separate LSTM is pre-trained on each chosen source; for the target, a static similarity module weights each source by its catchment attributes (21 attributes such as area, soils, land cover and rainfall statistics), and cross-attention fuses the weighted features after every LSTM layer. They test it on CAMELS-GB with daily precipitation, potential evapotranspiration and temperature as inputs, using four contrasting target catchments from south-east England to the Lake District, and compare it with a model trained on the target alone (NTL), conventional multi-source transfer with input-level fusion (MSTL), and pre-training on all 668 sources (ASTL), with 2 years, 1 year or 6 months of target data.",
+    "findings": [
+      "With only 1 year of target data, a model trained on the target alone was poor (NSE 0.148 for the Colne at Denham), showing why transfer is needed.",
+      "For that catchment, MSAF-TL reached an NSE of 0.85 using only the two most similar sources, versus 0.78 when pre-training on all 668 catchments.",
+      "Across all four targets MSAF-TL beat conventional multi-source transfer, and the gain grew as target data shrank: average NSE improvements of 5.77%, 7.19% and 21.70% with 2 years, 1 year and 6 months of data.",
+      "The adaptive fusion helped most at the extremes: it reduced the underestimation of high flows and gave much smaller low-flow bias than the other transfer models for the first target.",
+      "With just two sources it outperformed the all-catchment model on two of the four targets and stayed close on the other two (NSE 0.796 and 0.832)."
+    ],
+    "relevance": "Most small rivers and streams that flood towns or supply villages have short or patchy records, yet these are exactly the places where people need forecasts. This study suggests that a few carefully chosen look-alike catchments can be worth more than a huge data set, which lowers the data and computing cost of building a forecast for a new site. In Korea, many small and medium basins hit by monsoon and typhoon floods are poorly gauged, so matching them with well-gauged basins of similar character could be a practical route to better local flood and low-flow forecasts.",
+    "keywords": [
+      "transfer learning",
+      "LSTM",
+      "data-scarce catchments",
+      "cross-attention",
+      "CAMELS-GB",
+      "streamflow forecasting"
+    ],
+    "titleKo": "자료 부족 유역의 하천 유량 예측을 위한 다중 원천 적응형 융합 전이학습",
+    "tldrKo": "유량 기록이 1년뿐인 하천에서도, 특성이 잘 맞는 계측 유역 두 곳의 지식만 빌려와 똑똑하게 융합하면 영국 전체 668개 유역으로 사전학습한 모델보다 하천 유량을 더 잘 예측할 수 있었습니다.",
+    "backgroundKo": "많은 하천에는 수위·유량 관측소가 없거나 유량 자료가 몇 년치밖에 없어, 그 자료만으로 딥러닝 모델을 학습시키기에는 턱없이 부족합니다. 전이학습(transfer learning)은 자료가 풍부한 유역에서 모델을 사전학습한 뒤 자료가 부족한 대상 유역에 맞춰 미세조정하는 방식으로 이 문제를 돕습니다. 일반적으로는 수백 개 유역을 하나의 모델에 한꺼번에 넣지만, 이 방식은 많은 자료와 계산 자원이 필요하고 대상 유역과 거동이 매우 다른 유역들이 대상 유역에 대한 학습을 흐릴 수 있습니다.",
+    "approachKo": "저자들은 MSAF-TL을 제안합니다. 먼저 동적 시간 워핑(dynamic time warping)으로 표준화된 주간 수문곡선이 대상 유역과 얼마나 닮았는지에 따라 다른 모든 유역의 순위를 매기고, 상위 몇 개만 남깁니다. 선택된 원천 유역마다 LSTM을 따로 사전학습하고, 대상 유역에 대해서는 정적 유사도 모듈이 유역 특성(면적, 토양, 토지피복, 강우 통계 등 21개 특성)으로 원천 유역별 가중치를 매기며, 교차 어텐션이 LSTM 층마다 가중된 특징을 융합합니다. 일 강수량, 잠재증발산량, 기온을 입력으로 CAMELS-GB 자료에서 잉글랜드 남동부부터 레이크 디스트릭트까지 성격이 서로 다른 4개 대상 유역을 시험했으며, 대상 유역 자료만으로 학습한 모델(NTL), 입력 단계에서 융합하는 기존 다중 원천 전이학습(MSTL), 668개 원천 유역 전체로 사전학습한 모델(ASTL)과 대상 유역 자료 2년, 1년, 6개월 조건에서 비교했습니다.",
+    "findingsKo": [
+      "대상 유역 자료가 1년뿐일 때 대상 유역만으로 학습한 모델은 성능이 낮았으며(Colne at Denham 유역 NSE 0.148), 전이학습이 왜 필요한지 보여 줍니다.",
+      "같은 유역에서 MSAF-TL은 가장 유사한 원천 유역 두 곳만으로 NSE 0.85를 달성했으며, 668개 유역 전체로 사전학습한 경우는 0.78이었습니다.",
+      "4개 대상 유역 모두에서 MSAF-TL이 기존 다중 원천 전이학습보다 우수했고, 대상 유역 자료가 줄어들수록 차이가 커져 자료 2년, 1년, 6개월일 때 평균 NSE 향상률이 각각 5.77%, 7.19%, 21.70%였습니다.",
+      "적응형 융합은 극한 유량에서 가장 효과적이었습니다. 첫 번째 대상 유역에서 고유량 과소추정을 줄였고, 저유량 편차도 다른 전이학습 모델보다 훨씬 작았습니다.",
+      "원천 유역 두 곳만으로도 4개 대상 유역 중 2곳에서 전체 유역 모델을 앞섰고, 나머지 2곳에서도 근접한 성능(NSE 0.796, 0.832)을 보였습니다."
+    ],
+    "relevanceKo": "마을에 홍수를 일으키거나 물을 공급하는 작은 하천 대부분은 기록이 짧거나 끊겨 있지만, 바로 이런 곳에서 예측이 가장 필요합니다. 이 연구는 신중하게 고른 몇 개의 닮은 유역이 거대한 자료 집합보다 더 가치 있을 수 있음을 보여 주며, 새로운 지점의 예측 모델을 만드는 데 드는 자료와 계산 비용을 낮춰 줍니다. 우리나라에서도 장마와 태풍 홍수를 겪는 중소 유역 상당수가 계측이 부족하므로, 성격이 비슷한 계측 유역과 짝지어 활용하는 방식은 지역 단위 홍수 및 저유량 예측을 개선하는 현실적인 방법이 될 수 있습니다.",
+    "keywordsKo": [
+      "전이학습",
+      "LSTM",
+      "자료 부족 유역",
+      "교차 어텐션",
+      "CAMELS-GB",
+      "하천 유량 예측"
+    ]
+  },
+  {
     "id": "2026-12-13",
     "date": "2026-12-13",
     "theme": "Hydrology",
