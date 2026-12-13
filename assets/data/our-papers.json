@@ -2168,7 +2168,7 @@
       "src": "assets/img/study/our-2018-lee-areal-reduction.webp",
       "caption": "Ratios of peak flows at all sub-basin outlets of the Chungju Dam basin, comparing the three ways of applying the areal reduction factor with each other (a–c) and with the 50 realistic storm patterns, labelled Case 2 (d–f). Points near 1.0 in panel (f) show that Method (3) closely matches the realistic storms.",
       "credit": "Figure 10 from Lee et al. (2018), KSCE Journal of Civil Engineering, CC BY-NC-ND 4.0.",
-      "captionKo": "충주댐 유역의 모든 소유역 출구에서 첨두유량의 비를 나타낸 것으로, 면적우량환산계수를 적용하는 세 가지 방법을 서로 비교하고(a–c), Case 2로 표시한 50개의 현실적인 호우 패턴과 비교했습니다(d–f). 패널 (f)에서 점들이 1.0 근처에 있는 것은 방법 (3)이 현실적인 호우와 잘 일치함을 보여 줍니다."
+      "captionKo": "충주댐 유역의 모든 소유역 출구에서 첨두유량의 비를 나타낸 것으로, 면적감소계수를 적용하는 세 가지 방법을 서로 비교하고(a–c), Case 2로 표시한 50개의 현실적인 호우 패턴과 비교했습니다(d–f). 패널 (f)에서 점들이 1.0 근처에 있는 것은 방법 (3)이 현실적인 호우와 잘 일치함을 보여 줍니다."
     },
     "tldr": "When converting point design rainfall to basin-wide rainfall, computing the areal reduction factor from the area accumulated up to each design point comes closest to realistic storms, underestimating the basin-outlet peak flow by only about 5%.",
     "background": "Design rainfall is derived for a single point, but a storm rarely delivers that intensity over a whole basin at once, so an areal reduction factor (ARF) is used to scale it down. When a basin is split into sub-basins, the ARF can be taken from the whole-basin area (Method 1), from each sub-basin's own area (Method 2), or from the total area upstream of the point where the design flood is needed (Method 3). Korean practice has switched between these methods since 2000, and their bias had never been checked against realistic storms.",
@@ -2189,11 +2189,11 @@
       "Chungju Dam basin"
     ],
     "source": "full text",
-    "titleKo": "면적우량환산계수 적용에서 강우의 공간분포에 따른 편의",
-    "tldrKo": "지점 설계강우를 유역 전체 강우로 환산할 때, 각 설계 지점까지 누적된 면적으로 면적우량환산계수를 산정하는 방법이 현실적인 호우에 가장 가까우며, 유역 출구의 첨두유량을 약 5%만 과소추정합니다.",
-    "backgroundKo": "설계강우는 한 지점에 대해 산정되지만, 호우가 유역 전체에 동시에 그 강도로 내리는 경우는 드물기 때문에 면적우량환산계수(areal reduction factor, ARF)를 사용해 이를 줄입니다. 유역을 소유역으로 나누면 ARF는 전체 유역 면적(방법 1), 각 소유역 자체의 면적(방법 2), 또는 설계홍수량이 필요한 지점 상류의 전체 면적(방법 3)으로 산정할 수 있습니다. 국내 실무는 2000년 이후 이 방법들 사이를 오갔으며, 현실적인 호우에 대해 각 방법의 편의를 검토한 적은 없었습니다.",
+    "titleKo": "면적감소계수 적용에서 강우의 공간분포에 따른 편의",
+    "tldrKo": "지점 설계강우를 유역 전체 강우로 환산할 때, 각 설계 지점까지 누적된 면적으로 면적감소계수를 산정하는 방법이 현실적인 호우에 가장 가까우며, 유역 출구의 첨두유량을 약 5%만 과소추정합니다.",
+    "backgroundKo": "설계강우는 한 지점에 대해 산정되지만, 호우가 유역 전체에 동시에 그 강도로 내리는 경우는 드물기 때문에 면적감소계수(areal reduction factor, ARF)를 사용해 이를 줄입니다. 유역을 소유역으로 나누면 ARF는 전체 유역 면적(방법 1), 각 소유역 자체의 면적(방법 2), 또는 설계홍수량이 필요한 지점 상류의 전체 면적(방법 3)으로 산정할 수 있습니다. 국내 실무는 2000년 이후 이 방법들 사이를 오갔으며, 현실적인 호우에 대해 각 방법의 편의를 검토한 적은 없었습니다.",
     "approachKo": "충주댐 유역(약 6,648 km², 50개 소유역으로 분할)을 대상으로 100년 빈도 24시간 설계강우량 400.1 mm를 사용했습니다. 호우 중심과 방향을 무작위로 배치하고 ARF를 소유역 단위로 바깥쪽으로 퍼뜨려 원형 호우 패턴 50개와 타원형(2:1) 호우 패턴 50개를 생성했습니다. 유출은 Clark 단위도와 Muskingum 홍수추적 매개변수를 적용한 HEC-HMS로 모의했으며, 사전에 관측 사상 3개에 대해 모의 유출량이 관측값과 2% 이내로 일치함을 확인했습니다. 이어서 세 가지 ARF 방법으로 구한 첨두유량을 모든 소유역 출구에서 현실적인 호우 패턴에 따른 최대 첨두유량과 비교했습니다.",
-    "relevanceKo": "면적우량환산계수는 배수로에서 댐 안전에 이르기까지 거의 모든 설계홍수량 계산에 등장합니다. 이를 잘못 적용하면 상류 지점에서는 설계홍수량이 너무 낮아지고 출구에서는 너무 높아질 수 있습니다. 이 연구는 현재 국내에서 쓰이는 방법이 타당함을 확인하고 남아 있는 작은 편의를 수치로 제시하여, 기술자가 얼마만큼의 안전 여유를 둘지 판단하는 데 도움을 줍니다.",
+    "relevanceKo": "면적감소계수는 배수로에서 댐 안전에 이르기까지 거의 모든 설계홍수량 계산에 등장합니다. 이를 잘못 적용하면 상류 지점에서는 설계홍수량이 너무 낮아지고 출구에서는 너무 높아질 수 있습니다. 이 연구는 현재 국내에서 쓰이는 방법이 타당함을 확인하고 남아 있는 작은 편의를 수치로 제시하여, 기술자가 얼마만큼의 안전 여유를 둘지 판단하는 데 도움을 줍니다.",
     "findingsKo": [
       "첨두유량은 주로 호우 중심의 위치에 좌우되었습니다. 호우 중심이 유역 상류부에 있을 때 가장 컸고 출구 부근에 있을 때 가장 작았으며, 원형과 타원형 호우는 유역 출구에서 거의 같은 첨두유량을 주었습니다(차이 0.08%).",
       "방법 2는 항상 방법 1보다 큰 첨두유량을 주었으며, 유역 출구에서 약 26.8% 컸습니다(19,703.9 대 15,544.8 m³/s).",
@@ -2202,7 +2202,7 @@
       "저자들은 이 편의가 유역 규모와 소유역 개수에 따라 달라지며, 더 작은 유역에서는 5% 미만일 수 있다고 언급합니다."
     ],
     "keywordsKo": [
-      "면적우량환산계수",
+      "면적감소계수",
       "설계홍수량",
       "호우 중심",
       "강우의 공간분포",
