@@ -17,6 +17,10 @@
   --wave-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 460 80'%3E%3Cpath d='M6 40q25 -36 50 0q25 36 50 0q21 -30.24 42 0q21 30.24 42 0q17 -24.48 34 0q17 24.48 34 0q13.5 -19.44 27 0q13.5 19.44 27 0q10.5 -15.12 21 0q10.5 15.12 21 0q8 -11.52 16 0q8 11.52 16 0q6 -8.64 12 0q6 8.64 12 0q4.5 -6.48 9 0q4.5 6.48 9 0q3.5 -5.04 7 0q3.5 5.04 7 0q2.5 -3.6 5 0q2.5 3.6 5 0' fill='none' stroke='%235cc6d6' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
+/* wide desktop monitors: a wider page so less of the screen is empty margin (phones and tablets keep 1120px) */
+@media (min-width: 1440px) { :root { --max: 1240px; } }
+@media (min-width: 1680px) { :root { --max: 1360px; } }
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
