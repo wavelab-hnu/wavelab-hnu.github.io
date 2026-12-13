@@ -95,7 +95,7 @@
         <div>
           <a href="mailto:${L.email}">${L.email}</a><br>
           ${t("Tel.", "전화")} ${L.phone}<br>
-          <a href="${L.scholar}" target="_blank" rel="noopener">Google Scholar</a> · <a href="${L.linkedin}" target="_blank" rel="noopener">LinkedIn</a><br>
+          <a href="${L.scholar}" target="_blank" rel="noopener">Google Scholar</a> · <a href="${L.orcid}" target="_blank" rel="noopener">ORCID</a> · <a href="${L.scopus}" target="_blank" rel="noopener">Scopus</a> · <a href="${L.linkedin}" target="_blank" rel="noopener">LinkedIn</a><br>
           © ${new Date().getFullYear()} ${L.name}<br>
           <span class="visits" hidden></span>
         </div>

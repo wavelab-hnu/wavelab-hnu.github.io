@@ -16,6 +16,8 @@ window.LAB = {
   address: "70 Hannam-ro, Daedeok-gu, Daejeon 34430, Republic of Korea",
   addressKo: "대전광역시 대덕구 한남로 70 한남대학교 (34430)",
   scholar: "https://scholar.google.co.kr/citations?user=mrKgYBsAAAAJ&hl=en",
+  orcid: "https://orcid.org/0000-0002-9339-666X",
+  scopus: "https://www.scopus.com/authid/detail.uri?authorId=57201971350",
   linkedin: "https://www.linkedin.com/in/jinwook213",
   office: "Room 6, 10th Floor, College of Engineering Building",
   officeKo: "공과대학 10층 6호"
