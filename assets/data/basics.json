@@ -8,7 +8,7 @@
       "outline": [
         [
           "The hydrologic cycle",
-          "물의 순환"
+          "수문순환"
         ],
         [
           "The watershed",
@@ -80,12 +80,12 @@
       "course": "hyd",
       "unit": 1,
       "title": "The hydrologic cycle",
-      "ko": "물의 순환",
+      "ko": "수문순환",
       "tldr": "Water is never used up. The same water keeps moving between the ocean, the air, the land surface and the ground, lifted by the sun's energy and pulled back down by gravity.",
       "figure": {
         "src": "assets/img/basics/hyd-01.svg",
         "caption": "The hydrologic cycle. Orange arrows are water going up as vapour, teal arrows are liquid water moving down and sideways.",
-        "captionKo": "물의 순환. 주황색 화살표는 수증기가 되어 올라가는 물을, 청록색 화살표는 아래쪽과 옆으로 이동하는 액체 상태의 물을 나타냅니다."
+        "captionKo": "수문순환. 주황색 화살표는 수증기가 되어 올라가는 물을, 청록색 화살표는 아래쪽과 옆으로 이동하는 액체 상태의 물을 나타냅니다."
       },
       "blocks": [
         {
@@ -167,7 +167,7 @@
       "terms": [
         [
           "hydrologic cycle",
-          "물의 순환"
+          "수문순환(물순환)"
         ],
         [
           "precipitation",
@@ -284,7 +284,7 @@
         "a": "약 8일입니다. 대기 중의 물 전체가 1년에 약 45번 교체되는 셈입니다."
       },
       "mistakesKo": [
-        "**하나의 큰 순환 고리로 생각하는 것.** 물의 순환은 크기가 서로 다른 여러 고리로 이루어져 있습니다. 바다에서 증발한 물의 약 90%는 곧바로 바다 위에 다시 내립니다.",
+        "**하나의 큰 순환 고리로 생각하는 것.** 수문순환은 크기가 서로 다른 여러 고리로 이루어져 있습니다. 바다에서 증발한 물의 약 90%는 곧바로 바다 위에 다시 내립니다.",
         "**지하수를 땅속의 강이나 호수로 상상하는 것.** 지하수는 토양과 암석의 작은 공극을 채우고 있는 물이며, 보통 하루에 수 m 이하로 움직입니다.",
         "**저류량과 플럭스를 혼동하는 것.** 호수에 물이 '많다'(저류량)는 사실은 그 호수를 통해 얼마나 많은 물이 흐르는지(플럭스)에 대해서는 아무것도 말해 주지 않습니다."
       ],
@@ -1290,7 +1290,7 @@
       "mistakes": [
         "**Reading the return period as a schedule.** Two 100-year storms can fall in two years running. The return period is an average over a very long time.",
         "**Stretching a short intensity.** 135 mm/h for 10 minutes does not mean 135 mm in an hour. Each duration has its own intensity.",
-        "**Using a point value for a large area.** IDF curves come from single gauges. The average over a watershed is lower, so the point rainfall is multiplied by an areal reduction factor (면적우량환산계수).",
+        "**Using a point value for a large area.** IDF curves come from single gauges. The average over a watershed is lower, so the point rainfall is multiplied by an areal reduction factor (면적감소계수).",
         "**Assuming the climate stands still.** The curves are fitted to past records. If heavy rain is becoming more frequent, yesterday's 100-year storm is no longer today's."
       ],
       "ours": "Design rainfall is where climate and engineering meet. A large part of our work on climate extremes asks how these curves are shifting, and how to estimate them when the record is short or changing, using long gauge records together with radar, satellite and climate-model rainfall.",
@@ -1347,7 +1347,7 @@
         ],
         [
           "areal reduction factor",
-          "면적우량환산계수"
+          "면적감소계수"
         ]
       ],
       "refs": [
@@ -1434,7 +1434,7 @@
       "mistakesKo": [
         "**재현기간을 일정표처럼 읽는 것.** 100년 빈도 호우가 두 해 연속으로 내릴 수도 있습니다. 재현기간은 매우 긴 기간에 걸친 평균입니다.",
         "**짧은 지속기간의 강우강도를 늘려 적용하는 것.** 10분 동안의 135 mm/h는 한 시간에 135 mm가 내린다는 뜻이 아닙니다. 지속기간마다 고유한 강우강도가 있습니다.",
-        "**넓은 지역에 지점값을 쓰는 것.** IDF 곡선은 개별 우량계 자료에서 얻은 것입니다. 유역 평균값은 그보다 낮으므로, 지점 강우량에 면적우량환산계수(areal reduction factor)를 곱합니다.",
+        "**넓은 지역에 지점값을 쓰는 것.** IDF 곡선은 개별 우량계 자료에서 얻은 것입니다. 유역 평균값은 그보다 낮으므로, 지점 강우량에 면적감소계수(areal reduction factor)를 곱합니다.",
         "**기후가 변하지 않는다고 가정하는 것.** 곡선은 과거 기록에 맞춘 것입니다. 호우가 점점 잦아지고 있다면, 어제의 100년 빈도 호우는 더 이상 오늘의 100년 빈도 호우가 아닙니다."
       ],
       "checkKo": [
@@ -1595,7 +1595,7 @@
         ],
         [
           "lysimeter",
-          "증발산계"
+          "라이시미터"
         ],
         [
           "latent heat of vaporisation",
@@ -1650,7 +1650,7 @@
         {
           "ul": [
             "**증발접시.** 물을 담은 얕은 개방형 접시(표준 A급 증발접시는 지름 약 1.2 m)에서 하루 동안 낮아진 수위를 읽습니다. 작은 접시는 호수보다 더 쉽게 데워져 더 많이 증발하므로, 측정값에 약 0.7인 **증발접시 계수**를 곱합니다.",
-            "**물수지.** 유역에 대해 여러 해에 걸쳐 보면 $ET = P - Q$입니다(3단원). 식물이 자라는 토양 덩어리를 저울 위에 올려놓은 장치(증발산계, lysimeter)에서는 같은 원리를 하루 단위로 적용할 수 있습니다.",
+            "**물수지.** 유역에 대해 여러 해에 걸쳐 보면 $ET = P - Q$입니다(3단원). 식물이 자라는 토양 덩어리를 저울 위에 올려놓은 장치(라이시미터, lysimeter)에서는 같은 원리를 하루 단위로 적용할 수 있습니다.",
             "**에너지수지.** 증발에 쓰이는 에너지는 표면이 받는 에너지를 넘을 수 없습니다.",
             "**조합식.** Penman 식과 그 후속인 Penman–Monteith 식은 에너지 공급과 공기의 건조력을 결합합니다. 이 식들은 복사, 기온, 습도, 풍속이라는 표준 기상 자료만 있으면 됩니다."
           ]
@@ -2411,7 +2411,7 @@
         ],
         [
           "midsection method",
-          "중간단면적법"
+          "중앙단면법"
         ],
         [
           "float",
