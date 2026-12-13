@@ -8,7 +8,7 @@
       "outline": [
         [
           "The hydrologic cycle",
-          "물의 순환"
+          "수문순환"
         ],
         [
           "The watershed",
@@ -80,12 +80,12 @@
       "course": "hyd",
       "unit": 1,
       "title": "The hydrologic cycle",
-      "ko": "물의 순환",
+      "ko": "수문순환",
       "tldr": "Water is never used up. The same water keeps moving between the ocean, the air, the land surface and the ground, lifted by the sun's energy and pulled back down by gravity.",
       "figure": {
         "src": "assets/img/basics/hyd-01.svg",
         "caption": "The hydrologic cycle. Orange arrows are water going up as vapour, teal arrows are liquid water moving down and sideways.",
-        "captionKo": "물의 순환. 주황색 화살표는 수증기가 되어 올라가는 물을, 청록색 화살표는 아래쪽과 옆으로 이동하는 액체 상태의 물을 나타냅니다."
+        "captionKo": "수문순환. 주황색 화살표는 수증기가 되어 올라가는 물을, 청록색 화살표는 아래쪽과 옆으로 이동하는 액체 상태의 물을 나타냅니다."
       },
       "blocks": [
         {
@@ -167,7 +167,7 @@
       "terms": [
         [
           "hydrologic cycle",
-          "물의 순환"
+          "수문순환(물순환)"
         ],
         [
           "precipitation",
@@ -284,7 +284,7 @@
         "a": "약 8일입니다. 대기 중의 물 전체가 1년에 약 45번 교체되는 셈입니다."
       },
       "mistakesKo": [
-        "**하나의 큰 순환 고리로 생각하는 것.** 물의 순환은 크기가 서로 다른 여러 고리로 이루어져 있습니다. 바다에서 증발한 물의 약 90%는 곧바로 바다 위에 다시 내립니다.",
+        "**하나의 큰 순환 고리로 생각하는 것.** 수문순환은 크기가 서로 다른 여러 고리로 이루어져 있습니다. 바다에서 증발한 물의 약 90%는 곧바로 바다 위에 다시 내립니다.",
         "**지하수를 땅속의 강이나 호수로 상상하는 것.** 지하수는 토양과 암석의 작은 공극을 채우고 있는 물이며, 보통 하루에 수 m 이하로 움직입니다.",
         "**저류량과 플럭스를 혼동하는 것.** 호수에 물이 '많다'(저류량)는 사실은 그 호수를 통해 얼마나 많은 물이 흐르는지(플럭스)에 대해서는 아무것도 말해 주지 않습니다."
       ],
