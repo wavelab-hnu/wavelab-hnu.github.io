@@ -22,12 +22,12 @@
 
     /* Board (list) */
     .board-list { border-top: 2px solid var(--navy); }
-    .board-head, .board-row { display: grid; grid-template-columns: 52px 112px 1fr 150px 104px; gap: 14px; align-items: center; }
+    .board-head, .board-row { display: grid; grid-template-columns: 52px 112px 1fr 150px 104px 64px; gap: 14px; align-items: center; }
     .board-head { padding: 10px 6px; font-size: .82rem; font-weight: 700; color: var(--muted); border-bottom: 1px solid var(--line); text-align: center; }
     .board-head span:nth-child(3) { text-align: left; }
     .board-row { padding: 12px 6px; border-bottom: 1px solid var(--line); color: inherit; }
     .board-row:hover { background: var(--bg-soft); text-decoration: none; }
-    .board-row .no, .board-row .dt { text-align: center; color: var(--muted); font-size: .88rem; font-variant-numeric: tabular-nums; }
+    .board-row .no, .board-row .dt, .board-row .vw { text-align: center; color: var(--muted); font-size: .88rem; font-variant-numeric: tabular-nums; }
     .board-row .th { text-align: center; }
     .thumb { display: block; width: 112px; height: 72px; border-radius: 8px; border: 1px solid var(--line); background: #fff center / contain no-repeat; }
     .thumb.none { background: var(--teal-light) url("assets/img/logo.svg?v=2") center / 30px no-repeat; opacity: .75; }
@@ -64,6 +64,8 @@
     .post ul.findings { margin: 0; padding-left: 1.2em; }
     .post ul.findings li { margin-bottom: 6px; }
     .post .kw { margin-top: 24px; }
+    .u-tt > .u-views { display: block; margin-top: 3px; font-size: .8rem; }
+    .u-tt > .u-views[hidden] { display: none; }
     .post-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--line); }
     .post-nav a { display: block; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; color: var(--navy); font-size: .9rem; }
     .post-nav a:hover { background: var(--bg-soft); text-decoration: none; }
@@ -136,7 +138,7 @@
       .board-row .no { display: none; }
       .board-row .thw { grid-area: th; }
       .board-row .tt { grid-area: tt; }
-      .board-row .th, .board-row .dt { display: none; }
+      .board-row .th, .board-row .dt, .board-row .vw { display: none; }
       .board-row .meta { grid-area: meta; display: flex !important; gap: 8px; align-items: center; font-size: .8rem; color: var(--muted); }
       .thumb { width: 88px; height: 60px; }
       .post h2 { font-size: 1.3rem; }
@@ -231,8 +233,9 @@
                 : h === "daily" || /^\d{4}-\d\d-\d\d/.test(h) ? "daily" : "our";
       load(key).then((posts) => {
         const i = posts.findIndex((p) => p.id === h);
-        if (key === "basics") { if (i >= 0) showNote(i); else showCourses(); return; }
-        if (i >= 0) showPost(key, i); else showBoard(key);
+        if (key === "basics") { if (i >= 0) showNote(i); else showCourses(); }
+        else if (i >= 0) showPost(key, i); else showBoard(key);
+        loadViews(i >= 0 ? posts[i].id : null);
       }).catch(() => { root.innerHTML = collTabs(key) + `<p class="empty">${T("Couldn't load the paper notes. Please try again later.", "논문 노트를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.")}</p>`; });
     }
 
@@ -240,6 +243,38 @@
       <nav class="coll" aria-label="${T("Collections", "분류")}">
         ${Object.keys(COLL).map((k) => `<a href="#${COLL[k].hash}" class="${k === key ? "on" : ""}">${COLL[k].label}</a>`).join("")}
       </nav>`;
+
+    /* ---------- View counter (Supabase, see README) ----------
+       Each post is counted once per browser session; local previews are never counted.
+       The numbers stay hidden if the counter can't be loaded. */
+    const SB = { url: "https://tswbamaqvdrfdzdhduzw.supabase.co", key: "sb_publishable_EbQnnaA75q0XcK2DDLEw_g_TV9b45Sy" };
+    const LOCAL = location.protocol === "file:" || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+    let views = null, viewsAt = 0;          // post id -> views, and when they were fetched
+    function loadViews(id) {                // id given = this post was opened
+      let count = false;
+      if (id && !LOCAL) {
+        try { count = !sessionStorage.getItem("wave-view-" + id); sessionStorage.setItem("wave-view-" + id, "1"); } catch (e) {}
+      }
+      if (!count && views && Date.now() - viewsAt < 60000) { paintViews(); return; }
+      fetch(`${SB.url}/rest/v1/rpc/post_view`, {
+        method: "POST",
+        headers: { apikey: SB.key, "Content-Type": "application/json" },
+        body: JSON.stringify({ p_id: count ? id : null })
+      }).then((r) => (r.ok ? r.json() : null)).then((v) => {
+        if (!v || typeof v !== "object") return;
+        views = v; viewsAt = Date.now(); paintViews();
+      }).catch(() => {});
+    }
+    function paintViews() {
+      if (!views) return;
+      const head = root.querySelector("[data-views-head]");
+      if (head) head.textContent = T("Views", "조회");
+      root.querySelectorAll("[data-views]").forEach((x) => {
+        const n = (Number(views[x.dataset.views]) || 0).toLocaleString("en");
+        x.textContent = "bare" in x.dataset ? n : T(`${n} view${n === "1" ? "" : "s"}`, `조회 ${n}`);
+        x.hidden = false;
+      });
+    }
 
     /* ---------- Board ---------- */
     function showBoard(key) {
@@ -256,7 +291,7 @@
           <span class="study-count"></span>
         </div>
         <div class="board-list">
-          <div class="board-head"><span>${T("No.", "번호")}</span><span>${T("Figure", "그림")}</span><span>${T("Paper", "논문")}</span><span>${T("Theme", "주제")}</span><span>${c.whenHead}</span></div>
+          <div class="board-head"><span>${T("No.", "번호")}</span><span>${T("Figure", "그림")}</span><span>${T("Paper", "논문")}</span><span>${T("Theme", "주제")}</span><span>${c.whenHead}</span><span data-views-head></span></div>
           <div class="rows"></div>
         </div>
         <div class="pager"></div>`;
@@ -286,12 +321,14 @@
             <span class="tt"><strong>${esc(K(p, "title"))}</strong><span>${esc(p.journal)} · ${esc(p.year)}</span></span>
             <span class="th"><span class="theme">${esc(themeName(p.theme))}</span></span>
             <span class="dt">${esc(c.when(p))}</span>
-            <span class="meta" style="display:none"><span class="theme">${esc(themeName(p.theme))}</span>${esc(c.when(p))}</span>
+            <span class="vw" data-views="${esc(p.id)}" data-bare></span>
+            <span class="meta" style="display:none"><span class="theme">${esc(themeName(p.theme))}</span>${esc(c.when(p))}<span class="views" data-views="${esc(p.id)}" hidden></span></span>
           </a>`;
       }).join("");
       const pager = root.querySelector(".pager");
       pager.innerHTML = pages > 1 ? Array.from({ length: pages }, (_, k) => `<button class="${k + 1 === st.page ? "on" : ""}">${k + 1}</button>`).join("") : "";
       pager.querySelectorAll("button").forEach((b, k) => b.addEventListener("click", () => { st.page = k + 1; drawRows(key); root.scrollIntoView({ block: "start" }); }));
+      paintViews();
     }
 
     /* ---------- Post ---------- */
@@ -307,7 +344,7 @@
         ${collTabs(key)}
         <article class="post">
           <a class="back" href="#${c.hash}">← ${T("All " + c.label.toLowerCase(), c.label + " 목록")}</a>
-          <div class="post-meta"><span class="theme">${esc(themeName(p.theme))}</span><span>${esc(c.when(p))}</span><span>${T("No.", "번호")} ${posts.length - i}</span></div>
+          <div class="post-meta"><span class="theme">${esc(themeName(p.theme))}</span><span>${esc(c.when(p))}</span><span>${T("No.", "번호")} ${posts.length - i}</span><span class="views" data-views="${esc(p.id)}" hidden></span></div>
           <h2>${esc(K(p, "title"))}</h2>${KO && has(p.titleKo) ? `<p class="title-en" lang="en">${esc(p.title)}</p>` : ""}
           <p class="authors">${authors}</p>
           <p class="venue">${esc(p.journal)}${p.volume ? ", " + esc(p.volume) : ""}${p.pages ? ", " + esc(p.pages) : ""} (${esc(p.year)})</p>
@@ -355,7 +392,7 @@
             <li><a class="unit" href="#${encodeURIComponent(n.id)}">
               <span class="u-no">${n.unit}</span>
               <span class="thumb${src ? "" : " none"}" style="${src ? `background-image:url('${src}')` : ""}"></span>
-              <span class="u-tt"><strong>${KO ? `${esc(n.ko)}<em lang="en">${esc(n.title)}</em>` : `${esc(n.title)}<em lang="ko">${esc(n.ko)}</em>`}</strong><span>${rich(K(n, "tldr"))}</span></span>
+              <span class="u-tt"><strong>${KO ? `${esc(n.ko)}<em lang="en">${esc(n.title)}</em>` : `${esc(n.title)}<em lang="ko">${esc(n.ko)}</em>`}</strong><span>${rich(K(n, "tldr"))}</span><span class="u-views views" data-views="${esc(n.id)}" hidden></span></span>
             </a></li>`;
           }).join("")}</ol>
           ${next.length ? `<div class="upnext"><span>${T("Coming up", "다음 순서")}</span>${next.map((x) => `<i>${x[0]}. ${esc(x[1])}</i>`).join("")}</div>` : ""}
@@ -386,7 +423,7 @@
         ${collTabs("basics")}
         <article class="post note">
           <a class="back" href="#basics">← ${T("All fundamentals", "기본 개념 목록")}</a>
-          <div class="post-meta"><span class="theme">${esc(T(co.subject, co.ko))}</span><span>${T(`Unit ${n.unit} of ${co.outline.length}`, `${co.outline.length}개 중 ${n.unit}번째`)}</span></div>
+          <div class="post-meta"><span class="theme">${esc(T(co.subject, co.ko))}</span><span>${T(`Unit ${n.unit} of ${co.outline.length}`, `${co.outline.length}개 중 ${n.unit}번째`)}</span><span class="views" data-views="${esc(n.id)}" hidden></span></div>
           <h2>${esc(nt(n))}<span class="ko-term" lang="${KO ? "en" : "ko"}">${esc(nsub(n))}</span></h2>
           ${n.tldr ? `<p class="tldr">${rich(K(n, "tldr"))}</p>` : ""}
           ${src ? `

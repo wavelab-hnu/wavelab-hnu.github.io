@@ -79,6 +79,14 @@ Study 탭 순서는 **Our Papers**(첫 화면, `study.html`) → **Daily Papers*
 방문자는 `visit` 함수로 숫자를 올리고 읽기만 할 수 있습니다. 숫자를 고치려면 Table Editor → `site_visits`에서 수정합니다.
 처음 설정에 쓴 SQL은 `supabase/site_visits.sql`에 있습니다.
 
+## 게시물 조회수 (Study 탭)
+
+우리 연구실 논문, 오늘의 논문, 기본 개념 노트의 조회수를 같은 Supabase 프로젝트의 `post_views` 표에 글 `id`별로 저장합니다.
+목록에는 "조회" 칸(휴대폰에서는 날짜 옆), 글 화면에는 날짜 옆에 "조회 N"으로 보입니다. 0회도 그대로 표시하고, 불러오지 못하면 숨깁니다.
+한 브라우저에서 글마다 한 번만 세고(브라우저를 닫았다 열면 다시 셈), 내 컴퓨터에서 미리보기할 때는 세지 않습니다.
+새 글은 따로 등록할 필요 없이 처음 열릴 때 표에 자동으로 추가됩니다.
+처음 한 번 `supabase/post_views.sql`을 Supabase → SQL Editor에서 실행해야 합니다. 숫자는 Table Editor → `post_views`에서 보고 고칠 수 있습니다.
+
 ## 미리보기
 
 `index.html`을 더블클릭하면 브라우저에서 바로 열립니다.
