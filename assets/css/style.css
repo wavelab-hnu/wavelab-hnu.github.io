@@ -458,3 +458,8 @@ a.card:hover .more, a.card:focus-visible .more { opacity: 1; transform: none; }
 
 .visits { display: inline-block; margin-top: 6px; font-size: .8rem; opacity: .7; font-variant-numeric: tabular-nums; }
 .visits[hidden] { display: none; }
+
+/* Korean: break lines between words (어절), never inside one, e.g. "유철/상" -> "유철상".
+   break-word only splits a word that alone is wider than its box (long URLs, DOIs). */
+html:lang(ko) body { word-break: keep-all; overflow-wrap: break-word; }
+.nowrap { white-space: nowrap; }
