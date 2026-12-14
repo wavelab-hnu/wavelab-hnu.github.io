@@ -1,5 +1,63 @@
 [
   {
+    "id": "2026-12-15",
+    "date": "2026-12-15",
+    "theme": "Vision & Sensing",
+    "title": "Merging with crowdsourced rain gauge data improves pan-European radar precipitation estimates",
+    "authors": "Overeem, A., Leijnse, H., van der Schrier, G., van den Besselaar, E., Garcia-Marti, I., de Vos, L. W.",
+    "journal": "Hydrology and Earth System Sciences",
+    "volume": "28",
+    "pages": "649-668",
+    "year": 2024,
+    "doi": "10.5194/hess-28-649-2024",
+    "license": "CC BY 4.0",
+    "figure": {
+      "src": "assets/img/study/2026-12-15.webp",
+      "caption": "A one-hour downpour over Brussels on 17 June 2020 (13–14 UTC). Top: rainfall from the unadjusted OPERA radar, the radar merged with quality-controlled Netatmo citizen gauges, and the official-gauge-adjusted EURADCLIM. Bottom: where the dense Netatmo gauges and the two official ECA&D gauges sit, and what they measured.",
+      "captionKo": "2020년 6월 17일 13–14 UTC 브뤼셀에 내린 1시간 집중호우입니다. 위: 보정하지 않은 OPERA 레이더, 품질관리한 Netatmo 시민 우량계로 합성한 레이더, 공식 우량계로 보정한 EURADCLIM의 강수량입니다. 아래: 촘촘한 Netatmo 우량계와 2개의 공식 ECA&D 우량계의 위치와 관측값입니다.",
+      "credit": "Figure 9 from Overeem et al. (2024), Hydrology and Earth System Sciences, CC BY 4.0."
+    },
+    "tldr": "Rain gauges on people's balconies and gardens, once quality-controlled, can correct Europe-wide weather radar so well that its average daily underestimation drops from about 28 % to about 3 %.",
+    "background": "Weather radar sees rain everywhere at kilometre scale, but it often gets the amount wrong, so it is usually corrected with rain gauges. Official gauge networks are sparse, are often not shared in real time and are rare inside cities. Home weather stations (personal weather stations, PWS) sold to the public form much denser networks, but nobody knows their setup or maintenance, so it is unclear whether they can be trusted for this job.",
+    "approach": "The authors took one year (1 September 2019–31 August 2020) of ~5-minute rain data from Netatmo home weather stations, more than 10 times as many gauges as the 6678 official ECA&D stations used for checking. They cleaned the data by comparing each station with up to 20 neighbours within 10 km, then with the unadjusted radar (keeping hours where both exceeded 0.25 mm, and removing values far off the radar), and applied a single bias factor of 1.063. The cleaned hourly gauge totals were used to spatially adjust the pan-European OPERA radar composite on a 2 km grid, covering 78 % of geographical Europe. The result was tested against official ECA&D gauges, compared with the unadjusted radar and with EURADCLIM (a climate dataset adjusted with official gauges), split by cold (< 5 °C) and warmer days, and examined in a Catalonia flood event and a Brussels cloudburst.",
+    "findings": [
+      "For daily rainfall, the average underestimation of the radar fell from about 28 % to about 3 % after merging with the crowdsourced gauges.",
+      "For hourly rainfall above 0.25 mm, underestimation dropped from about 36 % to about 12 %, and mean absolute errors clearly decreased.",
+      "Even without quality control the merging already helped a lot; quality control mainly removed a cluster of false heavy-rain values.",
+      "Performance was worse in cold conditions: hourly underestimation was about 27 % on days below 5 °C versus about 7 % on warmer days, pointing to the unheated home gauges missing snow (strong deficits in Scandinavia).",
+      "In Brussels, more than 80 citizen gauges (versus 2 official ones) let the merged product capture a local cloudburst of up to 20 mm in one hour that the radar alone underestimated."
+    ],
+    "relevance": "Flash floods in cities are driven by short, very local downpours that sparse official gauges easily miss, and this study shows that ordinary people's weather stations can fill those gaps in near real time once their data are checked carefully. Korea has a dense radar network and many urban flash-flood hazards during the monsoon, so citizen and IoT gauges could sharpen rainfall maps for early warnings in places such as underground spaces and small urban streams. The study is also honest about the limits: home gauges struggle with snow, and they complement rather than replace official networks, which remain essential for long-term climate monitoring.",
+    "keywords": [
+      "crowdsourcing",
+      "personal weather stations",
+      "weather radar",
+      "radar–gauge merging",
+      "quality control",
+      "urban rainfall"
+    ],
+    "titleKo": "크라우드소싱 우량계 자료와의 합성으로 범유럽 레이더 강수 추정 개선",
+    "tldrKo": "가정의 발코니나 마당에 설치된 우량계 자료를 품질관리해 활용하면, 유럽 전역 기상레이더의 일강수량 평균 과소추정을 약 28 %에서 약 3 %로 줄일 수 있습니다.",
+    "backgroundKo": "기상레이더는 km 단위로 어디서나 비를 관측하지만 강수량을 틀리게 추정하는 경우가 많아 보통 우량계로 보정합니다. 공식 우량계 관측망은 밀도가 낮고, 실시간으로 공유되지 않는 경우가 많으며, 도시 내부에는 거의 없습니다. 일반인에게 판매되는 가정용 기상관측기(개인 기상관측소, PWS)는 훨씬 촘촘한 관측망을 이루지만, 설치 상태나 유지관리를 알 수 없어 이런 용도로 믿고 쓸 수 있는지는 분명하지 않았습니다.",
+    "approachKo": "연구진은 Netatmo 가정용 기상관측기의 1년간(2019년 9월 1일–2020년 8월 31일) 약 5분 간격 강우 자료를 확보했으며, 이는 검증에 쓴 6678개 공식 ECA&D 관측소보다 10배 이상 많은 우량계입니다. 각 관측소를 반경 10 km 안의 최대 20개 이웃 관측소와 비교하고, 이어 보정하지 않은 레이더와 비교해(둘 다 0.25 mm를 넘는 시간만 사용하고 레이더와 크게 다른 값은 제거) 자료를 정제한 뒤, 단일 편의 보정계수 1.063을 적용했습니다. 정제된 시간 우량계 강수량으로 지리적 유럽의 78 %를 덮는 2 km 격자의 범유럽 OPERA 레이더 합성자료를 공간 보정했습니다. 결과는 공식 ECA&D 우량계로 검증하고, 보정하지 않은 레이더 및 EURADCLIM(공식 우량계로 보정한 기후 자료)과 비교했으며, 추운 날(< 5 °C)과 따뜻한 날로 나누어 분석하고, 카탈루냐 홍수 사례와 브뤼셀 집중호우 사례도 살펴보았습니다.",
+    "findingsKo": [
+      "일강수량의 경우, 크라우드소싱 우량계와 합성한 뒤 레이더의 평균 과소추정이 약 28 %에서 약 3 %로 줄었습니다.",
+      "0.25 mm를 넘는 시간강수량의 경우 과소추정이 약 36 %에서 약 12 %로 줄었고, 평균절대오차도 뚜렷이 감소했습니다.",
+      "품질관리 없이도 합성만으로 이미 크게 개선되었으며, 품질관리는 주로 잘못된 호우 값의 무리를 제거하는 역할을 했습니다.",
+      "추운 조건에서는 성능이 낮았습니다. 시간강수량 과소추정이 5 °C 미만인 날에는 약 27 %, 따뜻한 날에는 약 7 %로, 가열 장치가 없는 가정용 우량계가 눈을 제대로 관측하지 못함을 시사합니다(스칸디나비아에서 큰 부족).",
+      "브뤼셀에서는 80개가 넘는 시민 우량계(공식 우량계는 2개) 덕분에, 레이더만으로는 과소추정했던 1시간 최대 20 mm의 국지적 집중호우를 합성 자료가 포착했습니다."
+    ],
+    "relevanceKo": "도시의 돌발홍수는 드문드문한 공식 우량계가 놓치기 쉬운 짧고 매우 국지적인 집중호우로 발생하는데, 이 연구는 일반인의 기상관측기도 자료를 꼼꼼히 검사하면 거의 실시간으로 그 공백을 메울 수 있음을 보여줍니다. 한국은 레이더 관측망이 촘촘하고 장마철 도시 돌발홍수 위험이 많아, 시민·IoT 우량계가 지하공간이나 도시 소하천 같은 곳의 조기경보용 강우 지도를 더 정밀하게 만들 수 있습니다. 또한 이 연구는 한계도 솔직하게 밝힙니다. 가정용 우량계는 눈 관측에 약하며, 장기 기후 감시에 꼭 필요한 공식 관측망을 대체하는 것이 아니라 보완하는 역할입니다.",
+    "keywordsKo": [
+      "크라우드소싱",
+      "개인 기상관측소",
+      "기상레이더",
+      "레이더–우량계 합성",
+      "품질관리",
+      "도시 강우"
+    ]
+  },
+  {
     "id": "2026-12-14",
     "date": "2026-12-14",
     "theme": "AI Forecasting",
