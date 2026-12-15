@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>try{var l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("wave-lang");document.documentElement.lang=l==="ko"?"ko":"en"}catch(e){}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-ko="물순환 매치 | 쉬어가기 | WAVE Lab">Water Cycle Match | Fun Zone | WAVE Lab</title>
+  <link rel="icon" href="assets/img/logo.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=202612121600">
+  <style>
+    .game-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .game-tabs a { padding: 7px 16px; border-radius: 99px; border: 1px solid var(--line); background: #fff; color: var(--ink);
+      font-weight: 600; font-size: .92rem; text-decoration: none; }
+    .game-tabs a.on { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .game-wrap { max-width: 620px; margin: 0 auto; }
+
+    .hud { scroll-margin-top: 76px; display: flex; align-items: center; gap: 12px; margin-bottom: 8px; flex-wrap: wrap; }
+    .hud .lv { font-weight: 800; color: var(--navy); }
+    .hud .stat { font-variant-numeric: tabular-nums; color: var(--muted); font-size: .95rem; }
+    .hud .stat b { color: var(--navy); font-size: 1.25rem; }
+    .hud .btns { margin-left: auto; display: flex; gap: 6px; }
+    .hud .btn { padding: 6px 12px; cursor: pointer; background: #fff; font: inherit; font-weight: 600; font-size: .85rem; }
+    .goals { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; min-height: 34px; }
+    .goal { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 4px; border-radius: 99px; background: #fff;
+      border: 1px solid var(--line); font-weight: 700; font-variant-numeric: tabular-nums; font-size: .92rem; }
+    .goal .ic { width: 26px; height: 26px; }
+    .goal.done { border-color: var(--teal); background: var(--teal-light); }
+    .goal.done .n::after { content: " ✓"; color: var(--teal); }
+
+    /* Reservoir gauge: overall progress shown as storage */
+    .reservoir { position: relative; height: 22px; border-radius: 8px; overflow: hidden; margin-bottom: 10px;
+      background: #e9eef3; border: 1px solid var(--line); }
+    .reservoir .water { position: absolute; left: 0; top: 0; bottom: 0; width: 0%; transition: width .5s ease;
+      background: linear-gradient(90deg, #1572b0, #4fb8de); }
+    .reservoir .water::after { content: ""; position: absolute; right: -6px; top: 0; bottom: 0; width: 12px; border-radius: 50%;
+      background: rgba(255,255,255,.35); animation: lap 1.6s ease-in-out infinite; }
+    @keyframes lap { 50% { transform: scaleX(.5); } }
+    .reservoir .lab { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: .78rem;
+      font-weight: 700; color: var(--navy); text-shadow: 0 0 3px #fff, 0 0 3px #fff; }
+
+    .board-shell { position: relative; border-radius: 16px; padding: 8px; margin: 0 auto;
+      background: linear-gradient(180deg, #eaf6f8 0%, #dcebf3 100%); border: 1px solid var(--line);
+      user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+    .board { position: relative; width: 100%; aspect-ratio: 1; touch-action: none; }
+    .bg-cell { position: absolute; width: 12.5%; height: 12.5%; border-radius: 6px; }
+    .bg-cell.alt { background: rgba(255,255,255,.45); }
+    /* Impervious pavement: concrete under the tiles, cleared by matching on top */
+    .bg-cell.pave { background: repeating-linear-gradient(45deg, #b7bec6 0 4px, #a9b1ba 4px 8px); box-shadow: inset 0 0 0 2px #8f98a2; }
+    .bg-cell.pave2 { background: repeating-linear-gradient(45deg, #8c949d 0 4px, #7d858f 4px 8px); box-shadow: inset 0 0 0 2px #5f6772; }
+
+    .tile { position: absolute; left: 0; top: 0; width: 12.5%; height: 12.5%;
+      transform: translate(calc(var(--x) * 100%), calc(var(--y) * 100%)); transition: transform .2s ease-in; will-change: transform; }
+    .tile.fall { transition: transform .32s cubic-bezier(.4,0,.8,.6); }
+    .tile.nofx { transition: none; }
+    .tile svg { display: block; width: 90%; height: 90%; margin: 5%; transition: transform .15s ease, opacity .2s ease, filter .15s; }
+    .tile.sel svg { transform: scale(1.12); filter: brightness(1.12) drop-shadow(0 0 4px #fff); }
+    .tile.hint svg { animation: hint 1s ease-in-out infinite; }
+    @keyframes hint { 50% { transform: scale(1.12) rotate(-6deg); } }
+    .tile.pop svg { animation: pop .22s ease-in forwards; }
+    @keyframes pop { 40% { transform: scale(1.25); filter: brightness(1.5); } 100% { transform: scale(0); opacity: 0; } }
+    .tile.new-sp svg { animation: grow .3s ease-out; }
+    @keyframes grow { 0% { transform: scale(.6); } 60% { transform: scale(1.25); } }
+    .tile.s-b svg, .tile.s-c svg { animation: glow 1.4s ease-in-out infinite; }
+    @keyframes glow { 50% { filter: brightness(1.2) drop-shadow(0 0 5px rgba(255,236,150,.95)); } }
+
+    .fx { position: absolute; inset: 0; pointer-events: none; overflow: visible; z-index: 3; }
+    .fx i { position: absolute; display: block; font-style: normal; pointer-events: none; }
+    .fx .beam { background: linear-gradient(90deg, rgba(79,184,222,0), rgba(217,244,255,.95), rgba(79,184,222,0)); border-radius: 99px; animation: beam .35s ease-out forwards; }
+    .fx .beam.v { background: linear-gradient(180deg, rgba(79,184,222,0), rgba(217,244,255,.95), rgba(79,184,222,0)); }
+    @keyframes beam { from { opacity: 1; } to { opacity: 0; } }
+    .fx .burst { border-radius: 50%; border: 4px solid rgba(255,214,102,.9); animation: burst .4s ease-out forwards; }
+    @keyframes burst { from { transform: scale(.3); opacity: 1; } to { transform: scale(1.2); opacity: 0; } }
+    .fx .plus { font-weight: 900; color: #ffd36b; white-space: nowrap; transform: translate(-50%,-50%);
+      text-shadow: 0 0 3px #5a3500, 0 0 3px #5a3500; animation: rise .8s ease-out forwards; }
+    @keyframes rise { to { transform: translate(-50%, -160%); opacity: 0; } }
+    .combo { position: absolute; left: 50%; top: 42%; transform: translate(-50%,-50%); z-index: 4; pointer-events: none;
+      font-weight: 900; font-size: clamp(1.4rem, 6vw, 2.2rem); color: #fff; white-space: nowrap;
+      text-shadow: 0 0 4px #0b4677, 0 0 4px #0b4677, 0 3px 8px rgba(0,0,0,.35); animation: comboIn 1s ease-out forwards; }
+    @keyframes comboIn { 0% { transform: translate(-50%,-50%) scale(.5); opacity: 0; } 20% { transform: translate(-50%,-50%) scale(1.1); opacity: 1; }
+      70% { opacity: 1; } 100% { transform: translate(-50%,-90%); opacity: 0; } }
+
+    .overlay { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 16px; overflow-y: auto;
+      background: rgba(11,37,64,.86); color: #fff; text-align: center; padding: 16px; z-index: 5; }
+    .overlay[hidden] { display: none; }
+    .overlay > div { width: 100%; }
+    .overlay h2 { color: #fff; margin: 0 0 .3em; font-size: 1.4rem; }
+    .overlay p { color: rgba(255,255,255,.88); margin: 0 0 .6em; }
+    .overlay .fact { font-size: .88rem; background: rgba(255,255,255,.08); border-radius: 10px; padding: 8px 12px; text-align: left;
+      max-width: 440px; margin: 10px auto 0; }
+    .overlay .fact b { color: var(--sky); }
+    .overlay .btn { cursor: pointer; border: 0; font: inherit; font-weight: 700; }
+    .overlay .ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.55); }
+    .ov-btns { display: flex; justify-content: center; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+    .stars { font-size: 2.2rem; letter-spacing: 4px; line-height: 1.1; margin: 4px 0; }
+    .stars .off { opacity: .25; filter: grayscale(1); }
+    .big { font-size: clamp(2.4rem, 9vw, 3.4rem); font-weight: 900; color: var(--sky); line-height: 1; font-variant-numeric: tabular-nums; }
+    .ov-goals { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 8px 0; }
+    .ov-goals .goal { color: var(--ink); }
+
+    .levels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 420px; margin: 12px auto 0; }
+    .lvbtn { aspect-ratio: 1; border-radius: 14px; border: 0; cursor: pointer; font: inherit; color: var(--navy);
+      background: linear-gradient(180deg, #ffffff, #cfe9f2); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px; }
+    .lvbtn .no { font-size: 1.4rem; font-weight: 900; line-height: 1; }
+    .lvbtn .nm { font-size: .68rem; font-weight: 600; line-height: 1.15; }
+    .lvbtn .st { font-size: .72rem; letter-spacing: 1px; }
+    .lvbtn[disabled] { cursor: default; opacity: .4; }
+
+    .opts { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; justify-content: center; }
+    .opt { display: inline-flex; align-items: center; gap: 6px; font-size: .88rem; padding: 5px 12px; border: 1px solid var(--line);
+      border-radius: 99px; background: #fff; cursor: pointer; user-select: none; }
+    .opt input { accent-color: var(--teal); margin: 0; }
+    .rules { color: var(--muted); font-size: .92rem; margin-top: 16px; }
+    .legend { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 6px 14px; margin-top: 10px; color: var(--muted); font-size: .88rem; }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .legend svg { width: 24px; height: 24px; flex: none; }
+
+    body.playing { overscroll-behavior: none; }
+    @media (max-width: 600px) {
+      .page-hero { padding: 22px 0 18px; background-size: 0 0, auto, auto; }
+      .page-hero h1 { font-size: 1.6rem; }
+      .page-hero p { font-size: .9rem; }
+      .game-section { padding: 16px 0 40px; }
+      .game-title { font-size: 1.3rem; }
+      .board-shell { padding: 5px; border-radius: 12px; }
+      .hud { gap: 8px; }
+      .hud .stat b { font-size: 1.1rem; }
+      .goal { font-size: .85rem; }
+      .goal .ic { width: 22px; height: 22px; }
+      .lvbtn .nm { font-size: .6rem; }
+    }
+  </style>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span data-ko="쉬어가기" class="eyebrow">Fun Zone</span>
+        <h1 data-ko="미니 게임">Mini Games</h1>
+        <p data-ko="연구하다 잠깐 쉬어 가세요. 미니 게임을 즐길 수 있습니다.">Take a short break between experiments with our mini games.</p>
+      </div>
+    </section>
+
+    <section class="game-section">
+      <div class="container game-wrap">
+        <nav class="game-tabs" aria-label="Games">
+          <a href="play.html">🌧️ Make It Rain</a>
+          <a href="play-match.html" class="on" data-ko="🌦️ 물순환 매치">🌦️ Water Cycle Match</a>
+        </nav>
+        <h2 class="game-title" style="margin-bottom:.2em" data-ko="물순환 매치 🌦️">Water Cycle Match 🌦️</h2>
+        <p class="lead game-lead" style="margin-bottom:16px" data-ko="수문순환(물순환)의 요소를 같은 것끼리 3개 이상 한 줄로 맞춰 모으세요. 연쇄 유출로 콤보를 만들고, 불투수 포장면을 걷어 내 저수지를 채우세요.">Line up three or more of the same part of the water cycle. Chain runoff into combos, break up impervious pavement, and fill the reservoir.</p>
+
+        <div class="hud">
+          <span class="lv" id="lv-name">-</span>
+          <span class="stat" data-ko="남은 이동 &lt;b id=&quot;moves&quot;&gt;0&lt;/b&gt;">Moves <b id="moves">0</b></span>
+          <span class="stat" data-ko="점수 &lt;b id=&quot;score&quot;&gt;0&lt;/b&gt;">Score <b id="score">0</b></span>
+          <span class="btns">
+            <button class="btn btn-outline" id="btn-levels" data-ko="단계 선택">Levels</button>
+            <button class="btn btn-outline" id="btn-retry" data-ko="다시">Retry</button>
+          </span>
+        </div>
+        <div class="goals" id="goals"></div>
+        <div class="reservoir" aria-hidden="true"><div class="water" id="res-water"></div><div class="lab" id="res-lab"></div></div>
+
+        <div class="board-shell">
+          <div class="board" id="board"><div class="fx" id="fx"></div></div>
+          <div class="overlay" id="overlay"><div id="ov"></div></div>
+        </div>
+
+        <div class="opts">
+          <label class="opt"><input type="checkbox" id="opt-sfx" checked> 🔊 <span data-ko="효과음">Sound</span></label>
+        </div>
+
+        <p class="rules" data-ko="게임 방법 · 이웃한 두 타일을 밀거나(스와이프) 차례로 눌러 자리를 바꿉니다. 같은 타일이 3개 이상 한 줄이 되면 사라지고, 위의 타일이 내려오며 연쇄 유출(콤보)이 일어납니다. 정해진 이동 횟수 안에 목표를 채우면 성공입니다. 남은 이동은 보너스 점수가 됩니다.">How to play · Swipe a tile into its neighbour, or tap two neighbouring tiles, to swap them. Three or more in a line are cleared, tiles above fall down, and new matches chain into combos (runoff). Reach the goals within the move limit; moves left over become bonus points.</p>
+        <div class="legend" id="legend"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="assets/js/data.js?v=202612132330"></script>
+  <script src="assets/js/main.js?v=202612132330"></script>
+  <script>
+  (function () {
+    const W = window.WAVE || { ko: false, t: (en) => en };
+    const T = W.t;
+    const navA = document.querySelector('.nav-links a[href="play.html"]');
+    if (navA) navA.classList.add("active");
+
+    /* ---------- Tiles ---------- */
+    const N = 8;
+    const TILE = [
+      { en: "Rain", ko: "비" },
+      { en: "Snow", ko: "눈" },
+      { en: "Cloud", ko: "구름" },
+      { en: "Evaporation", ko: "증발" },
+      { en: "Transpiration", ko: "증산" },
+      { en: "Groundwater", ko: "지하수" }
+    ];
+    const BG = [
+      ["#7fd0f0", "#1f7fc0"], ["#f4fbff", "#9fcde6"], ["#9fb3c8", "#5d7088"],
+      ["#ffe7a3", "#f0a92e"], ["#b8e6a0", "#3f9a4a"], ["#d9b892", "#8a5d34"]
+    ];
+    const GLYPH = [
+      // rain drop
+      '<path d="M32 12 C26 22 19 30 19 38 a13 13 0 0 0 26 0 C45 30 38 22 32 12Z" fill="#fff"/><path d="M26 39 a7 7 0 0 0 6 7" stroke="#1f7fc0" stroke-width="3" fill="none" stroke-linecap="round"/>',
+      // snowflake
+      '<g stroke="#2a6f99" stroke-width="3.4" stroke-linecap="round" fill="none"><path d="M32 14v36M16.4 23l31.2 18M16.4 41l31.2-18"/><path d="M27 17l5 5 5-5M27 47l5-5 5 5M17 29l6.8-1.6-2-6.6M47 35l-6.8 1.6 2 6.6M17 35l6.8 1.6-2 6.6M47 29l-6.8-1.6 2-6.6"/></g>',
+      // cloud
+      '<path d="M20 44 a9 9 0 0 1 0-18 a12 12 0 0 1 22-4 a10 10 0 0 1 3 22Z" fill="#fff"/>',
+      // evaporation: sun with rising wisps
+      '<circle cx="32" cy="36" r="9" fill="#fff"/><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M32 21v-3M32 54v-3M17 36h-3M50 36h-3M21.4 25.4l-2-2M44.6 25.4l2-2M21.4 46.6l-2 2M44.6 46.6l2 2"/></g><path d="M26 16 q-3-3 0-6M38 16 q-3-3 0-6" stroke="#fff6d8" stroke-width="2.4" fill="none" stroke-linecap="round"/>',
+      // transpiration: leaf with vapour
+      '<path d="M18 46 C18 26 32 16 48 16 C48 34 38 48 18 46Z" fill="#fff"/><path d="M20 44 L40 24" stroke="#3f9a4a" stroke-width="2.6" stroke-linecap="round"/><path d="M28 36 l6 1M33 31 l5 1" stroke="#3f9a4a" stroke-width="2" stroke-linecap="round"/>',
+      // groundwater: soil layers above an aquifer
+      '<path d="M14 22 h36" stroke="#f3e2c7" stroke-width="4" stroke-linecap="round"/><g fill="#f3e2c7"><circle cx="22" cy="30" r="2.4"/><circle cx="32" cy="29" r="2"/><circle cx="42" cy="31" r="2.4"/></g><path d="M14 40 q4.5-5 9 0 t9 0 t9 0 t9 0" stroke="#bfe8ff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M14 48 q4.5-5 9 0 t9 0 t9 0 t9 0" stroke="#bfe8ff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>'
+    ];
+    function tileSVG(t, s) {
+      if (s === "c") { // Cloudburst: storm cloud with lightning
+        return `<svg viewBox="0 0 64 64"><defs><radialGradient id="gc" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#6b7c93"/><stop offset="1" stop-color="#1d2b3f"/></radialGradient></defs>
+          <rect x="3" y="3" width="58" height="58" rx="14" fill="url(#gc)" stroke="#ffd36b" stroke-width="3"/>
+          <path d="M19 36 a8 8 0 0 1 0-16 a11 11 0 0 1 20-3 a9 9 0 0 1 3 19Z" fill="#dfe7f0"/>
+          <path d="M33 34 l-6 10 h6 l-4 10 l11-14 h-6 l4-6Z" fill="#ffd36b"/>
+          <g stroke="#7fd0f0" stroke-width="2.4" stroke-linecap="round"><path d="M20 42 l-2 6M24 46 l-2 6M44 42 l-2 6"/></g></svg>`;
+      }
+      const [a, b] = BG[t];
+      let over = "";
+      if (s === "h") over = '<g stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".95"><path d="M6 32h52"/><path d="M12 26l-6 6 6 6M52 26l6 6-6 6" fill="none"/></g>';
+      if (s === "v") over = '<g stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".95"><path d="M32 6v52"/><path d="M26 12l6-6 6 6M26 52l6 6 6-6" fill="none"/></g>';
+      if (s === "b") over = '<rect x="5" y="5" width="54" height="54" rx="12" fill="none" stroke="#ffd36b" stroke-width="4" stroke-dasharray="7 4"/>';
+      return `<svg viewBox="0 0 64 64"><defs><linearGradient id="g${t}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>
+        <rect x="3" y="3" width="58" height="58" rx="14" fill="url(#g${t})"/><rect x="7" y="6" width="50" height="16" rx="8" fill="#fff" opacity=".18"/>
+        ${GLYPH[t]}${over}</svg>`;
+    }
+    const iconSVG = (t) => tileSVG(t, null).replace("<svg", '<svg class="ic"');
+    const paveSVG = '<svg class="ic" viewBox="0 0 64 64"><rect x="3" y="3" width="58" height="58" rx="12" fill="#a9b1ba" stroke="#6f7883" stroke-width="3"/><path d="M14 24h36M14 40h36M30 24v16M22 8v16M42 40v16" stroke="#6f7883" stroke-width="3"/></svg>';
+
+    /* ---------- Levels ---------- */
+    // goals: [type, count] for tiles; "pave" = clear all pavement; ["score", n]
+    const LEVELS = [
+      { en: "First rain", ko: "첫 비", types: 5, moves: 20, goals: [[0, 25]], stars: [3000, 15000, 22000],
+        fact: ["Precipitation is the input of every water balance: P = Q + ET + ΔS.", "강수는 모든 물수지의 입력항임: P = Q + ET + ΔS."] },
+      { en: "Snowmelt", ko: "융설", types: 5, moves: 20, goals: [[1, 25], [0, 25]], stars: [4000, 16000, 23000],
+        fact: ["A snowpack stores winter precipitation and releases it as spring runoff. Degree-day models estimate melt from air temperature.", "적설은 겨울 강수를 저장했다가 봄철 유출로 내보냄. 도일(degree-day)법은 기온으로 융설량을 추정함."] },
+      { en: "Evapotranspiration", ko: "증발산", types: 6, moves: 24, goals: [[3, 22], [4, 22]], stars: [4000, 14000, 19000],
+        fact: ["Evapotranspiration is evaporation from surfaces plus transpiration through plants. FAO-56 uses the Penman–Monteith equation for reference ET.", "증발산은 지표면 증발과 식물 증산의 합임. FAO-56은 기준증발산량 산정에 Penman–Monteith 식을 씀."] },
+      { en: "Urban catchment", ko: "도시 유역", types: 5, moves: 18, goals: ["pave"], stars: [4000, 15000, 21000],
+        pave: ["........", "........", "..1111..", "..1111..", "..1111..", "..1111..", "........", "........"],
+        fact: ["Impervious surfaces cut infiltration, so more rain becomes direct runoff and the flood peak arrives sooner and higher.", "불투수면은 침투를 줄여 직접유출을 늘리고, 홍수 첨두를 더 빠르고 크게 만듦."] },
+      { en: "Fill the reservoir", ko: "저수지 채우기", types: 5, moves: 18, goals: [["score", 20000]], stars: [20000, 24000, 28000],
+        fact: ["A reservoir stores high flows and releases them in dry periods. The Rippl mass curve is the classic way to size that storage.", "저수지는 풍수기 유량을 저장해 갈수기에 방류함. 필요 저수용량은 고전적으로 Rippl 누가곡선법으로 산정함."] },
+      { en: "Recharge", ko: "지하수 함양", types: 6, moves: 30, goals: ["pave", [5, 16]], stars: [6000, 22000, 28000],
+        pave: ["........", ".1....1.", "..2222..", "..2..2..", "..2..2..", "..2222..", ".1....1.", "........"],
+        fact: ["Recharge refills aquifers, and groundwater returns to streams as baseflow, which keeps rivers running between storms.", "함양된 지하수는 기저유출로 하천에 돌아와 무강우기에도 하천 유량을 유지함."] },
+      { en: "Flood control", ko: "홍수 저감", types: 6, moves: 30, goals: ["pave", [2, 20]], stars: [8000, 21000, 27000],
+        pave: ["........", ".1....1.", "..1111..", "..1221..", "..1221..", "..1111..", ".1....1.", "........"],
+        fact: ["Storage lowers and delays the flood peak. Level-pool routing tracks this with the storage–outflow relation of a reservoir.", "저류는 홍수 첨두를 낮추고 늦춤. 저수지 홍수추적(level-pool routing)은 저류량–유출량 관계로 이를 계산함."] },
+      { en: "Whole watershed", ko: "유역 전체", types: 6, moves: 28, goals: [[0, 30], [1, 25], [5, 25], ["score", 20000]], stars: [20000, 25000, 30000],
+        fact: ["A watershed integrates every process of the hydrologic cycle; the hydrograph at its outlet is their combined response.", "유역은 수문순환(물순환)의 모든 과정을 통합함. 유역 출구의 수문곡선은 그 결과가 합쳐진 응답임."] }
+    ];
+
+    const store = {
+      get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+      set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+    };
+    const progress = store.get("wcm-progress", {}); // { "0": {stars, best} }
+
+    /* ---------- Engine (pure board logic) ---------- */
+    let uid = 1;
+    const E = {
+      rnd: (n) => Math.floor(Math.random() * n),
+      make(level) {
+        const g = [];
+        for (let r = 0; r < N; r++) {
+          g.push([]);
+          for (let c = 0; c < N; c++) {
+            let t;
+            do { t = E.rnd(level.types); } while (
+              (c >= 2 && g[r][c - 1].t === t && g[r][c - 2].t === t) ||
+              (r >= 2 && g[r - 1][c].t === t && g[r - 2][c].t === t));
+            g[r].push({ id: uid++, t, s: null });
+          }
+        }
+        const pave = [];
+        for (let r = 0; r < N; r++) pave.push(Array.from({ length: N }, (_, c) => level.pave ? +(level.pave[r][c].replace(".", "0")) : 0));
+        const st = { g, pave, types: level.types };
+        if (!E.findMove(st)) return E.make(level);
+        return st;
+      },
+      runs(g) {
+        const out = [];
+        const same = (a, b) => a && b && a.s !== "c" && b.s !== "c" && a.t === b.t;
+        for (let r = 0; r < N; r++) for (let c = 0; c < N;) {
+          let e = c + 1; while (e < N && same(g[r][c], g[r][e])) e++;
+          if (e - c >= 3) out.push({ d: "h", cells: Array.from({ length: e - c }, (_, i) => [r, c + i]) });
+          c = e;
+        }
+        for (let c = 0; c < N; c++) for (let r = 0; r < N;) {
+          let e = r + 1; while (e < N && same(g[r][c], g[e][c])) e++;
+          if (e - r >= 3) out.push({ d: "v", cells: Array.from({ length: e - r }, (_, i) => [r + i, c]) });
+          r = e;
+        }
+        return out;
+      },
+      groups(g) {
+        const runs = E.runs(g), parent = runs.map((_, i) => i);
+        const find = (i) => (parent[i] === i ? i : (parent[i] = find(parent[i])));
+        const owner = {};
+        runs.forEach((run, i) => run.cells.forEach(([r, c]) => {
+          const k = r * N + c;
+          if (k in owner) parent[find(i)] = find(owner[k]); else owner[k] = i;
+        }));
+        const m = {};
+        runs.forEach((run, i) => (m[find(i)] = m[find(i)] || []).push(run));
+        return Object.values(m);
+      },
+      // effect cells of a special tile at (r,c)
+      effect(st, r, c, tile, targetT) {
+        const out = [];
+        if (tile.s === "h") for (let i = 0; i < N; i++) out.push([r, i]);
+        if (tile.s === "v") for (let i = 0; i < N; i++) out.push([i, c]);
+        if (tile.s === "b") for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+          const rr = r + dr, cc = c + dc; if (rr >= 0 && rr < N && cc >= 0 && cc < N) out.push([rr, cc]);
+        }
+        if (tile.s === "c") {
+          let t = targetT;
+          if (t == null || t < 0) { // set off by a chain: take the most common tile on the board
+            const cnt = Array(st.types).fill(0);
+            st.g.forEach((row) => row.forEach((x) => { if (x && x.s !== "c") cnt[x.t]++; }));
+            t = cnt.indexOf(Math.max(...cnt));
+          }
+          st.g.forEach((row, rr) => row.forEach((x, cc) => { if (x && x.s !== "c" && x.t === t) out.push([rr, cc]); }));
+          out.push([r, c]);
+        }
+        return out;
+      },
+      swap(st, a, b) { const t = st.g[a[0]][a[1]]; st.g[a[0]][a[1]] = st.g[b[0]][b[1]]; st.g[b[0]][b[1]] = t; },
+      // Is swapping a and b a legal move? (does not change the board)
+      legal(st, a, b) {
+        const A = st.g[a[0]][a[1]], B = st.g[b[0]][b[1]];
+        if (A.s === "c" || B.s === "c") return true;
+        if (A.s && B.s) return true;
+        E.swap(st, a, b);
+        const ok = E.runs(st.g).length > 0;
+        E.swap(st, a, b);
+        return ok;
+      },
+      findMove(st) {
+        for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+          if (c + 1 < N && E.legal(st, [r, c], [r, c + 1])) return [[r, c], [r, c + 1]];
+          if (r + 1 < N && E.legal(st, [r, c], [r + 1, c])) return [[r, c], [r + 1, c]];
+        }
+        return null;
+      },
+      /* Play a move. Returns the list of phases (clear → fall) for the screen to animate. */
+      play(st, a, b) {
+        E.swap(st, a, b);
+        const A = st.g[b[0]][b[1]], B = st.g[a[0]][a[1]]; // A moved to b, B moved to a
+        const phases = [];
+        let forced = [], targets = {};
+        if (A.s === "c" || B.s === "c") {
+          if (A.s === "c" && B.s === "c") { for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) forced.push([r, c]); }
+          else {
+            const [cbPos, other] = A.s === "c" ? [b, B] : [a, A];
+            targets[cbPos[0] * N + cbPos[1]] = other.t;
+            forced.push(cbPos);
+            if (other.s) forced.push(A.s === "c" ? a : b);
+          }
+        } else if (A.s && B.s) {
+          forced.push(a, b);
+        }
+        for (let step = 0; step < 60; step++) {
+          const groups = E.groups(st.g);
+          if (!groups.length && !forced.length) break;
+          const clear = new Map(), created = [];
+          const add = ([r, c]) => { if (st.g[r][c]) clear.set(r * N + c, [r, c]); };
+          forced.forEach(add); forced = [];
+          for (const runs of groups) {
+            const cells = new Map();
+            runs.forEach((run) => run.cells.forEach(([r, c]) => cells.set(r * N + c, [r, c])));
+            const maxLen = Math.max(...runs.map((x) => x.cells.length));
+            const hv = runs.some((x) => x.d === "h") && runs.some((x) => x.d === "v");
+            let sp = null;
+            if (maxLen >= 5) sp = "c"; else if (hv) sp = "b"; else if (maxLen === 4) sp = runs[0].d;
+            cells.forEach(add);
+            if (!sp) continue;
+            // where the new special tile appears: the swapped tile, the L/T corner, or the middle
+            let pos = null;
+            const free = (p) => p && cells.has(p[0] * N + p[1]) && !st.g[p[0]][p[1]].s;
+            if (step === 0) pos = [b, a].find(free);
+            if (!pos && hv) {
+              const cnt = {};
+              runs.forEach((run) => run.cells.forEach(([r, c]) => { const k = r * N + c; cnt[k] = (cnt[k] || 0) + 1; }));
+              const k = Object.keys(cnt).find((k) => cnt[k] > 1);
+              if (k != null) pos = [Math.floor(k / N), k % N];
+              if (pos && !free(pos)) pos = null;
+            }
+            if (!pos) { const longest = runs.reduce((p, x) => (x.cells.length > p.cells.length ? x : p)); pos = longest.cells[longest.cells.length >> 1]; if (!free(pos)) pos = [...cells.values()].find(free); }
+            if (pos) created.push({ pos, s: sp, t: st.g[pos[0]][pos[1]].t });
+          }
+          // set off special tiles caught in the clear (and the ones they hit)
+          const done = new Set(), queue = [...clear.keys()], fx = [];
+          while (queue.length) {
+            const k = queue.shift(); if (done.has(k)) continue; done.add(k);
+            const r = Math.floor(k / N), c = k % N, x = st.g[r][c];
+            if (!x || !x.s) continue;
+            if (created.some((cr) => cr.pos[0] === r && cr.pos[1] === c)) continue;
+            fx.push({ r, c, s: x.s });
+            E.effect(st, r, c, x, targets[k]).forEach(([rr, cc]) => {
+              const kk = rr * N + cc; if (!clear.has(kk) && st.g[rr][cc]) { clear.set(kk, [rr, cc]); queue.push(kk); }
+            });
+          }
+          const createdKeys = new Set(created.map((cr) => cr.pos[0] * N + cr.pos[1]));
+          const cleared = [], paveHits = [], upgraded = [];
+          clear.forEach(([r, c], k) => {
+            const x = st.g[r][c];
+            if (st.pave[r][c] > 0) { st.pave[r][c]--; paveHits.push([r, c, st.pave[r][c]]); }
+            if (createdKeys.has(k)) return;
+            cleared.push({ id: x.id, r, c, t: x.t, s: x.s });
+            st.g[r][c] = null;
+          });
+          created.forEach(({ pos: [r, c], s, t }) => {
+            const x = st.g[r][c]; x.s = s; if (s === "c") x.t = -1; upgraded.push({ id: x.id, s, t: x.t });
+          });
+          // gravity + refill
+          const moved = [], spawned = [];
+          for (let c = 0; c < N; c++) {
+            let w = N - 1;
+            for (let r = N - 1; r >= 0; r--) if (st.g[r][c]) {
+              if (w !== r) { st.g[w][c] = st.g[r][c]; st.g[r][c] = null; moved.push({ id: st.g[w][c].id, r: w, c }); }
+              w--;
+            }
+            for (let r = w, k = 1; r >= 0; r--, k++) {
+              const x = { id: uid++, t: E.rnd(st.types), s: null };
+              st.g[r][c] = x; spawned.push({ id: x.id, t: x.t, r, c, from: -k });
+            }
+          }
+          phases.push({ combo: step + 1, cleared, upgraded, paveHits, fx, moved, spawned });
+        }
+        return phases;
+      },
+      shuffle(st) {
+        const tiles = st.g.flat();
+        for (let tries = 0; tries < 200; tries++) {
+          for (let i = tiles.length - 1; i > 0; i--) { const j = E.rnd(i + 1); [tiles[i], tiles[j]] = [tiles[j], tiles[i]]; }
+          for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) st.g[r][c] = tiles[r * N + c];
+          if (!E.runs(st.g).length && E.findMove(st)) return true;
+        }
+        // fall back to a fresh set of plain tiles
+        for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) { st.g[r][c].t = E.rnd(st.types); st.g[r][c].s = null; }
+        return E.runs(st.g).length === 0 && !!E.findMove(st) || E.shuffle(st);
+      }
+    };
+    window.__wcm = { E, LEVELS }; // for testing (finish is added below)
+
+    /* ---------- Sound (Web Audio, no files) ---------- */
+    const sfxBox = document.getElementById("opt-sfx");
+    sfxBox.checked = store.get("wcm-sfx", true);
+    sfxBox.addEventListener("change", () => store.set("wcm-sfx", sfxBox.checked));
+    let ac = null;
+    function tone(freq, dur, type, vol, when) {
+      if (!sfxBox.checked) return;
+      try {
+        ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+        if (ac.state === "suspended") ac.resume();
+        const t0 = ac.currentTime + (when || 0), o = ac.createOscillator(), g = ac.createGain();
+        o.type = type || "sine"; o.frequency.setValueAtTime(freq, t0);
+        o.frequency.exponentialRampToValueAtTime(freq * 1.5, t0 + dur);
+        g.gain.setValueAtTime(vol || .12, t0); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
+        o.connect(g); g.connect(ac.destination); o.start(t0); o.stop(t0 + dur + .02);
+      } catch (e) {}
+    }
+    const SND = {
+      drip: (combo) => tone(520 * Math.pow(1.12, Math.min(combo - 1, 8)), .16, "sine", .14),
+      swap: () => tone(300, .08, "triangle", .06),
+      bad: () => { tone(220, .12, "square", .04); tone(180, .14, "square", .04, .1); },
+      special: () => { tone(160, .35, "sawtooth", .05); tone(900, .25, "sine", .06, .05); },
+      win: () => [523, 659, 784, 1046].forEach((f, i) => tone(f, .22, "triangle", .1, i * .12)),
+      lose: () => [392, 330, 262].forEach((f, i) => tone(f, .25, "triangle", .08, i * .16))
+    };
+
+    /* ---------- Screen ---------- */
+    const board = document.getElementById("board"), fxL = document.getElementById("fx");
+    const overlay = document.getElementById("overlay"), ov = document.getElementById("ov");
+    const $ = (id) => document.getElementById(id);
+    const els = new Map(); // id -> element
+    const bgCells = [];
+    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+      const d = document.createElement("div");
+      d.className = "bg-cell" + ((r + c) % 2 ? " alt" : "");
+      d.style.left = c * 12.5 + "%"; d.style.top = r * 12.5 + "%";
+      board.insertBefore(d, fxL); bgCells.push(d);
+    }
+    const legend = $("legend");
+    legend.innerHTML = TILE.map((x, i) => `<span>${iconSVG(i)} ${T(x.en, x.ko)}</span>`).join("") +
+      `<span>${tileSVG(0, "h").replace("<svg", "<svg")} ${T("4 in a row: stream (clears a line)", "4개: 하천(한 줄 제거)")}</span>` +
+      `<span>${tileSVG(3, "b")} ${T("L/T shape: thunderstorm (3×3)", "L/T자: 뇌우(3×3 제거)")}</span>` +
+      `<span>${tileSVG(0, "c")} ${T("5 in a row: cloudburst (all of one kind)", "5개: 집중호우(같은 종류 모두)")}</span>` +
+      `<span>${paveSVG} ${T("Pavement: match on it to let water in", "포장면: 위에서 맞추면 침투")}</span>`;
+
+    const wait = (ms) => new Promise((res) => setTimeout(res, ms));
+    let st = null, lv = 0, L = null, moves = 0, score = 0, got = [], busy = true, sel = null, hintTimer = 0, ended = false;
+
+    function place(el, r, c) { el.style.setProperty("--x", c); el.style.setProperty("--y", r); }
+    function newTileEl(x, r, c) {
+      const el = document.createElement("div");
+      el.className = "tile" + (x.s ? " s-" + x.s : "");
+      el.innerHTML = tileSVG(x.t, x.s);
+      place(el, r, c);
+      board.insertBefore(el, fxL);
+      els.set(x.id, el);
+      return el;
+    }
+    function drawPave() {
+      for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+        const p = st.pave[r][c], d = bgCells[r * N + c];
+        d.classList.toggle("pave", p === 1); d.classList.toggle("pave2", p >= 2);
+      }
+    }
+    function drawAll() {
+      els.forEach((el) => el.remove()); els.clear();
+      for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) newTileEl(st.g[r][c], r, c);
+      drawPave();
+    }
+
+    const paveLeft = () => st.pave.flat().reduce((a, b) => a + b, 0);
+    let paveTotal = 0;
+    function goalState() {
+      return L.goals.map((g) => {
+        if (g === "pave") { const left = paveLeft(); return { ic: paveSVG, left, frac: paveTotal ? 1 - left / paveTotal : 1 }; }
+        if (g[0] === "score") return { ic: "⭐", left: Math.max(0, g[1] - score), frac: Math.min(1, score / g[1]), score: true };
+        return { ic: iconSVG(g[0]), left: Math.max(0, g[1] - got[g[0]]), frac: Math.min(1, got[g[0]] / g[1]) };
+      });
+    }
+    const fmt = (n) => Number(n).toLocaleString("en");
+    function goalChips(gs) {
+      return gs.map((g) => `<span class="goal${g.left === 0 ? " done" : ""}">${g.score ? `<span style="font-size:1.1rem;padding-left:4px">⭐</span>` : g.ic}<span class="n">${fmt(g.left)}</span></span>`).join("");
+    }
+    function hud() {
+      $("lv-name").textContent = `${lv + 1}. ${T(L.en, L.ko)}`;
+      $("moves").textContent = moves;
+      $("score").textContent = fmt(score);
+      const gs = goalState();
+      $("goals").innerHTML = goalChips(gs);
+      const frac = gs.reduce((a, g) => a + g.frac, 0) / gs.length;
+      $("res-water").style.width = (frac * 100).toFixed(1) + "%";
+      $("res-lab").textContent = T(`Reservoir ${Math.round(frac * 100)}%`, `저수율 ${Math.round(frac * 100)}%`);
+      return gs;
+    }
+
+    function fxAt(cls, r, c, w, h, extra) {
+      const i = document.createElement("i");
+      i.className = cls;
+      i.style.left = (c + .5) * 12.5 - w / 2 + "%"; i.style.top = (r + .5) * 12.5 - h / 2 + "%";
+      i.style.width = w + "%"; i.style.height = h + "%";
+      if (extra) Object.assign(i.style, extra);
+      fxL.appendChild(i);
+      setTimeout(() => i.remove(), 900);
+      return i;
+    }
+    function plus(r, c, n) {
+      const i = document.createElement("i");
+      i.className = "plus"; i.textContent = "+" + n;
+      i.style.left = (c + .5) * 12.5 + "%"; i.style.top = (r + .5) * 12.5 + "%";
+      i.style.fontSize = "clamp(.8rem, 3.2vw, 1.05rem)";
+      fxL.appendChild(i); setTimeout(() => i.remove(), 900);
+    }
+    function comboText(n) {
+      const words = [null, null, T("Runoff!", "유출!"), T("Flash flood!", "돌발홍수!"), T("Peak flow!", "첨두유량!"), T("100-year flood!", "100년 빈도 홍수!")];
+      const d = document.createElement("div");
+      d.className = "combo"; d.textContent = words[Math.min(n, 5)];
+      board.appendChild(d); setTimeout(() => d.remove(), 1000);
+    }
+
+    async function animatePhases(phases) {
+      for (const ph of phases) {
+        const pts = 60 * ph.combo;
+        ph.fx.forEach(({ r, c, s }) => {
+          if (s === "h") fxAt("beam", r, 3.5 - (3.5 - 0), 100, 9, { left: "0%" });
+          else if (s === "v") fxAt("beam v", r, c, 9, 100, { top: "0%" });
+          else fxAt("burst", r, c, 37.5, 37.5);
+        });
+        if (ph.fx.length) SND.special();
+        SND.drip(ph.combo);
+        if (ph.combo >= 2) comboText(ph.combo);
+        let sr = 0, sc = 0;
+        ph.cleared.forEach((x) => {
+          const el = els.get(x.id); if (el) el.classList.add("pop");
+          if (x.t >= 0) got[x.t]++;
+          score += pts + (x.s ? 200 : 0);
+          sr += x.r; sc += x.c;
+        });
+        ph.upgraded.forEach((u) => {
+          const el = els.get(u.id); if (!el) return;
+          el.className = "tile new-sp s-" + u.s; el.innerHTML = tileSVG(u.t, u.s);
+          score += 100;
+        });
+        if (ph.cleared.length) plus(sr / ph.cleared.length, sc / ph.cleared.length, fmt(ph.cleared.length * pts));
+        drawPave();
+        hud();
+        await wait(230);
+        ph.cleared.forEach((x) => { const el = els.get(x.id); if (el) { el.remove(); els.delete(x.id); } });
+        ph.moved.forEach((m) => { const el = els.get(m.id); el.classList.add("fall"); place(el, m.r, m.c); });
+        ph.spawned.forEach((x) => { const el = newTileEl(x, x.from, x.c); el.classList.add("fall", "nofx"); });
+        board.offsetWidth; // start spawned tiles above the board, then drop them in
+        ph.spawned.forEach((x) => { const el = els.get(x.id); el.classList.remove("nofx"); place(el, x.r, x.c); });
+        await wait(330);
+        els.forEach((el) => el.classList.remove("fall", "new-sp"));
+      }
+    }
+
+    function clearHint() { clearTimeout(hintTimer); els.forEach((el) => el.classList.remove("hint")); }
+    function armHint() {
+      clearHint();
+      hintTimer = setTimeout(() => {
+        if (busy || ended) return;
+        const m = E.findMove(st); if (!m) return;
+        m.forEach(([r, c]) => els.get(st.g[r][c].id).classList.add("hint"));
+      }, 6000);
+    }
+
+    async function trySwap(a, b) {
+      if (busy || ended) return;
+      busy = true; clearHint(); setSel(null);
+      const ea = els.get(st.g[a[0]][a[1]].id), eb = els.get(st.g[b[0]][b[1]].id);
+      place(ea, b[0], b[1]); place(eb, a[0], a[1]); SND.swap();
+      await wait(200);
+      if (!E.legal(st, a, b)) {
+        SND.bad();
+        place(ea, a[0], a[1]); place(eb, b[0], b[1]);
+        await wait(200); busy = false; armHint(); return;
+      }
+      moves--;
+      const phases = E.play(st, a, b);
+      await animatePhases(phases);
+      if (!E.findMove(st)) {
+        E.shuffle(st);
+        const d = document.createElement("div"); d.className = "combo"; d.textContent = T("No moves: reshuffle", "둘 곳이 없어 다시 섞음");
+        board.appendChild(d); setTimeout(() => d.remove(), 1000);
+        await wait(500); drawAll();
+      }
+      const gs = hud();
+      if (gs.every((g) => g.left === 0)) return finish(true);
+      if (moves <= 0) return finish(false);
+      busy = false; armHint();
+    }
+
+    function setSel(p) {
+      if (sel) { const x = st.g[sel[0]][sel[1]]; const el = x && els.get(x.id); if (el) el.classList.remove("sel"); }
+      sel = p;
+      if (sel) els.get(st.g[sel[0]][sel[1]].id).classList.add("sel");
+    }
+
+    /* ---------- Input: swipe or tap-tap (mouse, touch, pen) ---------- */
+    let drag = null;
+    function cellAt(e) {
+      const rc = board.getBoundingClientRect(), s = rc.width / N;
+      const c = Math.floor((e.clientX - rc.left) / s), r = Math.floor((e.clientY - rc.top) / s);
+      return r >= 0 && r < N && c >= 0 && c < N ? [r, c] : null;
+    }
+    board.addEventListener("pointerdown", (e) => {
+      if (busy || ended) return;
+      const p = cellAt(e); if (!p) return;
+      e.preventDefault();
+      drag = { p, x: e.clientX, y: e.clientY, id: e.pointerId };
+      try { board.setPointerCapture(e.pointerId); } catch (er) {}
+    });
+    board.addEventListener("pointermove", (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y, s = board.getBoundingClientRect().width / N;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < s * .35) return;
+      const [r, c] = drag.p;
+      const q = Math.abs(dx) > Math.abs(dy) ? [r, c + Math.sign(dx)] : [r + Math.sign(dy), c];
+      drag = null;
+      if (q[0] >= 0 && q[0] < N && q[1] >= 0 && q[1] < N) trySwap([r, c], q);
+    });
+    const endDrag = (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const p = drag.p; drag = null;
+      if (e.type === "pointercancel") return;
+      if (sel && Math.abs(sel[0] - p[0]) + Math.abs(sel[1] - p[1]) === 1) trySwap(sel, p);
+      else if (sel && sel[0] === p[0] && sel[1] === p[1]) setSel(null);
+      else setSel(p);
+    };
+    board.addEventListener("pointerup", endDrag);
+    board.addEventListener("pointercancel", endDrag);
+
+    /* ---------- Screens ---------- */
+    function starsHTML(n) { return [0, 1, 2].map((i) => `<span class="${i < n ? "" : "off"}">⭐</span>`).join(""); }
+    function showLevels() {
+      ended = true; busy = true; clearHint(); document.body.classList.remove("playing");
+      const unlocked = (i) => i === 0 || (progress[i - 1] && progress[i - 1].stars > 0);
+      ov.innerHTML = `<h2>${T("Choose a level", "단계 선택")}</h2>
+        <p>${T("Clear a level to open the next one.", "단계를 깨면 다음 단계가 열립니다.")}</p>
+        <div class="levels">${LEVELS.map((l, i) => `<button class="lvbtn" data-lv="${i}" ${unlocked(i) ? "" : "disabled"}>
+          <span class="no">${unlocked(i) ? i + 1 : "🔒"}</span><span class="nm">${T(l.en, l.ko)}</span>
+          <span class="st">${progress[i] ? "⭐".repeat(progress[i].stars) : "&nbsp;"}</span></button>`).join("")}</div>`;
+      overlay.hidden = false;
+      ov.querySelectorAll(".lvbtn:not([disabled])").forEach((b) => b.addEventListener("click", () => intro(+b.dataset.lv)));
+    }
+    function intro(i) {
+      lv = i; L = LEVELS[i];
+      st = E.make(L); moves = L.moves; score = 0; got = Array(6).fill(0); ended = true; busy = true;
+      paveTotal = paveLeft();
+      drawAll(); const gs = hud();
+      ov.innerHTML = `<h2>${i + 1}. ${T(L.en, L.ko)}</h2>
+        <p>${T(`Reach these goals in ${L.moves} moves`, `${L.moves}번 이동 안에 목표 달성`)}</p>
+        <div class="ov-goals">${goalChips(gs)}</div>
+        ${L.goals.includes("pave") ? `<p style="font-size:.88rem">${T("Make matches on the grey pavement to break it up (dark slabs need two).", "회색 포장면 위에서 맞추면 포장이 걷혀 물이 스며듦(진한 칸은 두 번).")}</p>` : ""}
+        <div class="ov-btns"><button class="btn btn-primary" id="go">▶ ${T("Start", "시작")}</button>
+        <button class="btn ghost" id="to-lv">${T("Levels", "단계 선택")}</button></div>`;
+      overlay.hidden = false;
+      $("go").addEventListener("click", () => { overlay.hidden = true; ended = false; busy = false; sel = null; document.body.classList.add("playing"); armHint();
+        if (window.innerWidth < 760) document.querySelector(".hud").scrollIntoView({ behavior: "smooth", block: "start" }); });
+      $("to-lv").addEventListener("click", showLevels);
+    }
+    async function finish(win) {
+      ended = true; busy = true; clearHint(); document.body.classList.remove("playing");
+      let bonus = 0;
+      if (win) { bonus = moves * 250; score += bonus; hud(); SND.win(); } else SND.lose();
+      const stars = win ? 1 + (score >= L.stars[1]) + (score >= L.stars[2]) : 0;
+      const prev = progress[lv] || { stars: 0, best: 0 };
+      progress[lv] = { stars: Math.max(prev.stars, stars), best: Math.max(prev.best, score) };
+      if (progress[lv].stars === 0) delete progress[lv];
+      store.set("wcm-progress", progress);
+      await wait(win ? 500 : 300);
+      const next = win && lv + 1 < LEVELS.length;
+      ov.innerHTML = `<h2>${win ? T("Reservoir full!", "저수지 가득!") : T("Out of moves", "이동 횟수 소진")}</h2>
+        <div class="stars">${starsHTML(stars)}</div>
+        <div class="big">${fmt(score)}</div>
+        <p style="font-size:.88rem">${win ? T(`Bonus for ${moves} moves left: +${fmt(bonus)}`, `남은 이동 ${moves}회 보너스 +${fmt(bonus)}`) : T("Goals left:", "남은 목표:")}</p>
+        ${win ? "" : `<div class="ov-goals">${goalChips(goalState())}</div>`}
+        <p style="font-size:.85rem">${T("Best", "최고")} ${fmt((progress[lv] || prev).best || score)}</p>
+        <div class="fact"><b>💡 ${T("Hydrology note", "수문 노트")}</b><br>${T(L.fact[0], L.fact[1])}</div>
+        <div class="ov-btns">
+          ${next ? `<button class="btn btn-primary" id="nx">${T("Next level", "다음 단계")} ▶</button>` : ""}
+          <button class="btn ${next ? "ghost" : "btn-primary"}" id="rt">${T("Retry", "다시")}</button>
+          <button class="btn ghost" id="lvs">${T("Levels", "단계 선택")}</button></div>`;
+      overlay.hidden = false;
+      if (next) $("nx").addEventListener("click", () => intro(lv + 1));
+      $("rt").addEventListener("click", () => intro(lv));
+      $("lvs").addEventListener("click", showLevels);
+    }
+
+    window.__wcm.finish = finish;
+    $("btn-levels").addEventListener("click", showLevels);
+    $("btn-retry").addEventListener("click", () => intro(lv));
+
+    // Start on the first level that still has no stars
+    let first = LEVELS.findIndex((_, i) => !progress[i]);
+    if (first < 0) first = LEVELS.length - 1;
+    intro(first);
+  })();
+  </script>
+</body>
+</html>

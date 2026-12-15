@@ -10,6 +10,10 @@
   <link rel="stylesheet" href="assets/css/style.css?v=202612121600">
   <style>
     .game-wrap { max-width: 980px; margin: 0 auto; }
+    .game-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .game-tabs a { padding: 7px 16px; border-radius: 99px; border: 1px solid var(--line); background: #fff; color: var(--ink);
+      font-weight: 600; font-size: .92rem; text-decoration: none; }
+    .game-tabs a.on { background: var(--navy); border-color: var(--navy); color: #fff; }
     .game-area { scroll-margin-top: 76px; }
     .hud { display: flex; align-items: center; gap: 16px; margin-bottom: 10px; flex-wrap: wrap; }
     .hud .score { font-size: 1.5rem; font-weight: 800; color: var(--navy); min-width: 100px; }
@@ -222,6 +226,10 @@
 
     <section class="game-section">
       <div class="container game-wrap">
+        <nav class="game-tabs" aria-label="Games">
+          <a href="play.html" class="on">🌧️ Make It Rain</a>
+          <a href="play-match.html" data-ko="🌦️ 물순환 매치">🌦️ Water Cycle Match</a>
+        </nav>
         <h2 class="game-title" style="margin-bottom:.2em">Make It Rain 🌧️</h2>
         <p data-ko="합이 정확히 &lt;b&gt;10&lt;/b&gt;이 되도록 물방울을 상자로 묶어 터뜨리세요. 2분 동안 몇 개나 터뜨릴 수 있을까요?" class="lead game-lead" style="margin-bottom:18px">Box in raindrops that add up to exactly <b>10</b> and burst them. How many can you clear in 2 minutes?</p>
 
