@@ -1,5 +1,63 @@
 [
   {
+    "id": "2026-12-17",
+    "date": "2026-12-17",
+    "theme": "Hydrology",
+    "title": "Super-Clausius–Clapeyron scaling of extreme precipitation explained by shift from stratiform to convective rain type",
+    "authors": "Da Silva, N. A., Haerter, J. O.",
+    "journal": "Nature Geoscience",
+    "volume": "18",
+    "pages": "382-388",
+    "year": 2025,
+    "doi": "10.1038/s41561-025-01686-4",
+    "license": "CC BY 4.0",
+    "figure": {
+      "src": "assets/img/study/2026-12-17.webp",
+      "caption": "Top: the 99th percentile of 10-minute rainfall versus surface dew point temperature for convective (blue), stratiform (red) and all rain (black), for all data (a) and for rain inside mesoscale convective systems (b); dashed lines mark the 1× and 2× Clausius–Clapeyron (CC) rates. Bottom: how often each rain type occurs at each dew point, with the convective fraction (grey shading) rising steeply with temperature, which makes the total curve steeper than either type alone.",
+      "captionKo": "위: 10분 강우량의 99백분위수를 지표 이슬점온도에 대해 대류성(파랑), 층운형(빨강), 전체 강우(검정)로 나누어 그린 것으로, (a)는 전체 자료, (b)는 중규모 대류계(MCS) 내부 강우입니다. 점선은 클라우지우스–클라페이롱(CC) 비율의 1배와 2배를 나타냅니다. 아래: 이슬점온도별 각 강우 유형의 발생 빈도와, 온도에 따라 가파르게 증가하는 대류성 비율(회색 음영)을 보여 주며, 이 때문에 전체 곡선이 각 유형 단독보다 더 가파르게 됩니다.",
+      "credit": "Figure 2 from Da Silva et al. (2025), Nature Geoscience, CC BY 4.0."
+    },
+    "tldr": "Short, intense downpours seem to grow faster with warming than the thermodynamic ~7% per degree, but lightning data show this is because warmer air brings more thunderstorm rain — each rain type on its own only follows the ~7% rate.",
+    "background": "Warmer air can hold about 7% more water vapour per degree (the Clausius–Clapeyron, or CC, rate), so heavy rain is expected to intensify at roughly that rate. Many station studies, however, found short-duration extremes rising up to twice as fast ('super-CC'). Two explanations compete: thunderstorms might be physically invigorated by warmth, or the super-CC curve might be a statistical artefact of the rain mix shifting from weak stratiform rain at cool temperatures to intense convective rain at warm temperatures. Earlier studies separated the two rain types only at coarse scales of hours and tens of kilometres, which could not settle the question.",
+    "approach": "The authors used 10-minute rainfall and dew point records from 514 German Weather Service stations for 2005–2020 (7,405 station-years) and paired them with the EUCLID cloud-to-ground lightning dataset at 10-minute resolution. Rain was called convective if lightning struck within 5 km of the station in the same 10 minutes, and stratiform if no lightning occurred within up to 300 km in a 3-hour window; the rest was left unclassified. Each 10-minute rain record was linked to the highest dew point in the preceding 3 hours, and the 99th percentile of rain intensity was traced across dew point bins. They then varied the detection radius, isolated rain inside mesoscale convective systems (MCSs) tracked with RADOLAN radar data, built intensity–duration–frequency (IDF) curves for storms preceded by dew points of 10–15 °C versus 15–20 °C, and tested a simple statistical model in which both rain types follow CC.",
+    "findings": [
+      "With the strict 5 km / 10 min definition, extreme convective rain and extreme stratiform rain each rise with dew point at about the CC rate; convective extremes are about eight times more intense than stratiform ones.",
+      "The share of convective rain grows roughly exponentially, by about 41% per °C between 7 °C and 22 °C, and this shift alone produces the near-2×CC scaling of total extreme rainfall.",
+      "Loosening the lightning radius steepens the apparent scaling from about 0.9×CC at 5 km to about 1.5×CC at 300 km, and beyond 20 km it can no longer be called CC — which explains the super-CC rates of earlier, coarser studies.",
+      "Rain within MCSs as a whole still shows super-CC scaling, because their convective fraction increases sharply (about 25% per °C) with dew points above 14 °C.",
+      "In 5-year IDF curves, storms lasting 15–60 minutes intensify faster than CC under higher dew points, whereas storms longer than 60 minutes increase only at the CC rate or less."
+    ],
+    "relevance": "How fast heavy rain will intensify in a warmer climate is the starting point for design rainfall, drainage sizing and flood warnings. This study says the thermodynamic ~7% per degree is a robust guide for each type of rain, but that the mix matters: when warm, humid air makes thunderstorms more common, short 15–60-minute bursts — exactly the scale of urban flash floods — can grow much faster. For Korea, where summer monsoon fronts and embedded convective cells cause sudden urban flooding and many small basins respond within an hour, it suggests that future design storms for short durations should account for a rising convective share, not just a fixed per-degree factor. It also shows how careful data classification can change a widely cited conclusion.",
+    "keywords": [
+      "extreme precipitation",
+      "Clausius–Clapeyron scaling",
+      "convective rainfall",
+      "lightning",
+      "IDF curves",
+      "climate change"
+    ],
+    "titleKo": "층운형에서 대류성으로의 강우 유형 변화로 설명되는 극한강수의 초-클라우지우스–클라페이롱 스케일링",
+    "tldrKo": "짧고 강한 호우는 온난화에 따라 열역학적 비율인 1도당 약 7%보다 빠르게 강해지는 것처럼 보이지만, 낙뢰 자료로 보면 이는 따뜻한 공기에서 뇌우성 강우가 많아지기 때문이며 각 강우 유형만 놓고 보면 약 7% 비율만 따릅니다.",
+    "backgroundKo": "공기는 1도 따뜻해질 때마다 수증기를 약 7% 더 담을 수 있으므로(클라우지우스–클라페이롱, CC 비율), 호우도 대략 이 비율로 강해질 것으로 예상됩니다. 그런데 많은 관측소 연구에서 단시간 극한강우가 최대 두 배 빠르게 증가하는 현상('초-CC', super-CC)이 보고되었습니다. 이에 대해 두 가지 설명이 경쟁합니다. 뇌우가 따뜻한 환경에서 물리적으로 더 강해진다는 설명과, 낮은 온도의 약한 층운형 강우에서 높은 온도의 강한 대류성 강우로 강우 구성이 바뀌어 나타나는 통계적 효과라는 설명입니다. 기존 연구는 두 강우 유형을 수 시간, 수십 km의 거친 규모로만 구분해 이 문제에 답할 수 없었습니다.",
+    "approachKo": "연구진은 독일 기상청 514개 관측소의 2005–2020년 10분 강우량과 이슬점온도 자료(7,405 관측소-년)를 10분 해상도의 EUCLID 대지 낙뢰 자료와 결합했습니다. 같은 10분 동안 관측소 5 km 이내에 낙뢰가 있으면 대류성 강우로, 3시간 창에서 최대 300 km 이내에 낙뢰가 전혀 없으면 층운형 강우로 분류하고 나머지는 미분류로 남겼습니다. 각 10분 강우 기록은 앞선 3시간의 최고 이슬점온도와 연결하고, 이슬점온도 구간별로 강우강도의 99백분위수를 추적했습니다. 이어서 낙뢰 탐지 반경을 바꾸어 보고, RADOLAN 레이더 자료로 추적한 중규모 대류계(MCS) 내부 강우만 따로 분석했으며, 앞선 이슬점온도가 10–15 °C인 호우와 15–20 °C인 호우의 강우강도–지속기간–빈도(IDF) 곡선을 만들고, 두 강우 유형이 모두 CC를 따르는 간단한 통계 모형으로 결과를 검증했습니다.",
+    "findingsKo": [
+      "5 km / 10분의 엄격한 정의를 쓰면 극한 대류성 강우와 극한 층운형 강우는 각각 이슬점온도에 따라 대략 CC 비율로 증가하며, 대류성 극한강우는 층운형보다 약 8배 강합니다.",
+      "대류성 강우의 비중은 7 °C에서 22 °C 사이에서 1 °C당 약 41%씩 거의 지수적으로 증가하며, 이 변화만으로 전체 극한강우의 약 2×CC 스케일링이 만들어집니다.",
+      "낙뢰 탐지 반경을 넓히면 겉보기 스케일링이 5 km에서 약 0.9×CC, 300 km에서 약 1.5×CC로 가팔라지고, 20 km를 넘으면 더 이상 CC로 볼 수 없게 되어, 더 거친 기준을 쓴 기존 연구의 초-CC 비율을 설명합니다.",
+      "MCS 내부 강우 전체로 보면 여전히 초-CC 스케일링이 나타나는데, 이슬점온도 14 °C 이상에서 대류성 비율이 급격히(1 °C당 약 25%) 증가하기 때문입니다.",
+      "재현기간 5년 IDF 곡선에서 지속기간 15–60분인 호우는 이슬점온도가 높을 때 CC보다 빠르게 강해지는 반면, 60분보다 긴 호우는 CC 비율 이하로만 증가합니다."
+    ],
+    "relevanceKo": "온난한 기후에서 호우가 얼마나 빨리 강해질지는 설계강우, 배수시설 규모 결정, 홍수 경보의 출발점입니다. 이 연구는 열역학적인 1도당 약 7%가 강우 유형별로는 믿을 만한 기준이지만 강우의 구성이 중요하다고 말합니다. 덥고 습한 공기로 뇌우가 잦아지면 도시 돌발홍수의 시간 규모인 15–60분의 짧은 집중호우가 훨씬 빠르게 강해질 수 있습니다. 여름 장마전선과 그 안의 대류 세포가 갑작스러운 도시 침수를 일으키고 많은 소유역이 한 시간 안에 반응하는 한국에서는, 앞으로 단시간 설계호우를 정할 때 1도당 고정 계수만이 아니라 늘어나는 대류성 비중도 고려해야 함을 시사합니다. 또한 자료를 얼마나 세밀하게 분류하느냐에 따라 널리 인용되던 결론이 바뀔 수 있음을 보여 줍니다.",
+    "keywordsKo": [
+      "극한강수",
+      "클라우지우스–클라페이롱 스케일링",
+      "대류성 강우",
+      "낙뢰",
+      "IDF 곡선",
+      "기후변화"
+    ]
+  },
+  {
     "id": "2026-12-16",
     "date": "2026-12-16",
     "theme": "Earth Observation",
