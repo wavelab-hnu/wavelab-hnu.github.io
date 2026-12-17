@@ -1,5 +1,63 @@
 [
   {
+    "id": "2026-12-18",
+    "date": "2026-12-18",
+    "theme": "AI Forecasting",
+    "title": "Deep-learning-based sub-seasonal precipitation and streamflow ensemble forecasting over the source region of the Yangtze River",
+    "authors": "Dong, N., Hao, H., Yang, M., Wei, J., Xu, S., Kunstmann, H.",
+    "journal": "Hydrology and Earth System Sciences",
+    "volume": "29",
+    "pages": "2023-2042",
+    "year": 2025,
+    "doi": "10.5194/hess-29-2023-2025",
+    "license": "CC BY 4.0",
+    "figure": {
+      "src": "assets/img/study/2026-12-18.webp",
+      "caption": "Workflow of the study: ECMWF ensemble precipitation forecasts are downscaled and corrected either by a ResNet-based convolutional neural network (trained with a loss that adds a threat-score term to MSE) or by quantile mapping, temperature is corrected with the delta method, and the basin-averaged forecasts drive either the standalone Xin'anjiang model or a Xin'anjiang–LSTM hybrid to produce ensemble streamflow forecasts.",
+      "captionKo": "연구의 전체 흐름도입니다. ECMWF 앙상블 강수 예측을 ResNet 기반 합성곱 신경망(CNN, MSE에 위협점수(TS) 항을 더한 손실함수로 학습) 또는 분위사상법(QM)으로 상세화·보정하고, 기온은 델타 방법으로 보정합니다. 유역 평균한 예측값을 단독 신안강(Xin'anjiang) 모형 또는 신안강–LSTM 결합 모형에 입력하여 앙상블 유량 예측을 만듭니다.",
+      "credit": "Figure 2 from Dong et al. (2025), Hydrology and Earth System Sciences, CC BY 4.0."
+    },
+    "tldr": "A deep-learning correction of ECMWF sub-seasonal rainfall forecasts, fed into a hybrid conceptual–LSTM hydrological model, cut streamflow forecast errors up to 30 days ahead much more than classic quantile mapping did.",
+    "background": "Forecasts of rainfall and river flow weeks ahead help water managers plan reservoir releases and prepare for floods and droughts, but raw sub-seasonal products such as the ECMWF S2S forecasts are coarse (1.5°) and carry large errors. Statistical post-processing such as quantile mapping is the usual fix, yet its benefit fades with lead time and it struggles with heavy rain. The authors asked whether a deep-learning downscaling step, combined with a stronger hydrological model, could give more useful joint rainfall and streamflow forecasts.",
+    "approach": "The study area is the source region of the Yangtze River on the eastern edge of the Tibetan Plateau, a snow-affected basin with its outlet at Shigu. All 10 members of the ECMWF S2S reforecasts (30-day lead time, wet season May–August, 2002–2019) were downscaled from 1.5° to 0.25° by a convolutional neural network with three ResNet blocks, using 19 predictors (rainfall, convective rainfall, winds, humidity, temperature and geopotential height at three levels, plus elevation) and a loss that combines MSE with a differentiable threat score for heavy rain; empirical quantile mapping served as the benchmark, with CN05.1 gridded observations as reference. The basin-averaged forecasts then drove either the conceptual Xin'anjiang (XAJ) model with snow processes or a hybrid in which an LSTM post-processes XAJ output (XAJ-LSTM), trained on 1981–2015 and tested on 2016–2019. Skill was judged with RMSE, relative error, NSE and CRPS, and forecast errors were split into hydrological-model, precipitation and temperature parts.",
+    "findings": [
+      "Averaged over the 30-day lead time, the CNN reduced precipitation RMSE by about 34% compared with raw ECMWF forecasts and by about 26% compared with quantile mapping, and its gain stayed at 33–34% across lead times, while quantile mapping's gain fell from 24% (days 1–10) to 4% (days 21–30).",
+      "For heavy rain, quantile mapping did not help (RMSE about 5% higher than raw), whereas the CNN lowered RMSE by about 6% versus raw and 10% versus quantile mapping.",
+      "In validation, the XAJ-LSTM hybrid reached a daily NSE of 0.93 compared with 0.83 for standalone XAJ.",
+      "Driven by CNN rainfall, XAJ-LSTM streamflow forecasts had 16–33% lower relative errors and 20–31% lower RMSE than those driven by raw forecasts, while standalone XAJ improved only marginally (7–11% lower RMSE).",
+      "Hydrological-model error dominated (over 50%) in the first 1–3 days, but precipitation forecast error became the main source at longer lead times, and NSE stayed mostly negative, showing that rainfall forecasts remain the bottleneck."
+    ],
+    "relevance": "Knowing how much water a river will carry two to four weeks ahead lets dam operators and water agencies balance flood safety against storage for dry periods. This study shows a practical, low-cost recipe: keep the global weather forecast, sharpen it with a neural network, and pass it through a hydrological model enhanced by an LSTM. For Korea, where reservoirs must prepare for the summer monsoon and typhoons yet store water for dry springs, such sub-seasonal forecasts could support release planning in the weeks before major rain. It also reminds students that a better rainfall forecast pays off only when the hydrological model downstream is good enough to use it.",
+    "keywords": [
+      "sub-seasonal forecasting",
+      "convolutional neural network",
+      "statistical downscaling",
+      "LSTM",
+      "hybrid hydrological model",
+      "ensemble streamflow"
+    ],
+    "titleKo": "딥러닝 기반 양쯔강 발원 지역의 아계절 강수 및 유량 앙상블 예측",
+    "tldrKo": "ECMWF 아계절 강수 예측을 딥러닝으로 보정하고 이를 개념적 모형–LSTM 결합 수문모형에 입력하자, 최대 30일 앞의 유량 예측 오차가 기존 분위사상법보다 훨씬 크게 줄었습니다.",
+    "backgroundKo": "몇 주 앞의 강수와 하천 유량 예측은 물 관리자가 저수지 방류를 계획하고 홍수와 가뭄에 대비하는 데 도움이 되지만, ECMWF S2S 예측과 같은 원시 아계절 예측 자료는 해상도가 거칠고(1.5°) 오차가 큽니다. 분위사상법(quantile mapping)과 같은 통계적 후처리가 일반적인 보정 방법이지만, 선행시간이 길어질수록 효과가 줄고 호우를 잘 다루지 못합니다. 저자들은 딥러닝 상세화 단계와 더 강력한 수문모형을 결합하면 더 유용한 강수·유량 동시 예측을 얻을 수 있는지 검토했습니다.",
+    "approachKo": "연구 지역은 티베트고원 동쪽 끝에 있는 양쯔강 발원 지역으로, 적설의 영향을 받는 유역이며 출구 지점은 스구(Shigu)입니다. ECMWF S2S 재예측(선행시간 30일, 우기 5–8월, 2002–2019년)의 10개 앙상블 멤버 전체를 세 개의 ResNet 블록을 가진 합성곱 신경망(CNN)으로 1.5°에서 0.25°로 상세화했습니다. 입력은 19개 예측인자(강수, 대류성 강수, 세 고도의 바람·습도·기온·지위고도, 그리고 지표 고도)이며, 손실함수는 MSE에 호우를 위한 미분 가능한 위협점수(TS)를 결합했습니다. 비교 기준은 경험적 분위사상법이고, 참값으로는 CN05.1 격자 관측자료를 사용했습니다. 유역 평균한 예측값은 적설 과정을 포함한 개념적 신안강(XAJ) 모형, 또는 LSTM이 XAJ 출력을 후처리하는 결합 모형(XAJ-LSTM)에 입력되었으며, 1981–2015년으로 학습하고 2016–2019년으로 검증했습니다. 성능은 RMSE, 상대오차, NSE, CRPS로 평가했고, 예측 오차를 수문모형, 강수, 기온 요인으로 나누어 분석했습니다.",
+    "findingsKo": [
+      "30일 선행시간 평균으로 CNN은 강수 RMSE를 원시 ECMWF 예측 대비 약 34%, 분위사상법 대비 약 26% 줄였으며, 그 개선 폭은 선행시간 전반에 걸쳐 33–34%로 유지된 반면 분위사상법의 개선 폭은 24%(1–10일)에서 4%(21–30일)로 떨어졌습니다.",
+      "호우에 대해 분위사상법은 도움이 되지 않았지만(RMSE가 원시 예측보다 약 5% 높음), CNN은 RMSE를 원시 예측 대비 약 6%, 분위사상법 대비 10% 낮췄습니다.",
+      "검증 기간에 XAJ-LSTM 결합 모형의 일 NSE는 0.93으로, 단독 XAJ의 0.83보다 높았습니다.",
+      "CNN 강수를 입력한 XAJ-LSTM 유량 예측은 원시 예측을 입력한 경우보다 상대오차가 16–33%, RMSE가 20–31% 낮았으나, 단독 XAJ는 개선이 미미했습니다(RMSE 7–11% 감소).",
+      "처음 1–3일에는 수문모형 오차가 50% 이상으로 가장 컸지만, 선행시간이 길어지면 강수 예측 오차가 주된 원인이 되었고 NSE는 대부분 음수로 남아, 강수 예측이 여전히 병목임을 보여 주었습니다."
+    ],
+    "relevanceKo": "2–4주 앞의 하천 유량을 알면 댐 운영자와 물 관리 기관이 홍수 안전과 갈수기를 대비한 저류 사이의 균형을 잡을 수 있습니다. 이 연구는 전 지구 기상 예측을 그대로 활용하되, 신경망으로 정밀하게 다듬고 LSTM으로 보강한 수문모형에 통과시키는 실용적이고 비용이 낮은 방법을 보여 줍니다. 여름 장마와 태풍에 대비하면서도 건조한 봄을 위해 물을 저장해야 하는 한국의 저수지에서는, 이러한 아계절 예측이 큰 비가 오기 전 몇 주 동안의 방류 계획을 뒷받침할 수 있습니다. 또한 강수 예측이 좋아져도 그 뒤의 수문모형이 충분히 좋아야만 효과가 나타난다는 점을 학생들에게 일깨워 줍니다.",
+    "keywordsKo": [
+      "아계절 예측",
+      "합성곱 신경망",
+      "통계적 상세화",
+      "LSTM",
+      "결합 수문모형",
+      "앙상블 유량"
+    ]
+  },
+  {
     "id": "2026-12-17",
     "date": "2026-12-17",
     "theme": "Hydrology",
