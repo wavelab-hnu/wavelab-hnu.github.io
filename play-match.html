@@ -110,6 +110,25 @@
     .opt { display: inline-flex; align-items: center; gap: 6px; font-size: .88rem; padding: 5px 12px; border: 1px solid var(--line);
       border-radius: 99px; background: #fff; cursor: pointer; user-select: none; }
     .opt input { accent-color: var(--teal); margin: 0; }
+    /* Rankings below the board: today (left) and all-time (right), Top 5 each */
+    .ranks { display: flex; gap: 10px; margin-top: 14px; }
+    .mini-rank { flex: 1 1 0; min-width: 0; padding: 8px 10px; border-radius: 12px; background: #fff; border: 1px solid var(--line); font-size: .88rem; line-height: 1.4; }
+    .mini-rank .mini-head { text-align: center; font-size: .82rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    .mini-rank ol { list-style: none; margin: 0; padding: 0; }
+    .mini-rank li { display: grid; grid-template-columns: 22px 1fr auto; gap: 6px; padding: 2px 6px; border-radius: 6px; }
+    .mini-rank .rk { text-align: center; font-weight: 800; color: var(--muted); }
+    .mini-rank li:nth-child(1) .rk { color: #d4a514; } .mini-rank li:nth-child(2) .rk { color: #8d98a3; } .mini-rank li:nth-child(3) .rk { color: #b8723f; }
+    .mini-rank .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .mini-rank .sc { font-weight: 800; color: var(--teal); font-variant-numeric: tabular-nums; }
+    .mini-rank li.me { background: rgba(255,211,107,.35); }
+    .rank-note { text-align: center; color: var(--muted); font-size: .8rem; margin-top: 6px; }
+    .submit-box { margin-top: 10px; padding: 8px; border-radius: 12px; background: rgba(255,255,255,.08); }
+    .submit-box .tot { font-size: .9rem; margin-bottom: 6px; }
+    .submit-box .tot b { color: #ffd36b; font-size: 1.1rem; }
+    .submit-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+    .submit-row input { padding: 9px 14px; border-radius: 99px; border: 0; font: inherit; font-size: 16px; width: 170px; max-width: 100%; }
+    .submit-msg { min-height: 1.2em; font-size: .85rem; margin-top: 4px; color: var(--sky); }
+    .submit-msg:empty { display: none; }
     .rules { color: var(--muted); font-size: .92rem; margin-top: 16px; }
     .legend { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 6px 14px; margin-top: 10px; color: var(--muted); font-size: .88rem; }
     .legend span { display: inline-flex; align-items: center; gap: 6px; }
@@ -128,6 +147,9 @@
       .goal { font-size: .85rem; }
       .goal .ic { width: 22px; height: 22px; }
       .lvbtn .nm { font-size: .6rem; }
+      .ranks { gap: 6px; }
+      .mini-rank { padding: 6px 4px; font-size: .8rem; }
+      .mini-rank li { grid-template-columns: 16px 1fr auto; gap: 4px; padding: 2px 4px; }
     }
   </style>
 </head>
@@ -168,6 +190,18 @@
           <div class="board" id="board"><div class="fx" id="fx"></div></div>
           <div class="overlay" id="overlay"><div id="ov"></div></div>
         </div>
+
+        <div class="ranks">
+          <div class="mini-rank">
+            <div class="mini-head" data-ko="💧 오늘의 순위 Top 5">💧 Today Top 5</div>
+            <ol id="today-list"><li><span class="rk">-</span><span class="nm" style="opacity:.7" data-ko="불러오는 중…">Loading…</span><span></span></li></ol>
+          </div>
+          <div class="mini-rank">
+            <div class="mini-head" data-ko="🏆 전체 순위 Top 5">🏆 All-time Top 5</div>
+            <ol id="all-list"><li><span class="rk">-</span><span class="nm" style="opacity:.7" data-ko="불러오는 중…">Loading…</span><span></span></li></ol>
+          </div>
+        </div>
+        <p class="rank-note" data-ko="순위 점수 = 깬 단계별 최고 점수의 합(총점). 같은 닉네임은 가장 높은 기록 하나만 표시합니다.">Ranking score = total of your best score on each cleared level. One entry per nickname.</p>
 
         <div class="opts">
           <label class="opt"><input type="checkbox" id="opt-sfx" checked> 🔊 <span data-ko="효과음">Sound</span></label>
@@ -266,6 +300,55 @@
       set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
     };
     const progress = store.get("wcm-progress", {}); // { "0": {stars, best} }
+    const totalScore = () => Object.values(progress).reduce((a, p) => a + (p.best || 0), 0);
+
+    /* ---------- Rankings (Supabase table water_match_scores, see supabase/water_match_scores.sql) ---------- */
+    const LB = { url: "https://tswbamaqvdrfdzdhduzw.supabase.co", key: "sb_publishable_EbQnnaA75q0XcK2DDLEw_g_TV9b45Sy", table: "water_match_scores" };
+    const lbHeaders = () => ({ apikey: LB.key });
+    function todayStartISO() { // "today" starts at midnight Korea time (UTC+9)
+      const KST = 9 * 3600e3, DAY = 86400e3;
+      return new Date(Math.floor((Date.now() + KST) / DAY) * DAY - KST).toISOString();
+    }
+    // Top 5, one row per nickname (its best); fetch extra rows so duplicates don't leave gaps
+    async function fetchTop(sinceISO) {
+      const since = sinceISO ? `&created_at=gte.${encodeURIComponent(sinceISO)}` : "";
+      const r = await fetch(`${LB.url}/rest/v1/${LB.table}?select=nickname,score,created_at${since}&order=score.desc,created_at.asc&limit=60`, { headers: lbHeaders() });
+      if (!r.ok) throw new Error("load failed");
+      const seen = new Set(), out = [];
+      for (const e of await r.json()) { if (seen.has(e.nickname)) continue; seen.add(e.nickname); out.push(e); if (out.length === 5) break; }
+      return out;
+    }
+    async function addScore(nickname, score) {
+      const r = await fetch(`${LB.url}/rest/v1/${LB.table}`, {
+        method: "POST",
+        headers: Object.assign(lbHeaders(), { "Content-Type": "application/json", Prefer: "return=representation" }),
+        body: JSON.stringify({ nickname, score })
+      });
+      if (!r.ok) throw new Error("save failed");
+      const rows = await r.json().catch(() => []);
+      return rows[0] || { nickname, score };
+    }
+    function fillRank(ol, list, me, emptyText) {
+      ol.innerHTML = "";
+      if (!list.length) { ol.innerHTML = `<li><span class="rk">-</span><span class="nm" style="opacity:.7"></span><span></span></li>`; ol.querySelector(".nm").textContent = emptyText; return; }
+      list.forEach((e, i) => {
+        const li = document.createElement("li");
+        const rk = document.createElement("span"); rk.className = "rk"; rk.textContent = i + 1;
+        const nm = document.createElement("span"); nm.className = "nm"; nm.textContent = e.nickname; // textContent: no HTML injection
+        const sc = document.createElement("span"); sc.className = "sc"; sc.textContent = Number(e.score).toLocaleString("en");
+        li.append(rk, nm, sc);
+        if (me && e.nickname === me) li.classList.add("me");
+        ol.appendChild(li);
+      });
+    }
+    async function renderTop(me) {
+      const fail = T("Couldn't load the ranking.", "순위를 불러오지 못했습니다.");
+      const [today, all] = await Promise.all([fetchTop(todayStartISO()).catch(() => null), fetchTop().catch(() => null)]);
+      const todayEl = document.getElementById("today-list"), allEl = document.getElementById("all-list");
+      if (today) fillRank(todayEl, today, me, T("No scores yet today — be the first!", "오늘은 아직 기록이 없어요. 첫 기록에 도전하세요!")); else fillRank(todayEl, [], null, fail);
+      if (all) fillRank(allEl, all, me, T("No records yet — be the first!", "아직 기록이 없어요. 첫 기록에 도전하세요!")); else fillRank(allEl, [], null, fail);
+    }
+    renderTop(store.get("wcm-nick", ""));
 
     /* ---------- Engine (pure board logic) ---------- */
     let uid = 1;
@@ -733,6 +816,11 @@
         <p style="font-size:.88rem">${win ? T(`Bonus for ${moves} moves left: +${fmt(bonus)}`, `남은 이동 ${moves}회 보너스 +${fmt(bonus)}`) : T("Goals left:", "남은 목표:")}</p>
         ${win ? "" : `<div class="ov-goals">${goalChips(goalState())}</div>`}
         <p style="font-size:.85rem">${T("Best", "최고")} ${fmt((progress[lv] || prev).best || score)}</p>
+        ${totalScore() > 0 ? `<div class="submit-box">
+          <div class="tot">${T("Ranking total", "순위 총점")} <b>${fmt(totalScore())}</b> <span style="opacity:.75;font-size:.8rem">(${T(`${Object.keys(progress).length} of ${LEVELS.length} levels`, `${LEVELS.length}단계 중 ${Object.keys(progress).length}단계`)})</span></div>
+          <div class="submit-row"><input id="nick" maxlength="12" placeholder="${T("Nickname (max 12)", "닉네임 (최대 12자)")}" autocomplete="off" enterkeyhint="done">
+          <button class="btn btn-primary" id="submit">${T("Submit", "등록")}</button></div>
+          <div class="submit-msg" id="submit-msg"></div></div>` : ""}
         <div class="fact"><b>💡 ${T("Hydrology note", "수문 노트")}</b><br>${T(L.fact[0], L.fact[1])}</div>
         <div class="ov-btns">
           ${next ? `<button class="btn btn-primary" id="nx">${T("Next level", "다음 단계")} ▶</button>` : ""}
@@ -742,6 +830,23 @@
       if (next) $("nx").addEventListener("click", () => intro(lv + 1));
       $("rt").addEventListener("click", () => intro(lv));
       $("lvs").addEventListener("click", showLevels);
+      if ($("submit")) {
+        const nick = $("nick"), msg = $("submit-msg"), btn = $("submit");
+        nick.value = store.get("wcm-nick", "");
+        const send = async () => {
+          const name = nick.value.trim();
+          if (!name) { msg.textContent = T("Enter a nickname.", "닉네임을 입력하세요."); nick.focus(); return; }
+          btn.disabled = true; msg.textContent = T("Saving…", "등록 중…");
+          try {
+            await addScore(name, totalScore());
+            store.set("wcm-nick", name);
+            msg.textContent = T("Saved! Check the ranking below the board.", "등록했습니다! 게임판 아래 순위를 확인하세요.");
+            renderTop(name);
+          } catch (e) { msg.textContent = T("Couldn't save. Try again later.", "등록하지 못했습니다. 잠시 후 다시 시도하세요."); btn.disabled = false; }
+        };
+        btn.addEventListener("click", send);
+        nick.addEventListener("keydown", (e) => { if (e.key === "Enter") send(); });
+      }
     }
 
     window.__wcm.finish = finish;
