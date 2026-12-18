@@ -1,5 +1,63 @@
 [
   {
+    "id": "2026-12-19",
+    "date": "2026-12-19",
+    "theme": "Vision & Sensing",
+    "title": "A New GRIME2: Using an Octagon Calibration Target and Trail Camera to Measure Stream Water Level Over a 2-Year Period",
+    "authors": "Gilmore, T. E., Chapman, K. W., Harner, M. J., Bajelan, J., Terry, C., Stranzl, J. E., Mittelstet, A. R., Chapman, C. D., Mehrubeoglu, M.",
+    "journal": "Water Resources Research",
+    "volume": "62",
+    "pages": "e2025WR042244",
+    "year": 2026,
+    "doi": "10.1029/2025wr042244",
+    "license": "CC BY 4.0",
+    "figure": {
+      "src": "assets/img/study/2026-12-19.webp",
+      "caption": "How the camera reads the water level: the software finds the eight corners of the blue octagon (A), converts pixels to real-world units (yellow grid, in feet), and detects the water line inside a search box (B). If the camera shifts, the box moves with the octagon (C). Panel D shows the corner template, and E and F show the first installation and the later one with a second octagon.",
+      "captionKo": "카메라가 수위를 읽는 방법입니다. 소프트웨어가 파란 팔각형의 여덟 꼭짓점을 찾고(A), 화소를 실제 길이 단위로 변환한 뒤(노란 격자, 피트 단위), 탐색 상자 안에서 수면선을 검출합니다(B). 카메라가 움직이면 상자도 팔각형을 따라 이동합니다(C). D는 꼭짓점 템플릿이고, E와 F는 최초 설치 모습과 두 번째 팔각형을 추가한 이후의 모습입니다.",
+      "credit": "Figure 1 from Gilmore et al. (2026), Water Resources Research, CC BY 4.0."
+    },
+    "tldr": "A trail camera, a stop-sign-shaped target and free software measured stream water level for 26 months, staying within 3 cm of a conventional pressure sensor 90% of the time once periods with algae, snow or ice on the target were excluded.",
+    "background": "Water level is one of the most basic measurements in hydrology, used for flood forecasting, design and water management. Cameras are attractive because every reading comes with a picture that anyone can check. However, most camera methods have been tested only for short periods, so little is known about how they cope with moving cameras, dirt, ice and changing light over several seasons.",
+    "approach": "The authors installed a trail camera, a staff gauge, a pressure transducer and an octagon target on a small channel of the Platte River in Kearney, Nebraska, USA, in July 2022. The open-source GRIME2 software finds the octagon's corners in each image, uses the known side length to convert pixels to real distances, and then detects the water line with conventional image processing rather than machine learning. Because every image is calibrated separately, shifts in the camera view are corrected automatically. Results over 26 months were compared with staff-gauge readings made by eye from the images and with the pressure transducer (70,668 paired values), both with and without periods of biofouling, snow or ice.",
+    "findings": [
+      "GRIME2 returned a water level for about 93% of the images (71,516 of 76,613).",
+      "Against staff-gauge readings, 95% of GRIME2 values were within 3 cm, rising to 98% when periods with biofouling, snow or ice were removed.",
+      "Against the pressure transducer, RMSE was 3.6 cm and NSE 0.83 for all pairs, improving to 2.1 cm and 0.95 for the 52,570 pairs without biofouling, snow or ice.",
+      "Over 394 days the target's position in the camera view drifted by 24 cm sideways and 22 cm vertically in real-world distance, which shows why calibrating every image matters.",
+      "The method missed the highest flows: levels above 65 cm were not measured because the octagon had been installed too low and was partly submerged."
+    ],
+    "relevance": "Many small streams have no gauge, yet they can rise quickly and threaten people nearby. An off-the-shelf camera with free software could add readings at such places, and the pictures let residents and officials see for themselves what the number means. For Korea, where monsoon rain and typhoons bring sudden high water, the missed flood peaks carry a clear lesson: the target must be placed for the highest level expected, not the usual one. The study is also a reminder that cameras need care, since regular cleaning and checks for ice and glare decide how good the data are.",
+    "keywords": [
+      "water level",
+      "trail camera",
+      "image processing",
+      "camera calibration",
+      "biofouling",
+      "open-source software"
+    ],
+    "titleKo": "새로운 GRIME2: 팔각형 보정 표적과 트레일 카메라를 이용한 2년간의 하천 수위 측정",
+    "tldrKo": "트레일 카메라와 정지 표지판 모양의 표적, 무료 소프트웨어로 26개월 동안 하천 수위를 측정한 결과, 표적에 조류(algae)나 눈, 얼음이 있던 기간을 제외하면 측정값의 90%가 기존 압력식 센서와 3 cm 이내로 일치했습니다.",
+    "backgroundKo": "수위는 홍수 예보, 설계, 물 관리에 쓰이는 수문학의 가장 기본적인 관측값 중 하나입니다. 카메라는 모든 측정값에 누구나 확인할 수 있는 사진이 함께 남는다는 점에서 매력적입니다. 그러나 대부분의 카메라 기법은 짧은 기간만 시험되었기 때문에, 여러 계절에 걸친 카메라의 움직임, 오염, 얼음, 빛의 변화에 얼마나 잘 대응하는지는 거의 알려져 있지 않습니다.",
+    "approachKo": "저자들은 2022년 7월 미국 네브래스카주 커니(Kearney)에 있는 플랫강(Platte River)의 작은 수로에 트레일 카메라, 수위표, 압력식 수위계, 팔각형 표적을 설치했습니다. 오픈소스 소프트웨어 GRIME2는 각 영상에서 팔각형의 꼭짓점을 찾고, 알려진 변의 길이를 이용해 화소를 실제 거리로 변환한 다음, 기계학습이 아닌 전통적인 영상처리로 수면선을 검출합니다. 영상마다 따로 보정하므로 카메라 시야의 이동이 자동으로 보정됩니다. 26개월간의 결과를 영상에서 눈으로 읽은 수위표 값 및 압력식 수위계 값(70,668쌍)과 비교했으며, 생물 부착(biofouling), 눈, 얼음이 있던 기간을 포함한 경우와 제외한 경우를 모두 살펴보았습니다.",
+    "findingsKo": [
+      "GRIME2는 전체 영상의 약 93%(76,613장 중 71,516장)에서 수위를 산출했습니다.",
+      "수위표 판독값과 비교하면 GRIME2 값의 95%가 3 cm 이내였고, 생물 부착, 눈, 얼음이 있던 기간을 제외하면 98%로 높아졌습니다.",
+      "압력식 수위계와 비교하면 전체 자료에서 RMSE는 3.6 cm, NSE는 0.83이었으며, 생물 부착, 눈, 얼음이 없는 52,570쌍에서는 각각 2.1 cm와 0.95로 개선되었습니다.",
+      "394일 동안 카메라 시야에서 표적의 위치가 실제 거리로 좌우 24 cm, 상하 22 cm 이동하여, 영상마다 보정하는 것이 왜 중요한지 보여 주었습니다.",
+      "가장 높은 수위는 측정하지 못했습니다. 팔각형이 너무 낮게 설치되어 일부가 물에 잠기면서 65 cm를 넘는 수위는 측정되지 않았습니다."
+    ],
+    "relevanceKo": "많은 소하천에는 수위계가 없지만, 물이 빠르게 불어나 주변 사람들을 위협할 수 있습니다. 시판 카메라와 무료 소프트웨어를 이용하면 이런 곳에 관측을 추가할 수 있고, 주민과 담당자는 사진을 통해 수치의 의미를 직접 확인할 수 있습니다. 장마와 태풍으로 수위가 갑자기 높아지는 한국에서 홍수 첨두를 놓친 이 결과는 분명한 교훈을 줍니다. 표적은 평상시 수위가 아니라 예상되는 최고 수위에 맞춰 설치해야 합니다. 또한 정기적인 청소와 얼음, 눈부심 점검이 자료의 품질을 좌우하므로, 카메라에도 꾸준한 관리가 필요하다는 점을 일깨워 줍니다.",
+    "keywordsKo": [
+      "수위",
+      "트레일 카메라",
+      "영상처리",
+      "카메라 보정",
+      "생물 부착",
+      "오픈소스 소프트웨어"
+    ]
+  },
+  {
     "id": "2026-12-18",
     "date": "2026-12-18",
     "theme": "AI Forecasting",
