@@ -1,5 +1,63 @@
 [
   {
+    "id": "2026-12-22",
+    "date": "2026-12-22",
+    "theme": "Hydrology",
+    "title": "Is drought protection possible without compromising flood protection? Estimating the potential dual-use benefit of small flood reservoirs in southern Germany",
+    "authors": "Ho, S. Q. G., Ehret, U.",
+    "journal": "Hydrology and Earth System Sciences",
+    "volume": "29",
+    "pages": "2785-2810",
+    "year": 2025,
+    "doi": "10.5194/hess-29-2785-2025",
+    "license": "CC BY 4.0",
+    "figure": {
+      "src": "assets/img/study/2026-12-22.webp",
+      "caption": "(a) Drought benefit of each reservoir (percentage cut in the drought penalty) against its availability factor, the number of times per year that the storable water could fill it. Reservoirs with the most available water, on the right, gain little. (b) The same benefit grouped by reservoir size and purpose.",
+      "captionKo": "(a) 저수지별 가뭄 완화 편익(가뭄 벌점 감소율, %)과 가용도 계수(availability factor)의 관계입니다. 가용도 계수는 저장할 수 있는 물로 저수지를 1년에 몇 번 채울 수 있는지를 나타냅니다. 가용 수량이 가장 많은 오른쪽 저수지들은 편익이 작습니다. (b) 같은 편익을 저수지의 규모와 용도별로 묶은 것입니다.",
+      "credit": "Figure 4 from Ho and Ehret (2025), Hydrology and Earth System Sciences, CC BY 4.0."
+    },
+    "tldr": "With perfect flood forecasts, small flood reservoirs in southern Germany could also ease low river flows without weakening flood protection, but the benefit ranged from almost nothing to nearly complete, and having more water available did not mean more drought relief.",
+    "background": "Flood reservoirs are kept empty so that they can catch the next flood, while drought protection needs them to hold water. These two goals compete, and most research on combining them has looked at very large drinking-water reservoirs. The German state of Baden-Württemberg has over 650 reservoirs built for flood retention, most of them small by world standards, and has also faced severe droughts such as those of 2018 and 2020. The authors asked whether such existing reservoirs could serve both purposes.",
+    "approach": "The authors selected 30 reservoirs of different sizes, purposes and water availability, and used hourly inflows from the LARSIM hydrological model, evaluated over 1998–2021. They compared the present flood-only operation with a combined rule: store water when inflow exceeds a chosen retention flow, and release it when inflow falls below a seasonal low-flow threshold, the flow exceeded 70% of the time (Q70). Before every flood the reservoir is emptied, which assumes that floods are forecast perfectly. For each reservoir they tested 50 retention flows, rejected any that made flooding worse, and kept the one that most reduced a drought penalty, which counts shortages more heavily when the river is already low.",
+    "findings": [
+      "Flood protection was maintained at all 30 reservoirs: 21 had no downstream flooding under either rule, and the 9 that already failed in some floods did no worse under the combined rule.",
+      "Drought benefits varied widely. Some reservoirs cut streamflow drought conditions and water deficits by almost 95% over the 24-year simulation, while two small multipurpose reservoirs had almost no effect.",
+      "Contrary to the authors' hypothesis, more available water did not bring more relief. Gottswald, with the highest availability, cut its drought penalty by only about 11%, because its full 2.7 million m³ could cover a deficit of 5 m³/s for just over six days.",
+      "The median reservoir released about 1.4 million m³ for drought over the whole simulation, or roughly 58,000 m³ per year, which the authors estimate could irrigate about half a square kilometre of farmland.",
+      "The results are a best case: real forecasts include misses and false alarms, and the study did not assess the quality of the released water or its effects on river ecosystems."
+    ],
+    "relevance": "Building new dams is costly and often contested, so getting more use out of existing ones is an attractive idea wherever floods and droughts both strike. Korea knows this tension well: most rain falls in the summer monsoon and typhoon season, while spring is often dry, and reservoir operators must decide how much space to keep empty and how much water to save. The study offers a simple lesson for students, engineers and water managers: what matters is not only how much water flows in, but whether the storage is large enough for the shortage downstream. Because it assumes perfect forecasts, its numbers show what might be possible rather than what to expect, and better flood forecasting would be needed to get closer to them.",
+    "keywords": [
+      "flood reservoirs",
+      "drought mitigation",
+      "reservoir operation",
+      "low flow",
+      "LARSIM",
+      "dual-use storage"
+    ],
+    "titleKo": "홍수 방어를 약화시키지 않으면서 가뭄에 대비할 수 있을까? 독일 남부 소규모 홍수조절 저수지의 이중 활용 잠재 편익 추정",
+    "tldrKo": "홍수를 완벽하게 예측할 수 있다면 독일 남부의 소규모 홍수조절 저수지는 홍수 방어 기능을 약화시키지 않으면서 하천의 저유량 문제도 완화할 수 있습니다. 그러나 그 편익은 거의 없는 경우부터 거의 완전한 경우까지 다양했으며, 가용 수량이 많다고 해서 가뭄이 더 많이 완화되지는 않았습니다.",
+    "backgroundKo": "홍수조절 저수지는 다음 홍수를 받아 내기 위해 비워 두지만, 가뭄에 대비하려면 물을 채워 두어야 합니다. 이 두 목표는 서로 경쟁하며, 둘을 결합하려는 연구는 대부분 매우 큰 식수용 저수지를 다루었습니다. 독일 바덴뷔르템베르크주에는 홍수 저류를 위해 지은 저수지가 650개 넘게 있고 그 대부분은 세계적 기준으로 보면 소규모이며, 이 지역은 2018년과 2020년 같은 심한 가뭄도 겪었습니다. 저자들은 이러한 기존 저수지가 두 가지 목적을 함께 수행할 수 있는지 살펴보았습니다.",
+    "approachKo": "저자들은 규모, 용도, 가용 수량이 서로 다른 저수지 30개를 선정하고, LARSIM 수문 모형에서 얻은 시간 단위 유입량을 사용하여 1998–2021년 기간을 평가했습니다. 현재의 홍수 전용 운영을 결합 운영 규칙과 비교했는데, 이 규칙은 유입량이 정해진 저류 기준 유량(retention flow)을 넘으면 물을 저장하고, 계절별 저유량 기준인 70% 초과 유량(Q70, 전체 시간의 70% 동안 초과되는 유량) 아래로 떨어지면 물을 방류합니다. 홍수가 오기 전에는 항상 저수지를 비우며, 이는 홍수를 완벽하게 예측한다고 가정한 것입니다. 저수지마다 저류 기준 유량 50개를 시험하여 홍수를 악화시키는 값은 제외하고, 가뭄 벌점을 가장 많이 줄이는 값을 선택했습니다. 이 벌점은 하천 유량이 이미 적을 때의 부족을 더 무겁게 반영합니다.",
+    "findingsKo": [
+      "저수지 30개 모두에서 홍수 방어 수준이 유지되었습니다. 21개는 두 운영 규칙 모두에서 하류 홍수가 없었고, 일부 홍수를 이미 막지 못하던 9개도 결합 운영에서 더 나빠지지 않았습니다.",
+      "가뭄 완화 편익은 저수지마다 크게 달랐습니다. 일부 저수지는 24년의 모의 기간 동안 하천유량 가뭄 상태와 물 부족량을 거의 95%까지 줄였지만, 소규모 다목적 저수지 두 곳은 효과가 거의 없었습니다.",
+      "저자들의 가설과 달리, 가용 수량이 많다고 해서 가뭄이 더 많이 완화되지는 않았습니다. 가용도가 가장 높은 고츠발트(Gottswald) 저수지는 가뭄 벌점을 약 11%만 줄였는데, 270만 m³를 가득 채워도 5 m³/s의 부족량을 엿새 남짓만 감당할 수 있기 때문입니다.",
+      "가뭄 대응 방류량의 중앙값은 전체 모의 기간 동안 약 140만 m³, 연간 약 58,000 m³였으며, 저자들은 이 양으로 약 0.5 km²의 농경지에 관개할 수 있다고 추정합니다.",
+      "이 결과는 최선의 경우에 해당합니다. 실제 예보에는 놓치는 홍수와 오경보가 있으며, 이 연구는 방류수의 수질이나 하천 생태계에 미치는 영향을 평가하지 않았습니다."
+    ],
+    "relevanceKo": "새 댐을 짓는 일은 비용이 많이 들고 논란도 잦으므로, 홍수와 가뭄이 모두 발생하는 곳에서는 기존 시설을 더 잘 활용하자는 생각이 매력적입니다. 한국도 이러한 갈등을 잘 알고 있습니다. 비는 대부분 여름 장마와 태풍 시기에 내리고 봄은 건조한 때가 많아, 저수지 운영자는 얼마나 비워 두고 얼마나 저장할지 결정해야 합니다. 이 연구는 학생, 기술자, 물 관리자에게 간단한 교훈을 줍니다. 물이 얼마나 많이 들어오는지만이 아니라, 저장 용량이 하류의 부족량을 감당할 만큼 충분한지도 중요하다는 것입니다. 완벽한 예측을 가정했으므로 이 연구의 수치는 기대할 수 있는 값이 아니라 가능성의 범위를 보여 주며, 여기에 가까워지려면 더 나은 홍수 예측이 필요합니다.",
+    "keywordsKo": [
+      "홍수조절 저수지",
+      "가뭄 완화",
+      "저수지 운영",
+      "저유량",
+      "LARSIM",
+      "이중 활용 저류"
+    ]
+  },
+  {
     "id": "2026-12-20",
     "date": "2026-12-20",
     "theme": "Earth Observation",
