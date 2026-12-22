@@ -269,7 +269,9 @@ window.LINKS = [
    then add an entry here. Fields: download = file to download, url = page to open (either or both),
    size = shown next to the file name, req = what it needs, note = small print under the button,
    message = a few words from the maker (shown in a box, signed with author), contact = email shown after it,
-   icon and shot = small icon and screenshot (optional), <field>Ko = Korean text (optional). */
+   icon and shot = small icon and screenshot (optional), <field>Ko = Korean text (optional).
+   For a program made by someone else: external = true, links = buttons to its official pages (no file is hosted here),
+   source = { url, label, license, licenseUrl, copyright } shown in a source box. */
 window.SOFTWARE = [
   {
     id: "memo-board",
@@ -313,5 +315,43 @@ window.SOFTWARE = [
     noteKo: "설치 파일에 아직 코드 서명이 없어 \"Windows의 PC 보호\" 창이 뜰 수 있습니다. 추가 정보 → 실행을 누르면 설치됩니다.",
     icon: "assets/img/software/memo-board-icon.png",
     shot: "assets/img/software/memo-board.webp"
+  },
+  {
+    id: "filee",
+    external: true,
+    name: "Filee",
+    type: "File converter", typeKo: "파일 변환기",
+    author: "Myeonggu Kim (KnifeLemon)",
+    desc: "A free, open-source file converter you use by dragging. Hold Ctrl (Option on macOS) while dragging a file, and drop it on the format you want in the ring that opens at the cursor.",
+    descKo: "드래그로 쓰는 무료 오픈소스 파일 변환기입니다. Ctrl(macOS는 Option)을 누른 채 파일을 끌면 커서 위치에 원형 메뉴가 열리고, 원하는 형식 위에 놓으면 변환됩니다.",
+    features: [
+      "Converts HWP and HWPX to PDF, DOCX and more without Hancom Office or Microsoft Office",
+      "Merges, splits and compresses PDFs, and converts them to DOCX, HWPX or images",
+      "Converts between Shapefile, GeoJSON, KML and GPX, and between DWG and DXF",
+      "Converts several files at once",
+      "Converts on your own PC without uploading files, and saves the result next to the original",
+      "Some formats, such as video, audio and older Office files, need an extra engine that is downloaded only when required"
+    ],
+    featuresKo: [
+      "한컴오피스나 MS 오피스 없이 HWP·HWPX를 PDF, DOCX 등으로 변환",
+      "PDF 합치기·나누기·압축, DOCX·HWPX·이미지로 변환",
+      "Shapefile·GeoJSON·KML·GPX 상호 변환, DWG·DXF 상호 변환",
+      "여러 파일을 한 번에 변환",
+      "파일을 업로드하지 않고 내 PC에서 변환하며, 결과는 원본 옆에 저장",
+      "동영상·오디오, 구형 오피스 파일 등 일부 형식은 추가 엔진이 필요하며, 필요할 때만 내려받음"
+    ],
+    source: {
+      url: "https://github.com/KnifeLemon/Filee", label: "github.com/KnifeLemon/Filee",
+      license: "MIT License", licenseUrl: "https://github.com/KnifeLemon/Filee/blob/main/LICENSE",
+      copyright: "© 2026 Myeonggu Kim (KnifeLemon) and Filee contributors"
+    },
+    req: "Windows 10 or 11 · Linux (Ubuntu 22.04 or later) · macOS 13 or later (preview)",
+    reqKo: "Windows 10·11 · Linux(Ubuntu 22.04 이상) · macOS 13 이상(미리보기)",
+    links: [
+      { label: "Download from GitHub", labelKo: "GitHub에서 내려받기", url: "https://github.com/KnifeLemon/Filee/releases/latest" },
+      { label: "User guide", labelKo: "한국어 설명서", url: "https://github.com/KnifeLemon/Filee#readme", urlKo: "https://github.com/KnifeLemon/Filee/blob/main/docs/readme/README.ko.md" }
+    ],
+    icon: "assets/img/software/filee-icon.png",
+    shot: "assets/img/software/filee.webp", shotKo: "assets/img/software/filee-ko.webp"
   }
 ];
