@@ -271,7 +271,7 @@ window.LINKS = [
    message = a few words from the maker (shown in a box, signed with author), contact = email shown after it,
    icon and shot = small icon and screenshot (optional), <field>Ko = Korean text (optional).
    For a program made by someone else: external = true, links = buttons to its official pages (no file is hosted here),
-   source = { url, label, license, licenseUrl, copyright } shown in a source box. */
+   source = { url, label, license, licenseUrl, copyright (optional) } shown in a source box. */
 window.SOFTWARE = [
   {
     id: "memo-board",
@@ -353,5 +353,350 @@ window.SOFTWARE = [
     ],
     icon: "assets/img/software/filee-icon.png",
     shot: "assets/img/software/filee.webp", shotKo: "assets/img/software/filee-ko.webp"
+  },
+  {
+    id: "recordly",
+    external: true,
+    name: "Recordly",
+    type: "Screen recorder", typeKo: "화면 녹화",
+    author: "Young Yu Chen (webadderall)",
+    desc: "A screen recorder that finishes the editing for you. It zooms in where the cursor is working and smooths the cursor movement, which suits software tutorials and lecture clips.",
+    descKo: "화면을 녹화하면 편집까지 자동으로 해 주는 프로그램입니다. 커서가 움직이는 곳을 따라 확대하고 커서 움직임을 부드럽게 다듬어, 프로그램 사용법이나 강의 영상을 만들 때 알맞습니다.",
+    features: [
+      "Records the whole display, one window or a selected area, with webcam, microphone and system audio",
+      "Timeline editing: trim, change speed, add text and arrows, blur part of the screen",
+      "Makes captions on your own PC",
+      "Saves as MP4 or GIF"
+    ],
+    featuresKo: [
+      "전체 화면, 창 하나, 선택 영역 녹화. 웹캠·마이크·시스템 소리 포함 가능",
+      "타임라인 편집: 자르기, 속도 조절, 글자·화살표 넣기, 일부 흐리게 하기",
+      "내 PC에서 자막 자동 생성",
+      "MP4, GIF로 저장"
+    ],
+    source: {
+      url: "https://github.com/webadderallorg/Recordly", label: "github.com/webadderallorg/Recordly",
+      license: "AGPL-3.0 (source code)", licenseKo: "AGPL-3.0(소스 코드)", licenseUrl: "https://github.com/webadderallorg/Recordly/blob/HEAD/LICENSE.md"
+    },
+    req: "Windows · macOS · Linux · Korean interface available",
+    reqKo: "Windows · macOS · Linux · 한국어 화면 지원",
+    links: [
+      { label: "Download from GitHub", labelKo: "GitHub에서 내려받기", url: "https://github.com/webadderallorg/Recordly/releases/latest" },
+      { label: "User guide", labelKo: "설명서(영어)", url: "https://github.com/webadderallorg/Recordly#readme" }
+    ],
+    note: "The official download is free for personal use only. Its maker requires a paid plan for commercial use, so check the terms before using it for work.",
+    noteKo: "공식 배포판은 개인 용도로만 무료입니다. 상업적 이용에는 유료 구독이 필요하다고 제작자가 밝히고 있으니, 업무에 쓰기 전에 이용 조건을 확인하세요.",
+    icon: "assets/img/software/recordly-icon.png",
+    shot: "assets/img/software/recordly.webp"
+  },
+  {
+    id: "concat",
+    external: true,
+    name: "Concat",
+    type: "Video editor", typeKo: "영상 편집기",
+    author: "Jareer Abdullah (jub0t)",
+    desc: "A free video editor for cutting, captions and export, with no watermark, account or subscription.",
+    descKo: "자르기, 자막, 내보내기를 갖춘 무료 영상 편집기입니다. 워터마크, 계정, 구독이 없습니다.",
+    features: [
+      "Multi-track editing with keyframes, transitions, effects and titles",
+      "Automatic captions, voice isolation and background removal, all run on your own PC",
+      "Exports H.264, HEVC and AV1, up to 4K at 60 fps"
+    ],
+    featuresKo: [
+      "멀티트랙 편집, 키프레임, 전환, 효과, 타이틀",
+      "자동 자막, 음성 분리, 배경 제거를 모두 내 PC에서 처리",
+      "H.264, HEVC, AV1로 최대 4K 60 fps 내보내기"
+    ],
+    source: {
+      url: "https://github.com/jub0t/Concat", label: "github.com/jub0t/Concat",
+      license: "AGPL-3.0-or-later", licenseUrl: "https://github.com/jub0t/Concat/blob/HEAD/LICENSE",
+      copyright: "© 2026 Jareer Abdullah"
+    },
+    req: "Windows (x64) · macOS · Linux · Android · Korean interface available",
+    reqKo: "Windows(x64) · macOS · Linux · Android · 한국어 화면 지원",
+    links: [
+      { label: "Download from GitHub", labelKo: "GitHub에서 내려받기", url: "https://github.com/jub0t/Concat/releases/latest" },
+      { label: "User guide", labelKo: "한국어 설명서", url: "https://github.com/jub0t/Concat#readme", urlKo: "https://github.com/jub0t/Concat/blob/HEAD/docs/README.ko.md" }
+    ],
+    note: "Still in beta. Official builds come only from concatapp.com and GitHub; the maker warns that any copy that costs money or shows ads is not genuine.",
+    noteKo: "아직 베타 버전입니다. 공식 배포처는 concatapp.com과 GitHub뿐이며, 돈을 받거나 광고가 나오는 사본은 정품이 아니라고 제작자가 안내합니다.",
+    icon: "assets/img/software/concat-icon.png",
+    shot: "assets/img/software/concat.webp"
+  },
+  {
+    id: "argus",
+    external: true,
+    name: "Argus",
+    type: "Task manager", typeKo: "작업 관리자",
+    author: "Ray-lea and Argus contributors",
+    desc: "A task manager for Windows that shows CPU, memory, disk, network and GPU use for each program.",
+    descKo: "프로그램별 CPU, 메모리, 디스크, 네트워크, GPU 사용량을 보여 주는 Windows용 작업 관리자입니다.",
+    features: [
+      "Drop a file or folder on the window to find which program is using it, for example when it can't be deleted",
+      "Keeps 30 days of history by default, so you can see what was busy at a past moment",
+      "Shows power use and disk health (SMART); CPU temperature needs an optional sensor driver"
+    ],
+    featuresKo: [
+      "파일이나 폴더를 창에 끌어다 놓으면 사용 중인 프로그램을 찾아 줌(\"사용 중이라 삭제 불가\"일 때 유용)",
+      "사용 기록을 기본 30일 보관해, 지난 시점에 무엇이 바빴는지 확인",
+      "소비 전력과 디스크 상태(SMART) 표시. CPU 온도는 선택 사항인 센서 드라이버 필요"
+    ],
+    source: {
+      url: "https://github.com/Ray-lea/Argus", label: "github.com/Ray-lea/Argus",
+      license: "AGPL-3.0-or-later", licenseUrl: "https://github.com/Ray-lea/Argus/blob/HEAD/LICENSE",
+      copyright: "© 2026 Argus contributors"
+    },
+    req: "Windows 10 (22H2) or 11, x64 or ARM64 · Korean interface available",
+    reqKo: "Windows 10(22H2)·11, x64·ARM64 · 한국어 화면 지원",
+    links: [
+      { label: "Download from GitHub", labelKo: "GitHub에서 내려받기", url: "https://github.com/Ray-lea/Argus/releases/latest" },
+      { label: "User guide", labelKo: "한국어 설명서", url: "https://github.com/Ray-lea/Argus/blob/HEAD/readme/README.en.md", urlKo: "https://github.com/Ray-lea/Argus/blob/HEAD/readme/README.ko.md" }
+    ],
+    icon: "assets/img/software/argus-icon.svg",
+    shot: "assets/img/software/argus.webp"
+  },
+  {
+    id: "arke",
+    external: true,
+    name: "Arke",
+    type: "File explorer", typeKo: "파일 탐색기",
+    author: "Koimsurai",
+    desc: "A fast file explorer for Windows that keeps responding even with very large folders or a slow network drive.",
+    descKo: "파일이 아주 많은 폴더나 느린 네트워크 드라이브에서도 멈추지 않는 것을 목표로 만든 빠른 Windows용 파일 탐색기입니다.",
+    features: [
+      "Runs as a single exe without installation; an installer is also available",
+      "Tabs, split view, and side-by-side folder comparison",
+      "Searches file names across the whole PC",
+      "Previews images, PDF, Office files and code with the Space key"
+    ],
+    featuresKo: [
+      "설치 없이 exe 파일 하나로 실행. 설치 프로그램도 제공",
+      "탭, 분할 보기, 두 폴더 내용 비교",
+      "PC 전체에서 파일 이름 검색",
+      "Space 키로 이미지, PDF, Office 문서, 코드 미리 보기"
+    ],
+    source: {
+      url: "https://github.com/Koimsurai/Arke", label: "github.com/Koimsurai/Arke",
+      license: "AGPL-3.0-only", licenseUrl: "https://github.com/Koimsurai/Arke/blob/HEAD/LICENSE",
+      copyright: "© 2026 Koimsurai"
+    },
+    req: "Windows 10 (version 1809 or later) or 11 · Linux (preview) · Korean interface available",
+    reqKo: "Windows 10(버전 1809 이상)·11 · Linux(미리 보기) · 한국어 화면 지원",
+    links: [
+      { label: "Download from GitHub", labelKo: "GitHub에서 내려받기", url: "https://github.com/Koimsurai/Arke/releases/latest" },
+      { label: "User guide", labelKo: "한국어 설명서", url: "https://github.com/Koimsurai/Arke#readme", urlKo: "https://github.com/Koimsurai/Arke/blob/HEAD/README.ko.md" }
+    ],
+    note: "The maker warns that imitation sites such as arke-explorer.com distribute malware. Download only from the official GitHub page. The program is not code-signed, so Windows may show a warning.",
+    noteKo: "arke-explorer.com 같은 사칭 사이트가 악성 코드를 배포한다고 제작자가 경고합니다. 반드시 공식 GitHub에서만 받으세요. 코드 서명이 없어 Windows 경고가 뜰 수 있습니다.",
+    icon: "assets/img/software/arke-icon.svg",
+    shot: "assets/img/software/arke.webp"
+  },
+  {
+    id: "deskbox",
+    external: true,
+    name: "DeskBox",
+    type: "Desktop organizer", typeKo: "바탕화면 정리",
+    author: "Tianyu Zhu",
+    desc: "Sorts desktop icons into boxes and adds small widgets to the Windows desktop. An open-source alternative to Stardock Fences.",
+    descKo: "바탕화면 아이콘을 칸으로 나눠 정리하고 작은 위젯을 붙여 주는 프로그램입니다. 유료 프로그램 Fences(Stardock)를 대신할 수 있는 오픈소스입니다.",
+    features: [
+      "File boxes linked to ordinary folders",
+      "Clipboard history, quick notes and to-do lists",
+      "Weather, date and music widgets",
+      "Works without an account and keeps your data on your own PC"
+    ],
+    featuresKo: [
+      "일반 폴더와 연결되는 파일 칸",
+      "클립보드 기록, 빠른 메모, 할 일 목록",
+      "날씨, 날짜, 음악 위젯",
+      "계정 없이 쓰고 데이터는 내 PC에 저장"
+    ],
+    source: {
+      url: "https://github.com/Tianyu199509/DeskBox", label: "github.com/Tianyu199509/DeskBox",
+      license: "GPL-3.0-only", licenseUrl: "https://github.com/Tianyu199509/DeskBox/blob/HEAD/LICENSING.md",
+      copyright: "© 2026 Tianyu Zhu"
+    },
+    req: "Windows 10 (version 2004 or later) or 11, x64 or ARM64 · Korean interface available",
+    reqKo: "Windows 10(버전 2004 이상)·11, x64·ARM64 · 한국어 화면 지원",
+    links: [
+      { label: "Download from GitHub", labelKo: "GitHub에서 내려받기", url: "https://github.com/Tianyu199509/DeskBox/releases/latest" },
+      { label: "User guide", labelKo: "설명서(영어)", url: "https://github.com/Tianyu199509/DeskBox#readme" }
+    ],
+    note: "Also on the Microsoft Store. The maker offers the installer on GitHub free of charge for personal and workplace use.",
+    noteKo: "Microsoft Store에도 있습니다. GitHub의 설치 파일은 개인 용도와 직장 내 사용 모두 무료라고 제작자가 밝히고 있습니다.",
+    icon: "assets/img/software/deskbox-icon.png",
+    shot: "assets/img/software/deskbox.webp"
+  },
+  {
+    id: "openlogi",
+    external: true,
+    name: "OpenLogi",
+    type: "Mouse and keyboard settings", typeKo: "마우스·키보드 설정",
+    author: "AprilNEA",
+    desc: "Sets up Logitech mice, keyboards and webcams without the official Options+ app or a login.",
+    descKo: "공식 프로그램인 Options+나 로그인 없이 로지텍 마우스, 키보드, 웹캠을 설정하는 프로그램입니다.",
+    features: [
+      "Assign actions to mouse buttons and set DPI presets",
+      "Different settings for each program",
+      "Scroll wheel, keyboard backlight and webcam controls, depending on the device"
+    ],
+    featuresKo: [
+      "마우스 버튼 기능 지정, DPI 프리셋",
+      "프로그램마다 다른 설정",
+      "기기에 따라 스크롤 휠, 키보드 백라이트, 웹캠 조절"
+    ],
+    source: {
+      url: "https://github.com/AprilNEA/OpenLogi", label: "github.com/AprilNEA/OpenLogi",
+      license: "MIT or Apache-2.0", licenseKo: "MIT 또는 Apache-2.0", licenseUrl: "https://github.com/AprilNEA/OpenLogi/blob/HEAD/README.md#license",
+      copyright: "© 2026 AprilNEA"
+    },
+    req: "Windows (tested on Windows 11) · macOS 13 or later · Linux · Korean interface available",
+    reqKo: "Windows(Windows 11에서 테스트됨) · macOS 13 이상 · Linux · 한국어 화면 지원",
+    links: [
+      { label: "Download from GitHub", labelKo: "GitHub에서 내려받기", url: "https://github.com/AprilNEA/OpenLogi/releases/latest" },
+      { label: "User guide", labelKo: "한국어 설명서", url: "https://github.com/AprilNEA/OpenLogi#readme", urlKo: "https://github.com/AprilNEA/OpenLogi/blob/HEAD/docs/README.ko.md" }
+    ],
+    note: "Not a Logitech product, and still under development. Quit Logi Options+ before using it.",
+    noteKo: "로지텍 공식 제품이 아니며 아직 개발 중입니다. 쓰기 전에 Logi Options+를 종료해야 합니다.",
+    icon: "assets/img/software/openlogi-icon.png"
+  },
+  {
+    id: "opengym",
+    external: true,
+    name: "openGym",
+    type: "Workout log", typeKo: "운동 기록 앱",
+    author: "Duarte Santos",
+    desc: "A workout log for the phone with no ads or subscription. It shows on a body map which muscles you trained.",
+    descKo: "광고와 구독이 없는 휴대폰용 운동 기록 앱입니다. 어느 근육을 썼는지 몸 지도로 보여 줍니다.",
+    features: [
+      "Over 5,600 exercises with animated demonstrations",
+      "Weekly routines, rest timer and progress charts",
+      "Imports records from Strong, Hevy and FitNotes",
+      "Works on the phone alone without an account, or with your own server"
+    ],
+    featuresKo: [
+      "동작 애니메이션이 있는 운동 5,600개 이상",
+      "주간 루틴, 휴식 타이머, 변화 그래프",
+      "Strong, Hevy, FitNotes 기록 가져오기",
+      "계정 없이 휴대폰에서만 쓰거나, 직접 운영하는 서버와 연결"
+    ],
+    source: {
+      url: "https://github.com/DuarteSantos8/openGym", label: "github.com/DuarteSantos8/openGym",
+      license: "AGPL-3.0", licenseUrl: "https://github.com/DuarteSantos8/openGym/blob/HEAD/LICENSE",
+      copyright: "© 2026 Duarte Santos"
+    },
+    req: "iPhone, iPad and Apple Watch (App Store) · Android (APK file) · Korean interface available",
+    reqKo: "iPhone·iPad·Apple Watch(App Store) · Android(APK 파일) · 한국어 화면 지원",
+    links: [
+      { label: "Android APK (GitHub)", labelKo: "Android APK(GitHub)", url: "https://github.com/DuarteSantos8/openGym/releases/latest" },
+      { label: "App Store", labelKo: "App Store", url: "https://apps.apple.com/app/id6822275400" },
+      { label: "User guide", labelKo: "설명서(영어)", url: "https://github.com/DuarteSantos8/openGym#readme" }
+    ],
+    icon: "assets/img/software/opengym-icon.png",
+    shot: "assets/img/software/opengym.webp"
+  },
+  {
+    id: "phonebox",
+    external: true,
+    name: "PhoneBox",
+    type: "Phone as a PC panel", typeKo: "휴대폰을 PC 패널로",
+    author: "Ersin KOÇ",
+    desc: "Turns an unused Android phone into a small touch panel beside your computer, over USB or Wi-Fi.",
+    descKo: "쓰지 않는 안드로이드 휴대폰을 PC 옆에 두는 작은 터치 패널로 바꿔 줍니다. USB나 Wi-Fi로 연결합니다.",
+    features: [
+      "Shows CPU, GPU, memory and network use",
+      "Music control, clock, weather, calendar and notes",
+      "Shortcut buttons and macros",
+      "More than 160 widgets, arranged in a visual editor"
+    ],
+    featuresKo: [
+      "CPU, GPU, 메모리, 네트워크 상태 표시",
+      "음악 조작, 시계, 날씨, 일정, 메모",
+      "바로가기 버튼과 매크로",
+      "160개가 넘는 위젯을 편집기에서 배치"
+    ],
+    source: {
+      url: "https://github.com/ersinkoc/phonebox", label: "github.com/ersinkoc/phonebox",
+      license: "MIT License", licenseUrl: "https://github.com/ersinkoc/phonebox/blob/HEAD/LICENSE",
+      copyright: "© 2026 Ersin KOÇ"
+    },
+    req: "Android 5 or later (6 or later recommended) + Windows 10/11, macOS or Linux",
+    reqKo: "Android 5 이상(6 이상 권장) + Windows 10·11, macOS 또는 Linux",
+    links: [
+      { label: "Download from GitHub", labelKo: "GitHub에서 내려받기", url: "https://github.com/ersinkoc/phonebox/releases/latest" },
+      { label: "User guide", labelKo: "한국어 설명서", url: "https://github.com/ersinkoc/phonebox#readme", urlKo: "https://github.com/ersinkoc/phonebox/blob/HEAD/docs/README.ko.md" }
+    ],
+    note: "The PC part is installed by pasting one command into PowerShell or a terminal; see the guide. The maker warns that an imitation site has served a modified copy, so use only the official GitHub page.",
+    noteKo: "PC 쪽은 PowerShell이나 터미널에 명령어 한 줄을 붙여 넣어 설치합니다(설명서 참고). 변조된 사본을 배포한 사칭 사이트가 있었다고 제작자가 경고하니, 공식 GitHub에서만 받으세요.",
+    icon: "assets/img/software/phonebox-icon.png",
+    shot: "assets/img/software/phonebox.webp"
+  },
+  {
+    id: "opendisplay",
+    external: true,
+    name: "OpenDisplay",
+    type: "Second monitor", typeKo: "보조 모니터",
+    author: "Philip Poloczek (peetzweg)",
+    desc: "Uses an iPhone, iPad, Android device or spare Mac as a second monitor for your Mac, over USB or Wi-Fi.",
+    descKo: "아이폰, 아이패드, 안드로이드 기기, 남는 맥을 맥의 보조 모니터로 쓰게 해 줍니다. USB나 Wi-Fi로 연결합니다.",
+    features: [
+      "Extends the desktop, or mirrors it",
+      "Tap, drag and scroll on the device's screen",
+      "No account; the screen is sent directly between your devices"
+    ],
+    featuresKo: [
+      "화면 확장 또는 복제",
+      "기기 화면을 눌러 클릭, 끌기, 스크롤",
+      "계정이 없고 화면은 기기 사이에서만 직접 전송"
+    ],
+    source: {
+      url: "https://github.com/peetzweg/opendisplay", label: "github.com/peetzweg/opendisplay",
+      license: "GPL-3.0", licenseUrl: "https://github.com/peetzweg/opendisplay/blob/HEAD/LICENSE",
+      copyright: "© 2026 Philip Poloczek"
+    },
+    req: "macOS 14 or later · Windows 10/11 and Linux versions also available (Windows is in beta)",
+    reqKo: "macOS 14 이상 · Windows 10·11과 Linux용도 있음(Windows용은 베타)",
+    links: [
+      { label: "Download from GitHub", labelKo: "GitHub에서 내려받기", url: "https://github.com/peetzweg/opendisplay/releases/latest" },
+      { label: "User guide", labelKo: "설명서(영어)", url: "https://github.com/peetzweg/opendisplay#readme" }
+    ],
+    note: "A charge-only USB cable does not work; use a data cable.",
+    noteKo: "충전 전용 USB 케이블로는 연결되지 않으니 데이터 케이블을 쓰세요.",
+    icon: "assets/img/software/opendisplay-icon.png",
+    shot: "assets/img/software/opendisplay.webp"
+  },
+  {
+    id: "puremac",
+    external: true,
+    name: "PureMac",
+    type: "Mac cleaner", typeKo: "맥 정리",
+    author: "momenbasel and PureMac contributors",
+    desc: "Clears caches, removes apps with their leftover files and finds duplicate files on a Mac. No subscription.",
+    descKo: "맥의 캐시를 정리하고, 앱을 남은 파일까지 함께 지우고, 중복 파일을 찾아 줍니다. 구독이 없습니다.",
+    features: [
+      "Shows what will be removed so you can review it first",
+      "Finds files left behind by apps you already deleted",
+      "Shows what takes up the most disk space"
+    ],
+    featuresKo: [
+      "지울 항목을 먼저 보여 주어 확인 후 정리",
+      "이미 지운 앱이 남긴 파일 찾기",
+      "디스크를 많이 차지하는 항목 표시"
+    ],
+    source: {
+      url: "https://github.com/momenbasel/PureMac", label: "github.com/momenbasel/PureMac",
+      license: "MIT License", licenseUrl: "https://github.com/momenbasel/PureMac/blob/HEAD/LICENSE",
+      copyright: "© 2026 PureMac Contributors"
+    },
+    req: "macOS 13 or later · No Korean interface",
+    reqKo: "macOS 13 이상 · 한국어 화면 없음",
+    links: [
+      { label: "Download from GitHub", labelKo: "GitHub에서 내려받기", url: "https://github.com/momenbasel/PureMac/releases/latest" },
+      { label: "User guide", labelKo: "설명서(영어)", url: "https://github.com/momenbasel/PureMac#readme" }
+    ],
+    note: "Some cleanup deletes files permanently instead of moving them to the Trash. Check the list before you confirm.",
+    noteKo: "일부 정리는 휴지통을 거치지 않고 바로 지워집니다. 목록을 확인한 뒤 실행하세요.",
+    icon: "assets/img/software/puremac-icon.png",
+    shot: "assets/img/software/puremac.webp"
   }
 ];
