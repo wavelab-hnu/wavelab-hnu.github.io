@@ -5,7 +5,7 @@
   <script>try{var l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("wave-lang");document.documentElement.lang=l==="ko"?"ko":"en"}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-ko="소프트웨어 | WAVE Lab">Software | WAVE Lab</title>
-  <meta name="description" content="Programs and tools made at WAVE Lab, Hannam University, free to download and use.">
+  <meta name="description" content="Free programs and tools: made at WAVE Lab, Hannam University, or open-source software we recommend.">
   <link rel="icon" href="assets/img/logo.svg?v=2" type="image/svg+xml">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <link rel="stylesheet" href="assets/css/style.css?v=202612121600">
@@ -23,6 +23,7 @@
     .sw-head h2 em { margin-left: 8px; font-style: normal; font-size: .95rem; font-weight: 600; color: var(--teal); }
     .sw-meta { margin-top: 3px; font-size: .84rem; color: var(--muted); }
     .sw-type { display: inline-block; margin-right: 8px; padding: 1px 9px; border-radius: 999px; background: var(--teal-light); color: var(--teal); font-weight: 700; font-size: .76rem; }
+    .sw-type.ext { background: #eef1f5; color: #4a5766; }
     .sw-body p { margin: 0 0 10px; color: #34414f; }
     .sw-feat { margin: 0 0 18px; padding-left: 1.15em; color: #34414f; font-size: .95rem; }
     .sw-feat li { margin: 3px 0; }
@@ -56,7 +57,7 @@
       <div class="container">
         <span data-ko="소프트웨어" class="eyebrow">Software</span>
         <h1 data-ko="프로그램과 도구">Programs &amp; Tools</h1>
-        <p data-ko="연구실에서 직접 만든 프로그램입니다. 누구나 무료로 받아 쓸 수 있습니다.">Programs made in the lab, free to download and use.</p>
+        <p data-ko="연구실에서 직접 만든 프로그램과 추천하는 외부 오픈소스 프로그램입니다. 누구나 무료로 받아 쓸 수 있습니다.">Programs made in the lab and open-source software we recommend, all free to use.</p>
       </div>
     </section>
 
@@ -69,22 +70,25 @@
   </main>
 
   <footer id="site-footer"></footer>
-  <script src="assets/js/data.js?v=202612132330"></script>
+  <script src="assets/js/data.js?v=202612221700"></script>
   <script src="assets/js/main.js?v=202612132330"></script>
   <script>
   (function () {
     const W = window.WAVE || { t: (en) => en, f: (o, k) => o[k] }, T = W.t, F = W.f;
     const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const safe = (u) => (/^(apps|assets)\/[\w./-]+$/.test(u || "") && !/\.\./.test(u) ? u : "");   // files inside this site only
+    const web = (u) => (/^https:\/\/[\w.-]+\/[\w./#-]*$/.test(u || "") ? u : "");                                        // official pages of outside programs
     const el = document.getElementById("software");
     const list = window.SOFTWARE || [];
     if (!list.length) { el.innerHTML = `<p class="sw-empty">${T("Nothing here yet.", "아직 올라온 프로그램이 없습니다.")}</p>`; return; }
     el.innerHTML = list.map((s) => {
-      const url = safe(s.url), file = safe(s.download), shot = safe(s.shot), icon = safe(s.icon);
+      const url = safe(s.url), file = safe(s.download), shot = safe(F(s, "shot")), icon = safe(s.icon);
       const name = esc(F(s, "name")), ko = s.nameKo && !W.ko ? `<em lang="ko">${esc(s.nameKo)}</em>` : "";
       const author = esc(F(s, "author") || ""), mail = /^[\w.+-]+@[\w-]+(\.[\w-]+)+$/.test(s.contact || "") ? s.contact : "";
       const meta = [s.version ? "v" + esc(s.version) : "", esc(s.date), author ? T("Made by " + author, author + " 제작") : ""].filter(Boolean).join(" · ");
       const pic = shot ? `<img src="${shot}" alt="${T("Screenshot of", "화면:")} ${name}" loading="lazy">` : (icon ? `<img src="${icon}" alt="">` : "");
+      const src = s.source && web(s.source.url) ? s.source : null;
+      const out = (u, text, cls) => `<a${cls ? ` class="${cls}"` : ""} href="${web(u)}" target="_blank" rel="noopener">${esc(text)}</a>`;
       return `
         <article class="sw" id="${esc(s.id)}">
           ${url ? `<a class="sw-shot${shot ? "" : " none"}" href="${url}" tabindex="-1" aria-hidden="true">${pic}</a>` : `<div class="sw-shot${shot ? "" : " none"}">${pic}</div>`}
@@ -93,7 +97,7 @@
               ${icon ? `<img src="${icon}" alt="">` : ""}
               <div>
                 <h2>${name}${ko}</h2>
-                <div class="sw-meta"><span class="sw-type">${esc(F(s, "type"))}</span>${meta}</div>
+                <div class="sw-meta"><span class="sw-type">${esc(F(s, "type"))}</span>${s.external ? `<span class="sw-type ext">${T("Outside open source", "외부 오픈소스")}</span>` : ""}${meta}</div>
               </div>
             </div>
             <p>${esc(F(s, "desc"))}</p>
@@ -103,11 +107,19 @@
               <p>${esc(F(s, "message"))}${mail ? ` <a href="mailto:${mail}">${mail}</a>` : ""}</p>
               ${author ? `<span class="sw-msg-by">${author}</span>` : ""}
             </div>` : ""}
+            ${src ? `<div class="sw-msg">
+              <span class="sw-msg-label">${T("Source", "출처")}</span>
+              <p>${T("Not made by WAVE Lab. Developed and distributed by", "WAVE Lab이 만든 프로그램이 아닙니다. 개발·배포:")} ${author}<br>
+              ${out(src.url, src.label)} · ${out(src.licenseUrl, src.license)}<br>
+              ${esc(src.copyright)}<br>
+              ${T("The icon and image on this card are from the " + name + " repository.", name + " 저장소의 아이콘과 이미지를 사용했습니다.")}</p>
+            </div>` : ""}
             ${s.req ? `<p class="sw-req">${esc(F(s, "req"))}</p>` : ""}
             <div class="sw-actions">
               ${url ? `<a class="btn btn-primary" href="${url}">${T("Open", "열기")} ${name}</a>` : ""}
               ${file ? `<a class="btn ${url ? "btn-outline" : "btn-primary"}" href="${file}" download data-dl="${esc(s.id)}">${esc(F(s, "downloadLabel") || T("Download", "내려받기"))}</a>` : ""}
               ${file ? `<span class="sw-file">${esc(file.split("/").pop())}${s.size ? " · " + esc(s.size) : ""}<span data-count="${esc(s.id)}" hidden></span></span>` : ""}
+              ${(s.links || []).filter((l) => web(F(l, "url"))).map((l, i) => out(F(l, "url"), F(l, "label"), "btn " + (i ? "btn-outline" : "btn-primary"))).join("")}
             </div>
             ${s.note ? `<p class="sw-warn">${esc(F(s, "note"))}</p>` : ""}
           </div>
