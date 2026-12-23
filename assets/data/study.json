@@ -1,5 +1,63 @@
 [
   {
+    "id": "2026-12-24",
+    "date": "2026-12-24",
+    "theme": "Vision & Sensing",
+    "title": "Evaluation of high-intensity rainfall observations from personal weather stations in the Netherlands",
+    "authors": "Rombeek, N., Hrachowitz, M., Droste, A., Uijlenhoet, R.",
+    "journal": "Hydrology and Earth System Sciences",
+    "volume": "29",
+    "pages": "4585-4606",
+    "year": 2025,
+    "doi": "10.5194/hess-29-4585-2025",
+    "license": "CC BY 4.0",
+    "figure": {
+      "src": "assets/img/study/2026-12-24.webp",
+      "caption": "Rainfall from groups of home weather stations (vertical axis, after correction) against the nearby official station (horizontal axis) for the largest 1 h (top) and 24 h (bottom) events in winter (left) and summer (right). Large dots are group averages, vertical bars show the range within each group, and orange circles mark examples of outliers; the closer a dot is to the dashed line, the better the agreement.",
+      "captionKo": "겨울(왼쪽)과 여름(오른쪽)의 가장 큰 1시간(위)·24시간(아래) 강우 사상에 대해, 가정용 기상관측기 묶음의 보정 후 강우량(세로축)을 인근 공식 관측소의 강우량(가로축)과 비교한 그림입니다. 큰 점은 묶음의 평균, 세로 막대는 묶음 안의 범위, 주황색 원은 이상치의 예를 나타내며, 점이 점선에 가까울수록 두 관측이 잘 일치합니다.",
+      "credit": "Figure 8 from Rombeek et al. (2025), Hydrology and Earth System Sciences, CC BY 4.0."
+    },
+    "tldr": "Home rain gauges in the Netherlands caught about 36 % too little rain in the heaviest one-hour events, but averaging neighbouring gauges and applying two simple corrections cut the average error to about 5 %, although the most extreme downpours were still missed.",
+    "background": "Flood forecasts for small, fast-reacting catchments need rainfall data that are detailed in both space and time. Official rain gauges are accurate but far apart, and weather radar tends to underestimate rainfall. Personal weather stations (PWSs) bought by citizens form a network about 100 times denser than the official automatic one in the Netherlands, but they are often not installed or maintained to professional standards. How well they perform in heavy rain, across seasons and durations, had not been tested systematically over many years.",
+    "approach": "The authors compared Netatmo home rain gauges with 11 automatic weather stations of the Dutch meteorological institute (KNMI) for 2018–2023. For each official station they took the 10 largest rainfall totals per season for durations of 1, 3, 6 and 24 h, giving 1760 events. Suspicious readings, such as false zeros and unrealistically high values, were removed by comparing each home gauge with its neighbours, and the 5 to 10 closest gauges within 10 km were averaged. Two corrections followed: an areal reduction factor, because an average over an area is lower than the peak at a single point, and a fixed factor of 1.22 for the instrument's own underestimation.",
+    "findings": [
+      "Without correction, the home gauges underestimated rainfall by about 36 % for 1 h events and about 19 % for 24 h events.",
+      "For 1 h events, accounting for the spatial variability of rain reduced the average bias from −36 % to −22 %, and the 1.22 instrument factor brought it to about −5 %; for 3 h and longer the bias was close to zero.",
+      "Agreement was best for 24 h totals in winter and autumn, with correlations of 0.85 and 0.86; for 1 h events, correlations ranged from 0.43 to 0.74 depending on the season.",
+      "Most home gauges could capture intensities up to about 30 mm/h, but the most intense spring and summer storms were missed, probably largely because such storms are very local and partly because tipping-bucket gauges undercatch in intense rain.",
+      "Some winter events were recorded as almost no precipitation, probably because it fell in frozen form and the gauges are unheated; the stations' own temperature sensors could help flag such cases."
+    ],
+    "relevance": "Short, local downpours can flood a street or a small stream while the nearest official gauge records much less rain. This study shows that inexpensive gauges in gardens and on balconies can help fill the gaps, as long as the data are checked against neighbours and corrected. In Korea, where summer monsoon and typhoon rain can be intense and many small basins are ungauged, the idea is attractive, but the correction factors would need to be tested locally because they were derived for Dutch rainfall. The wider lesson is that many imperfect sensors can be useful together, provided we know when they fail.",
+    "keywords": [
+      "personal weather stations",
+      "crowdsourced rainfall",
+      "heavy rainfall",
+      "bias correction",
+      "quality control",
+      "Netherlands"
+    ],
+    "titleKo": "네덜란드 개인 기상관측소의 고강도 강우 관측 평가",
+    "tldrKo": "네덜란드의 가정용 우량계는 가장 강한 1시간 강우 사상에서 비를 약 36 % 적게 관측했지만, 이웃한 우량계를 평균하고 간단한 보정 두 가지를 적용하자 평균 오차가 약 5 %로 줄었습니다. 다만 가장 극단적인 폭우는 여전히 포착하지 못했습니다.",
+    "backgroundKo": "빠르게 반응하는 작은 유역의 홍수를 예측하려면 공간적으로나 시간적으로 상세한 강우 자료가 필요합니다. 공식 우량계는 정확하지만 서로 멀리 떨어져 있고, 기상레이더는 강우를 과소추정하는 경향이 있습니다. 시민이 구입해 설치한 개인 기상관측소(PWS)는 네덜란드에서 공식 자동 관측망보다 약 100배 촘촘한 관측망을 이루지만, 전문적인 기준에 맞게 설치되거나 관리되지 않는 경우가 많습니다. 이러한 관측소가 강한 비를 계절과 지속기간에 따라 얼마나 잘 관측하는지는 여러 해에 걸쳐 체계적으로 검증된 적이 없었습니다.",
+    "approachKo": "저자들은 2018–2023년에 대해 Netatmo 가정용 우량계를 네덜란드 왕립기상연구소(KNMI)의 자동기상관측소 11곳과 비교했습니다. 공식 관측소마다 계절별로 지속기간 1, 3, 6, 24시간의 가장 큰 강우량 10개씩을 골라 모두 1760개 사상을 얻었습니다. 잘못된 0 값이나 비현실적으로 큰 값처럼 의심스러운 자료는 각 가정용 우량계를 이웃 우량계와 비교하여 제거했고, 10 km 이내의 가장 가까운 우량계 5–10개를 평균했습니다. 이어서 두 가지 보정을 적용했습니다. 하나는 면적 평균이 한 지점의 최댓값보다 작다는 점을 고려하는 면적감소계수(areal reduction factor)이고, 다른 하나는 기기 자체의 과소관측을 보정하는 고정 계수 1.22입니다.",
+    "findingsKo": [
+      "보정하지 않으면 가정용 우량계는 1시간 사상에서 약 36 %, 24시간 사상에서 약 19 % 강우를 과소추정했습니다.",
+      "1시간 사상에서는 강우의 공간 변동성을 고려하자 평균 편향이 −36 %에서 −22 %로 줄었고, 기기 보정계수 1.22를 적용하자 약 −5 %가 되었습니다. 3시간 이상에서는 편향이 0에 가까웠습니다.",
+      "겨울과 가을의 24시간 강우량에서 가장 잘 일치하여 상관계수가 각각 0.85와 0.86이었고, 1시간 사상의 상관계수는 계절에 따라 0.43–0.74였습니다.",
+      "대부분의 가정용 우량계는 약 30 mm/h까지의 강우강도를 포착할 수 있었지만, 봄과 여름의 가장 강한 호우는 놓쳤습니다. 이는 상당 부분 그런 호우가 매우 국지적이기 때문이며, 일부는 강한 비에서 전도형(tipping-bucket) 우량계가 비를 적게 관측하기 때문으로 보입니다.",
+      "일부 겨울 사상에서는 강수가 거의 없는 것으로 기록되었는데, 강수가 언 상태로 내렸고 우량계에 가열 장치가 없기 때문으로 보입니다. 관측기에 있는 온도 센서가 이런 경우를 가려내는 데 도움이 될 수 있습니다."
+    ],
+    "relevanceKo": "짧고 국지적인 폭우는 가장 가까운 공식 우량계에 훨씬 적은 비가 기록되는 동안에도 거리나 작은 하천을 범람시킬 수 있습니다. 이 연구는 이웃 자료와 비교해 점검하고 보정한다면 마당과 발코니에 놓인 저렴한 우량계가 관측 공백을 메우는 데 도움이 될 수 있음을 보여 줍니다. 여름 장마와 태풍의 비가 강하고 미계측 소유역이 많은 한국에서도 매력적인 방법이지만, 보정계수는 네덜란드 강우에 대해 구한 값이므로 현지 검증이 필요합니다. 더 넓게 보면, 언제 틀리는지를 알고 있다면 불완전한 센서도 여럿이 모여 유용할 수 있다는 교훈을 줍니다.",
+    "keywordsKo": [
+      "개인 기상관측소",
+      "크라우드소싱 강우",
+      "호우",
+      "편향 보정",
+      "품질관리",
+      "네덜란드"
+    ]
+  },
+  {
     "id": "2026-12-23",
     "date": "2026-12-23",
     "theme": "AI Forecasting",
