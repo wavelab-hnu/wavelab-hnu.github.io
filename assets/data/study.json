@@ -1,5 +1,63 @@
 [
   {
+    "id": "2026-12-26",
+    "date": "2026-12-26",
+    "theme": "Hydrology",
+    "title": "Drought decreases annual streamflow response to precipitation, especially in arid regions",
+    "authors": "Matanó, A., Hamed, R., Brunner, M. I., Barendrecht, M. H., Van Loon, A. F.",
+    "journal": "Hydrology and Earth System Sciences",
+    "volume": "29",
+    "pages": "2749-2764",
+    "year": 2025,
+    "doi": "10.5194/hess-29-2749-2025",
+    "license": "CC BY 4.0",
+    "figure": {
+      "src": "assets/img/study/2026-12-26.webp",
+      "caption": "How strongly each type of drought changes the share of precipitation that becomes streamflow, (a) for all catchments and (b) by climate type. Bars to the left mean less streamflow for the same precipitation; “lag1” is the effect of drought in the previous year. METEO, SM and HYDRO are meteorological, soil moisture and hydrological drought, and NDVI is a vegetation greenness anomaly.",
+      "captionKo": "가뭄 유형별로 강수 중 하천유량이 되는 비율이 얼마나 달라지는지를 (a) 전체 유역과 (b) 기후 유형별로 나타낸 그림입니다. 막대가 왼쪽으로 길수록 같은 강수에 대한 하천유량이 더 적다는 뜻이며, “lag1”은 전년도 가뭄의 영향입니다. METEO, SM, HYDRO는 각각 기상학적 가뭄, 토양수분 가뭄, 수문학적 가뭄이고, NDVI는 식생 활력도의 편차입니다.",
+      "credit": "Figure 2 from Matanó et al. (2025), Hydrology and Earth System Sciences, CC BY 4.0."
+    },
+    "tldr": "Across thousands of catchments worldwide, a smaller share of precipitation turns into streamflow during drought, about 20 % less than normal in soil moisture or streamflow droughts, but most of this effect is gone one year later.",
+    "background": "After a long dry spell, the same amount of rain may produce less river flow than usual, because part of the water first refills dry soil and groundwater. This makes streamflow harder to predict during and after drought. Earlier studies looked mostly at Australia and California and at a lack of rainfall alone, so it was unclear how the type, severity and duration of drought matter in other climates.",
+    "approach": "The authors combined streamflow records from the global GSIM archive with precipitation (MSWEP), soil moisture (GLEAM), total water storage (GRACE), surface water extent (Landsat) and a vegetation index (NDVI), using records of 25 to 34 years between 1980 and 2016. For each catchment they calculated the annual streamflow–precipitation ratio, the fraction of precipitation that becomes streamflow within a year. Drought was defined with monthly thresholds, starting at the 15th percentile. For 4487 catchments whose ratio was stationary, statistical panel models estimated the effect of each drought type in the same year and the following year. For 1107 catchments with a non-stationary ratio, the authors searched for abrupt, lasting shifts and checked whether these coincided with drought.",
+    "findings": [
+      "Droughts with streamflow or soil moisture below the 15th percentile lowered the streamflow response to precipitation by around 20 % compared with the historical norm; one year after the drought the decrease was only about 2 %.",
+      "Hydrological drought had the strongest effect overall. Arid regions were the exception: there soil moisture drought mattered most, with a 30 % decrease in the ratio for each one-standard-deviation increase in its severity.",
+      "Snow-influenced and polar catchments changed less, which the authors link to their high water storage and to snowmelt that can refill it.",
+      "Abrupt shifts in the ratio were found in 197 catchments, and 183 of them occurred during drought conditions. The shifts went both ways: upward shifts followed long droughts that spread into soil moisture and the wider hydrological system, while downward shifts were usually linked to shorter, intense dry periods.",
+      "Among human-influenced catchments (those with reservoirs) that shifted, 70 % shifted downward, compared with about 48 % of the undisturbed ones. The authors suggest that changes in reservoir operation during drought may play a part."
+    ],
+    "relevance": "Rain after a drought does not refill rivers and reservoirs as quickly as people may expect, so water managers should be careful about lifting restrictions after the first storms. In Korea, where dry springs are followed by monsoon rain, soil moisture and groundwater conditions are worth checking alongside rainfall totals. Asia is underrepresented in the data and the analysis uses annual values, so the percentages should not be applied directly to a Korean catchment or a single storm. For students, the study shows that the runoff ratio is not a fixed property of a catchment but varies with how dry it has been.",
+    "keywords": [
+      "drought",
+      "runoff ratio",
+      "streamflow",
+      "soil moisture",
+      "panel data model",
+      "catchment response"
+    ],
+    "titleKo": "가뭄은 강수에 대한 연간 하천유량 반응을 감소시키며, 건조 지역에서 특히 그러하다",
+    "tldrKo": "전 세계 수천 개 유역에서 가뭄 중에는 강수 가운데 하천유량이 되는 비율이 줄어듭니다. 토양수분 가뭄이나 하천유량 가뭄에서는 평소보다 약 20 % 줄지만, 이 영향은 1년 뒤에는 대부분 사라집니다.",
+    "backgroundKo": "오랜 건조기 뒤에는 같은 양의 비가 와도 하천유량이 평소보다 적을 수 있습니다. 물의 일부가 마른 토양과 지하수를 먼저 채우기 때문입니다. 이 때문에 가뭄 중과 가뭄 후에는 하천유량을 예측하기가 더 어렵습니다. 기존 연구는 주로 호주와 캘리포니아를 대상으로 강우 부족만을 다루었기 때문에, 다른 기후에서 가뭄의 유형, 심도, 지속기간이 어떤 영향을 주는지는 분명하지 않았습니다.",
+    "approachKo": "저자들은 전 지구 GSIM 자료의 하천유량 기록에 강수(MSWEP), 토양수분(GLEAM), 총 물 저장량(GRACE), 지표수 면적(Landsat), 식생지수(NDVI)를 결합했으며, 1980년부터 2016년 사이의 25~34년 길이 기록을 사용했습니다. 유역마다 연간 하천유량–강수 비율, 즉 한 해 동안 강수 중 하천유량이 되는 비율을 계산했습니다. 가뭄은 15 백분위수부터 시작하는 월별 임계값으로 정의했습니다. 이 비율이 정상성(stationarity)을 보인 4487개 유역에서는 통계적 패널 모형으로 가뭄 유형별 당해 연도와 이듬해의 영향을 추정했습니다. 비율이 비정상성을 보인 1107개 유역에서는 갑작스럽고 지속적인 변화를 찾고, 그 변화가 가뭄과 겹치는지 확인했습니다.",
+    "findingsKo": [
+      "하천유량이나 토양수분이 15 백분위수 아래로 내려간 가뭄에서는 강수에 대한 하천유량 반응이 과거 평균적인 수준보다 약 20 % 줄었습니다. 가뭄 1년 뒤에는 감소 폭이 약 2 %에 그쳤습니다.",
+      "전체적으로는 수문학적 가뭄의 영향이 가장 컸습니다. 예외는 건조 지역으로, 이곳에서는 토양수분 가뭄의 영향이 가장 커서 그 심도가 1 표준편차 커질 때마다 비율이 30 % 감소했습니다.",
+      "눈의 영향을 받는 유역과 극지 유역은 변화가 더 작았습니다. 저자들은 이를 높은 물 저장 능력과 그 저장량을 다시 채울 수 있는 융설로 설명합니다.",
+      "비율의 갑작스러운 변화는 197개 유역에서 발견되었고, 그중 183개는 가뭄 상태에서 발생했습니다. 변화는 양방향으로 나타났습니다. 증가 변화는 토양수분과 수문 시스템 전반으로 퍼진 긴 가뭄 뒤에 나타났고, 감소 변화는 대체로 짧고 강한 건조기와 관련이 있었습니다.",
+      "변화가 나타난 유역 가운데 인위적 영향을 받는 유역(저수지가 있는 유역)에서는 70 %가 감소 방향이었고, 교란되지 않은 유역에서는 약 48 %가 감소 방향이었습니다. 저자들은 가뭄 때의 저수지 운영 변화가 한 원인일 수 있다고 봅니다."
+    ],
+    "relevanceKo": "가뭄 뒤에 내리는 비는 사람들의 기대만큼 빠르게 하천과 저수지를 채우지 못합니다. 따라서 물 관리자는 첫 호우 뒤에 물 사용 제한을 푸는 데 신중해야 합니다. 건조한 봄에 이어 장맛비가 내리는 한국에서도 강우 총량과 함께 토양수분과 지하수 상태를 확인할 필요가 있습니다. 다만 이 자료에는 아시아 유역이 적게 포함되어 있고 분석도 연 단위 값을 사용하므로, 제시된 백분율을 한국의 유역이나 개별 호우에 그대로 적용해서는 안 됩니다. 학생들에게 이 연구는 유출률이 유역의 고정된 특성이 아니라 유역이 얼마나 건조했는지에 따라 달라진다는 점을 보여 줍니다.",
+    "keywordsKo": [
+      "가뭄",
+      "유출률",
+      "하천유량",
+      "토양수분",
+      "패널 자료 모형",
+      "유역 반응"
+    ]
+  },
+  {
     "id": "2026-12-25",
     "date": "2026-12-25",
     "theme": "Earth Observation",
