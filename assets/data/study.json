@@ -1,5 +1,63 @@
 [
   {
+    "id": "2026-12-27",
+    "date": "2026-12-27",
+    "theme": "AI Forecasting",
+    "title": "Exploring the ability of LSTM-based hydrological models to simulate streamflow time series for flood frequency analysis",
+    "authors": "Martel, J.-L., Arsenault, R., Turcotte, R., Castañeda-Gonzalez, M., Brissette, F., Armstrong, W., Mailhot, E., Pelletier-Dumont, J., Lachance-Cloutier, S., Rondeau-Genesse, G., Caron, L.-P.",
+    "journal": "Hydrology and Earth System Sciences",
+    "volume": "29",
+    "pages": "4951-4968",
+    "year": 2025,
+    "doi": "10.5194/hess-29-4951-2025",
+    "license": "CC BY 4.0",
+    "figure": {
+      "src": "assets/img/study/2026-12-27.webp",
+      "caption": "Test-period results for 88 catchments in Quebec. The left column shows overall streamflow skill (KGE, higher is better) and the right column shows the error in the largest daily flow of each year (NRMSE of Qx1day, lower is better). From top to bottom: scores of all eight models, the best model at each catchment, and a direct comparison of HYDROTEL (orange) with LSTM-Combined (green).",
+      "captionKo": "퀘벡 88개 유역의 테스트 기간 결과입니다. 왼쪽 열은 전반적인 하천유량 모의 성능(KGE, 높을수록 좋음), 오른쪽 열은 매년 가장 큰 일유량의 오차(Qx1day의 NRMSE, 낮을수록 좋음)를 나타냅니다. 위에서부터 8개 모형 전체의 점수, 유역별 최우수 모형, HYDROTEL(주황색)과 LSTM-Combined(초록색)의 직접 비교입니다.",
+      "credit": "Figure 3 from Martel et al. (2025), Hydrology and Earth System Sciences, CC BY 4.0."
+    },
+    "tldr": "In 88 Canadian catchments, a basic LSTM simulated yearly flood peaks about as well as a traditional hydrological model, and feeding that model's output into the LSTM did better than either one alone.",
+    "background": "Bridges, dams and floodplain maps are designed for rare events such as the 100-year flood, which engineers estimate from long streamflow records. Many gauges have only short records, so models are used to extend them. LSTM networks simulate daily streamflow well, but large floods are rare by definition, so the network sees few examples of the very events that matter most for design.",
+    "approach": "The authors used daily streamflow from 88 catchments in southern Quebec, Canada, each with at least 10 years of data between 1979 and 2017. Their reference LSTM used ERA5 weather data and 24 catchment descriptors. Six variants then added a second weather dataset, simulations from the hydrological model HYDROTEL, multi-head attention, extra copies of the top 1 % of flows, data from 500 more catchments, or a combination of several of these. For each catchment, the first 60 % of the record was used for training, the next 20 % for validation and the last 20 % for testing, while HYDROTEL was calibrated on the whole period. Models were compared on overall skill (KGE) and on the error in the largest daily flow of each year, and a flood frequency analysis was carried out for four catchments.",
+    "findings": [
+      "All LSTM variants had better overall streamflow skill (KGE) than HYDROTEL, even though HYDROTEL had been calibrated on data that included the test period.",
+      "The combined model, which used HYDROTEL simulations, extra weather data and attention, performed best. It beat HYDROTEL in 95.5 % of catchments for KGE and in 72.7 % for annual peak flow error.",
+      "For annual peaks, no single model won everywhere: the combined model ranked first in 28.4 % of catchments and HYDROTEL in 18.2 %.",
+      "Adding HYDROTEL simulations was the most helpful single change. Repeating the top 1 % of flows in the training data made results worse than the basic LSTM, and attention brought little gain.",
+      "In the four catchments tested, flood frequency curves from both HYDROTEL and the combined model stayed within the uncertainty bounds of the observations, but the combined model tended to match or underestimate the observed curve."
+    ],
+    "relevance": "Design floods decide how high a levee is built or how wide a bridge opening must be, so better ways to extend short records affect public safety directly. The study suggests that AI and traditional hydrological models work best together, not as replacements for each other. This idea is of interest in Korea, where many small basins have short records or none, but it needs local testing: floods in the Quebec catchments are mostly driven by snowmelt, while Korean floods come mainly from monsoon rain and typhoons. Data from each target catchment were also kept in the training set, so the results do not yet show how well the method works at a site with no gauge.",
+    "keywords": [
+      "LSTM",
+      "flood frequency analysis",
+      "peak streamflow",
+      "hybrid model",
+      "HYDROTEL",
+      "design flood"
+    ],
+    "titleKo": "홍수빈도해석을 위한 하천유량 시계열 모의에서 LSTM 기반 수문모형의 능력 탐구",
+    "tldrKo": "캐나다 88개 유역에서 기본 LSTM은 연 최대 홍수를 기존 수문모형과 비슷한 수준으로 모의했으며, 그 수문모형의 결과를 LSTM에 입력하면 둘 중 하나만 쓸 때보다 더 좋은 성능을 보였습니다.",
+    "backgroundKo": "교량, 댐, 홍수범람지도는 100년 빈도 홍수와 같은 드문 사건을 기준으로 설계하며, 기술자들은 긴 하천유량 기록으로 이를 추정합니다. 그러나 기록이 짧은 관측소가 많아 모형으로 기록을 연장합니다. LSTM 신경망은 일 하천유량을 잘 모의하지만, 큰 홍수는 정의상 드물기 때문에 설계에 가장 중요한 사건을 학습할 사례가 적습니다.",
+    "approachKo": "저자들은 캐나다 퀘벡 남부 88개 유역의 일 하천유량을 사용했으며, 각 유역은 1979년부터 2017년 사이에 최소 10년의 자료를 갖고 있습니다. 기준 LSTM은 ERA5 기상자료와 24개 유역 특성인자를 사용했습니다. 여기에 두 번째 기상자료, 수문모형 HYDROTEL의 모의 결과, 멀티헤드 어텐션(multi-head attention), 상위 1 % 유량의 복제 자료, 500개 추가 유역의 자료, 또는 이 가운데 여러 요소의 조합을 더한 6개 변형 모형을 만들었습니다. 유역마다 기록의 처음 60 %는 학습, 다음 20 %는 검증, 마지막 20 %는 테스트에 사용했고, HYDROTEL은 전체 기간으로 보정했습니다. 전반적인 성능(KGE)과 매년 가장 큰 일유량의 오차로 모형을 비교했으며, 4개 유역에서는 홍수빈도해석을 수행했습니다.",
+    "findingsKo": [
+      "HYDROTEL은 테스트 기간이 포함된 자료로 보정했는데도, 모든 LSTM 변형 모형의 전반적인 하천유량 모의 성능(KGE)이 HYDROTEL보다 좋았습니다.",
+      "HYDROTEL 모의 결과, 추가 기상자료, 어텐션을 함께 사용한 결합 모형의 성능이 가장 좋았습니다. 이 모형은 KGE 기준으로 95.5 %, 연 첨두유량 오차 기준으로 72.7 %의 유역에서 HYDROTEL을 앞섰습니다.",
+      "연 첨두유량에서는 모든 유역에서 가장 좋은 단일 모형이 없었습니다. 결합 모형은 28.4 %, HYDROTEL은 18.2 %의 유역에서 1위였습니다.",
+      "단일 변경으로는 HYDROTEL 모의 결과를 추가한 것이 가장 효과적이었습니다. 학습 자료에서 상위 1 % 유량을 반복하면 기본 LSTM보다 결과가 나빠졌고, 어텐션의 효과는 작았습니다.",
+      "시험한 4개 유역에서 HYDROTEL과 결합 모형의 홍수빈도곡선은 모두 관측값의 불확실성 범위 안에 있었지만, 결합 모형은 관측 곡선과 일치하거나 이를 과소추정하는 경향이 있었습니다."
+    ],
+    "relevanceKo": "설계홍수량은 제방을 얼마나 높게 쌓고 교량 아래 통수 폭을 얼마나 넓게 할지를 결정하므로, 짧은 기록을 더 잘 연장하는 방법은 시민의 안전과 직결됩니다. 이 연구는 AI와 기존 수문모형이 서로를 대체하기보다 함께 쓰일 때 가장 효과적임을 시사합니다. 기록이 짧거나 없는 소유역이 많은 한국에서도 관심을 가질 만한 방법이지만, 국내 검증이 필요합니다. 퀘벡 유역의 홍수는 주로 융설로 발생하는 반면, 한국의 홍수는 주로 장맛비와 태풍으로 발생하기 때문입니다. 또한 대상 유역의 자료가 학습 자료에 포함되어 있으므로, 이 결과만으로는 관측소가 없는 지점에서 이 방법이 얼마나 잘 작동하는지 알 수 없습니다.",
+    "keywordsKo": [
+      "LSTM",
+      "홍수빈도해석",
+      "첨두유량",
+      "하이브리드 모형",
+      "HYDROTEL",
+      "설계홍수량"
+    ]
+  },
+  {
     "id": "2026-12-26",
     "date": "2026-12-26",
     "theme": "Hydrology",
