@@ -1,5 +1,63 @@
 [
   {
+    "id": "2026-12-28",
+    "date": "2026-12-28",
+    "theme": "Vision & Sensing",
+    "title": "Evaporation measurements using commercial microwave links as scintillometers",
+    "authors": "van der Valk, L. D., Hartogensis, O. K., Coenders-Gerrits, M., Hut, R. W., Uijlenhoet, R.",
+    "journal": "Hydrology and Earth System Sciences",
+    "volume": "29",
+    "pages": "6589-6606",
+    "year": 2025,
+    "doi": "10.5194/hess-29-6589-2025",
+    "license": "CC BY 4.0",
+    "figure": {
+      "src": "assets/img/study/2026-12-28.webp",
+      "caption": "Typical daytime cycle of latent heat flux (LvE, the energy used by evaporation) for each month from April to September 2024. Coloured lines are three ways of using the mobile-phone link (CML), and black lines are the two reference systems: scintillometers (solid) and eddy covariance (dashed). The link follows the daily rise and fall well but gives values that are too high.",
+      "captionKo": "2024년 4월부터 9월까지 월별로 나타낸 잠열속(LvE, 증발에 쓰이는 에너지)의 전형적인 낮 시간 변화입니다. 색선은 이동통신 링크(CML)를 이용한 세 가지 방법, 검은 선은 두 기준 관측 시스템인 섬광계(실선)와 에디공분산(점선)입니다. 링크는 하루 중의 증가와 감소를 잘 따라가지만 값을 실제보다 크게 추정합니다.",
+      "credit": "Figure 4 from van der Valk et al. (2025), Hydrology and Earth System Sciences, CC BY 4.0."
+    },
+    "tldr": "A radio link once used in a Dutch mobile-phone network could track evaporation over a grass field through the day, but it tended to overestimate it, and the results depended strongly on good radiation data.",
+    "background": "Evaporation returns water from the land to the air, yet it is measured directly at only a few places. Satellites cover more ground, but they estimate evaporation indirectly and clouds can get in the way. Mobile-phone networks already contain a very large number of radio links between towers, and these links are already used to measure rainfall. If the same links could also sense evaporation, they could fill gaps where no weather instruments exist.",
+    "approach": "The authors installed a 38 GHz Nokia link, formerly part of a mobile-phone network, over an 856 m path at the Ruisdael Observatory near Cabauw, the Netherlands, and used daytime data from 1 April to 1 October 2024. Moving pockets of warm and moist air make the received signal flicker, an effect called scintillation, and the strength of this flicker can be converted into heat and evaporation fluxes. Because the link adds its own noise, two noise corrections were tested. The flux was then calculated either by pairing the link with an optical scintillometer (two-wavelength method) or by using the link with an energy balance, with net radiation taken from ground measurements or from the LSA SAF satellite products. The 30-minute and daily results were compared with a dedicated scintillometer pair and an eddy-covariance system.",
+    "findings": [
+      "All methods captured the daily cycle of evaporation, but with the better noise correction their monthly median values were still higher than both reference systems.",
+      "The correction based on the signal's frequency spectrum reduced the scatter more than subtracting a constant noise level. For the two-wavelength method, the 10–90 % range of the differences from the reference scintillometers fell from 154 to 134 W/m².",
+      "For evaporation, the energy-balance method with measured radiation performed best, even better than the two-wavelength method. However, it was worse for sensible heat, the energy that warms the air.",
+      "Replacing measured radiation with satellite radiation raised the mean bias from 20 to 33 W/m² and the scatter from 130 to 170 W/m² (constant noise correction, compared with the reference scintillometers).",
+      "Adding the 30-minute values up to daily evaporation gave a similar relative performance, which is useful for catchment studies."
+    ],
+    "relevance": "Evaporation decides how much rain is left for rivers, reservoirs and crops, so better measurements help with drought monitoring and irrigation planning. The appeal of this idea is that the equipment already stands in many places, and the same links could one day report both rainfall and evaporation. This could be of interest in Korea, where dry springs put pressure on farm water, but it is still an early test: one link, on flat and well-watered grassland, sampled 20 times per second. Real networks usually store data far less often, and cities, forests and mountains are harder to interpret, so the method needs more testing before everyday use.",
+    "keywords": [
+      "evaporation",
+      "commercial microwave links",
+      "scintillometry",
+      "opportunistic sensing",
+      "latent heat flux",
+      "energy balance"
+    ],
+    "titleKo": "상업용 마이크로파 링크를 섬광계로 활용한 증발 측정",
+    "tldrKo": "네덜란드 이동통신망에서 쓰였던 무선 링크로 초지의 증발이 하루 동안 변하는 모습을 추적할 수 있었지만, 증발을 과대추정하는 경향이 있었고 결과는 복사 자료의 품질에 크게 좌우되었습니다.",
+    "backgroundKo": "증발은 땅의 물을 대기로 돌려보내지만, 이를 직접 측정하는 곳은 많지 않습니다. 위성은 더 넓은 지역을 관측하지만 증발을 간접적으로 추정하며 구름의 방해를 받기도 합니다. 이동통신망에는 기지국 탑 사이를 잇는 무선 링크가 이미 매우 많이 있으며, 이 링크는 강우 측정에도 이미 쓰이고 있습니다. 같은 링크로 증발까지 감지할 수 있다면 기상 관측 장비가 없는 곳의 공백을 메울 수 있습니다.",
+    "approachKo": "저자들은 이동통신망에서 쓰였던 38 GHz Nokia 링크를 네덜란드 Cabauw 인근 Ruisdael 관측소의 856 m 구간에 설치하고, 2024년 4월 1일부터 10월 1일까지의 낮 시간 자료를 사용했습니다. 따뜻하고 습한 공기 덩어리가 움직이면 수신 신호가 깜박이듯 흔들리는데, 이를 섬광(scintillation) 효과라고 하며 그 세기를 열과 증발의 플럭스로 환산할 수 있습니다. 링크 자체가 잡음을 더하기 때문에 두 가지 잡음 보정 방법을 시험했습니다. 그런 다음 링크를 광학 섬광계와 짝지어 쓰거나(2파장 방법), 링크에 에너지수지를 결합하여 플럭스를 계산했으며, 에너지수지에 필요한 순복사량은 지상 관측값 또는 LSA SAF 위성 산출물에서 얻었습니다. 30분 및 일 단위 결과를 전용 섬광계 한 쌍과 에디공분산 시스템의 결과와 비교했습니다.",
+    "findingsKo": [
+      "모든 방법이 증발의 일변화를 잘 포착했지만, 더 나은 잡음 보정을 적용해도 월별 중앙값은 두 기준 시스템보다 높았습니다.",
+      "신호의 주파수 스펙트럼을 이용한 보정은 일정한 잡음 값을 빼는 보정보다 산포를 더 줄였습니다. 2파장 방법에서 기준 섬광계와의 차이의 10–90 % 범위는 154에서 134 W/m²로 줄었습니다.",
+      "증발에 대해서는 관측 복사량을 사용한 에너지수지 방법의 성능이 가장 좋았고, 2파장 방법보다도 나았습니다. 그러나 공기를 데우는 에너지인 현열에 대해서는 성능이 더 나빴습니다.",
+      "관측 복사량을 위성 복사량으로 바꾸면 평균 편의는 20에서 33 W/m²로, 산포는 130에서 170 W/m²로 커졌습니다(일정 잡음 보정, 기준 섬광계와 비교).",
+      "30분 값을 일 증발량으로 합산해도 상대적인 성능은 비슷했으며, 이는 유역 연구에 유용합니다."
+    ],
+    "relevanceKo": "증발은 내린 비 가운데 하천, 저수지, 농작물에 얼마나 남는지를 결정하므로, 증발을 더 잘 측정하면 가뭄 감시와 관개 계획에 도움이 됩니다. 이 아이디어의 매력은 장비가 이미 여러 곳에 설치되어 있고, 언젠가 같은 링크로 강우와 증발을 함께 파악할 수 있다는 점입니다. 건조한 봄철에 농업용수 부담이 커지는 한국에서도 관심을 가질 만하지만, 아직은 초기 시험입니다. 평탄하고 수분이 충분한 초지에서 링크 하나를 초당 20회 측정한 결과이기 때문입니다. 실제 통신망은 보통 훨씬 드문 간격으로 자료를 저장하고 도시, 산림, 산지에서는 해석이 더 어려우므로, 일상적으로 활용하려면 더 많은 검증이 필요합니다.",
+    "keywordsKo": [
+      "증발",
+      "상업용 마이크로파 링크",
+      "섬광계 관측법",
+      "기회적 센싱",
+      "잠열속",
+      "에너지수지"
+    ]
+  },
+  {
     "id": "2026-12-27",
     "date": "2026-12-27",
     "theme": "AI Forecasting",
