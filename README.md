@@ -45,6 +45,13 @@
 순위(오늘의 순위·전체 순위, 각 Top 5)는 Supabase `water_match_scores` 표에 저장됩니다. 처음 한 번 `supabase/water_match_scores.sql`을 SQL Editor에서 실행해야 합니다. 순위 점수는 깬 단계별 최고 점수의 합이고, 같은 닉네임은 가장 높은 기록 하나만 보입니다.
 단계 목표·이동 횟수·별 기준 점수는 `play-match.html`의 `LEVELS` 목록에서 고칩니다. `pave`는 8×8 포장면 배치(`.` 없음, `1`·`2` 겹 수)입니다.
 
+### 볼링 조준판 (`play-bowling.html`)
+
+맞힐 핀을 고르면 어드레스와 목표점을 알려 주고, 3D 레인에서 직접 던져 보는 시뮬레이션입니다(하우스볼 직구, 오른손잡이 기준). 저장하는 기록은 없습니다.
+핀별 보드 위치·추천 경로·계산식은 `assets/js/bowling/aim.js`, 공 속도·무게와 핀 물리는 `sim.js`, 화면은 `scene.js`, 조작은 `main.js`에서 고칩니다.
+값을 바꾼 뒤 `node tools/bowling_check.mjs`를 실행하면 모든 추천 경로를 같은 물리로 던져 목표 핀을 맞히는지 확인합니다.
+3D(three.js)와 물리(Rapier) 라이브러리는 `assets/vendor/bowling/`에 라이선스와 함께 들어 있습니다.
+
 ## Study 탭 (논문 노트와 기본 개념)
 
 `study.html`은 `assets/data/study.json`의 글을 게시판 형태로 보여줍니다(그림은 `assets/img/study/`).
