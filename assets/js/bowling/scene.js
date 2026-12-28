@@ -1,9 +1,8 @@
 /* Bowling scene (three.js): lane, pins, ball, aiming marks, camera. Knows nothing about the game rules. */
 import * as THREE from "../../vendor/bowling/three.mjs";
-import { FOOT_TO_BALL } from "./aim.js";
+import { FOOT_TO_BALL, FOOT_Z } from "./aim.js";
 import { LANE_W, BOARD, HEAD_Z, ARROW_Z, GUTTER_W, GUTTER_D, DECK_END, PIT_Y, PIT_END, BALL_R, PIN_PROFILE, PIN_H, PIN_POS, boardX } from "./sim.js";
 
-export const FOOT_Z = 4.1;                   // where the bowler stands, 3.7-4.6 m behind the foul line
 const APPROACH = 5.2;
 const C = { navy: 0x0b2540, navy2: 0x12355b, teal: 0x0e8a9c, sky: 0x5cc6d6, red: 0xe5432d, dark: 0x4a2f12 };
 
@@ -176,6 +175,15 @@ export function createScene(canvas) {
   const aimDot = lying(new THREE.CircleGeometry(0.034, 28), flat(C.red), 0, 0.007, ARROW_Z);
   const aimRing = lying(new THREE.RingGeometry(0.034, 0.05, 28), flat(0xffffff), 0, 0.007, ARROW_Z);
   const endRing = lying(new THREE.RingGeometry(0.05, 0.075, 32), flat(C.red), 0, 0.006, HEAD_Z);
+  // Game mode: an arrow from the ball to the lane arrows
+  const guide = ribbon(C.red, 0.95), guideTip = lying(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0.3, 0), new THREE.Vector3(-0.1, 0, 0), new THREE.Vector3(0.1, 0, 0)]), flat(C.red), 0, 0.008, 0);
+  function setGuide(lay, aim) {
+    guide.visible = guideTip.visible = lay !== null;
+    if (lay === null) return;
+    const x0 = boardX(lay), x1 = boardX(aim), z1 = ARROW_Z + 0.3;
+    setRibbon(guide, x0, 0, x1, z1, 0.06);
+    guideTip.position.set(x1, 0.008, z1); guideTip.rotation.z = Math.atan2(x1 - x0, z1) ;
+  }
   const marks = [path, walk, outline, aimDot, aimRing, endRing];
 
   function setAim(foot, aim, endZ) {
@@ -206,6 +214,7 @@ export function createScene(canvas) {
   function syncPins(bodies) {
     bodies.forEach((b, i) => { if (b) { const p = b.translation(), q = b.rotation(); pins[i].mesh.position.set(p.x, p.y, p.z); pins[i].mesh.quaternion.set(q.x, q.y, q.z, q.w); } });
   }
+  const showTags = (on) => { labels.visible = on; };
   const showMarks = (on) => { marks.forEach((m) => { m.visible = on; }); labels.visible = on; };
 
   /* Cameras: the main one orbits a target; two small ones look at the pins and at the arrows */
@@ -240,5 +249,6 @@ export function createScene(canvas) {
     renderer.shadowMap.autoUpdate = true;
   }
 
-  return { resize, render, setAim, rack, syncPins, placeBall, showMarks, shoe };
+  setGuide(null);
+  return { resize, render, setAim, setGuide, showTags, rack, syncPins, placeBall, showMarks, shoe };
 }

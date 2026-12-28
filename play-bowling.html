@@ -74,6 +74,52 @@
     .eq { font-weight: 800; color: var(--navy); font-size: 1.05rem; margin: .4em 0; }
     .fine { grid-column: 1 / -1; color: var(--muted); font-size: .88rem; margin: 0; }
 
+    /* Game mode */
+    .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; max-width: 420px; padding: 4px; margin-bottom: 14px; border-radius: 99px; background: var(--bg-soft); border: 1px solid var(--line); }
+    .modes button { min-height: 44px; border: 0; border-radius: 99px; background: none; color: var(--navy); font: inherit; font-weight: 700; cursor: pointer; }
+    .modes button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+    body:not(.gaming) .only-game, body.gaming .only-aim, body.gaming #in-arrows, body.gaming #rerack { display: none !important; }
+    .arena { scroll-margin-top: 76px; }
+    .gaming .stage canvas { cursor: ew-resize; }
+    .cards { display: grid; gap: 6px; margin-bottom: 8px; }
+    .scard { display: grid; grid-template-columns: 58px minmax(0, 1fr); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; font-variant-numeric: tabular-nums; }
+    .cards .scard:only-child, .scard.on { border-color: var(--teal); }
+    .scard .who { display: flex; flex-direction: column; justify-content: center; align-items: center; background: var(--bg-soft); font-size: .7rem; line-height: 1.2; font-weight: 600; text-align: center; }
+    .scard.on .who { background: var(--teal-light); }
+    .scard .who b { font-size: 1.2rem; color: var(--navy); }
+    .scard ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)) minmax(0, 1.45fr); }
+    .scard li { border-left: 1px solid var(--line); text-align: center; font-size: .78rem; line-height: 20px; }
+    .scard li.now { background: #fff6dc; }
+    .scard li i { display: flex; justify-content: space-evenly; height: 20px; font-style: normal; border-bottom: 1px solid var(--line); }
+    .scard li u { text-decoration: none; min-width: 8px; } .scard u.x { color: #c8321f; font-weight: 800; } .scard u.s { color: var(--teal); font-weight: 800; }
+    .scard li b { display: block; height: 20px; color: var(--navy); }
+    .say { position: absolute; top: 12px; right: 12px; max-width: 46%; font-weight: 700; font-size: .92rem; text-align: right; pointer-events: none; }
+    .spins { position: absolute; left: 10px; right: 10px; bottom: 64px; display: flex; justify-content: space-between; gap: 6px; }
+    .spins span { display: flex; gap: 5px; }
+    .spins button { min-height: 40px; min-width: 44px; padding: 4px 10px; border-radius: 99px; border: 1px solid rgba(255,255,255,.45); background: rgba(11,37,64,.78); color: #fff; font: inherit; font-size: .84rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .spins button[aria-pressed="true"] { background: #ffd36b; border-color: #ffd36b; color: var(--navy); }
+    .arena[data-step="menu"] .go, .arena[data-step="over"] .go { visibility: hidden; }
+    .arena:not([data-step="place"]) .spins { visibility: hidden; }
+    .gaming .go button { background: #ffd36b; font-size: 1.05rem; touch-action: manipulation; }
+    .meter { position: absolute; right: 16px; top: 22%; bottom: 128px; width: 34px; border: 2px solid #fff; border-radius: 8px; background: rgba(11,37,64,.75); }
+    .meter i { position: absolute; left: 0; right: 0; bottom: 62%; height: 24%; background: rgba(82,196,110,.9); }
+    .meter b { position: absolute; inset: 0; background: linear-gradient(0deg, #5cc6d6, #ffd36b 75%, #e5432d); opacity: .75; transform-origin: bottom; transform: scaleY(0); border-radius: 5px; }
+    .meter span { position: absolute; bottom: 100%; right: 0; font-size: .8rem; font-weight: 700; white-space: nowrap; }
+    .confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+    .confetti i { position: absolute; left: 0; top: 0; width: 9px; height: 14px; }
+    .pop { position: absolute; left: 10px; right: 10px; top: 9%; text-align: center; pointer-events: none; text-shadow: 0 2px 10px rgba(0,0,0,.6); }
+    .pop b { display: block; font-size: clamp(1.9rem, 8vw, 3rem); line-height: 1.15; font-weight: 900; }
+    .pop.happy b { color: #ffd36b; }
+    .pop span { font-weight: 600; }
+    .menu { position: absolute; inset: 0; z-index: 2; display: grid; align-content: center; justify-items: center; gap: 10px; padding: 20px; text-align: center; background: rgba(11,37,64,.82); }
+    .menu h3 { color: #fff; font-size: 1.7rem; margin: 0 0 6px; } .menu p { margin: 0 0 6px; max-width: 34ch; }
+    .menu .vs { font-size: 2.2rem; font-weight: 900; line-height: 1.2; } .menu .rec { color: #ffd36b; font-weight: 800; }
+    .menu button { width: min(280px, 100%); min-height: 48px; border: 0; border-radius: 99px; background: #fff; color: var(--navy); font: inherit; font-weight: 700; cursor: pointer; }
+    .menu button:first-of-type { background: #ffd36b; }
+    .how ol { padding-left: 1.3em; } .how li { margin: 6px 0; }
+    .how p { font-size: .93rem; } .bestline b { font-size: 1.5rem; color: var(--teal); margin-left: 6px; }
+    .how .btn { background: #fff; cursor: pointer; font: inherit; font-weight: 600; }
+
     @media (min-width: 900px) {
       .game-wrap { max-width: 1080px; }
       .bowl { grid-template-columns: minmax(0, 1.35fr) minmax(330px, 1fr); gap: 28px; }
@@ -111,16 +157,38 @@
           <a href="play-bowling.html" class="on" data-ko="🎳 볼링 조준판">🎳 Bowling Aimer</a>
         </nav>
         <h2 class="game-title" style="margin-bottom:.2em" data-ko="볼링 조준판 🎳">Bowling Aimer 🎳</h2>
-        <p class="lead game-lead" style="margin-bottom:16px" data-ko="맞힐 핀을 고르면 설 자리와 목표점이 나옵니다. 그대로 던져 보고, 막대로 옮겨 가며 공이 어디로 가는지 확인하세요. 하우스볼 직구, 오른손잡이 기준입니다.">Pick a pin to see where to stand and where to aim, then throw. Move the sliders to see where the ball ends up. For a right-hander rolling a straight house ball.</p>
+        <p class="lead game-lead" style="margin-bottom:16px" data-ko="맞힐 핀을 고르면 설 자리와 목표점이 나옵니다. 그대로 던져 보고, 막대로 옮겨 가며 공이 어디로 가는지 확인하세요. 하우스볼 직구, 오른손잡이 기준입니다. ‘게임 하기’에서는 10프레임 경기를 할 수 있습니다.">Pick a pin to see where to stand and where to aim, then throw. Move the sliders to see where the ball ends up. For a right-hander rolling a straight house ball. Or play a full ten-frame game.</p>
+
+        <div class="modes" role="group" aria-label="Mode / 모드">
+          <button type="button" data-mode="aim" aria-pressed="true" data-ko="🎯 조준 연습">🎯 Aiming practice</button>
+          <button type="button" data-mode="game" aria-pressed="false" data-ko="🏆 게임 하기">🏆 Play a game</button>
+        </div>
 
         <div class="bowl">
+          <div class="arena" id="arena">
+          <div class="cards only-game" id="cards"></div>
           <div class="stage" id="stage">
             <canvas id="lane" tabindex="0" role="img" aria-label="3D bowling lane. Arrow keys turn the view. / 3D 볼링 레인. 방향키로 시점을 돌립니다."></canvas>
             <div class="inset" id="in-pins"><span data-ko="핀">Pins</span></div>
             <div class="inset" id="in-arrows"><span data-ko="화살표(목표점)">Arrows (target)</span></div>
             <div class="load" id="load" data-ko="레인을 준비하는 중…">Setting up the lane…</div>
             <div class="result" id="result" role="status" hidden><b id="res-head"></b><div id="res-body"></div></div>
-            <div class="views">
+            <div class="say only-game" id="say" role="status"></div>
+            <div class="meter" id="meter" hidden><i></i><b id="level"></b><span data-ko="힘">Power</span></div>
+            <div class="confetti" id="confetti" aria-hidden="true"></div>
+            <div class="pop" id="pop" role="status" hidden></div>
+            <div class="spins only-game">
+              <button type="button" data-move="1" aria-label="Move the ball left / 공 왼쪽으로">◀</button>
+              <span role="group" aria-label="Curve / 휘는 방향"><button type="button" data-spin="1" data-ko="↰ 휘기">↰ Curve</button><button type="button" data-spin="0" data-ko="직구">Straight</button><button type="button" data-spin="-1" data-ko="휘기 ↱">Curve ↱</button></span>
+              <button type="button" data-move="-1" aria-label="Move the ball right / 공 오른쪽으로">▶</button>
+            </div>
+            <div class="menu" id="menu" hidden>
+              <div id="menu-text"></div>
+              <button type="button" data-kind="solo" data-ko="혼자 하기">Play solo</button>
+              <button type="button" data-kind="bot" data-ko="컴퓨터와 대결">Play the computer</button>
+              <button type="button" data-kind="two" data-ko="둘이서 번갈아">Two players, taking turns</button>
+            </div>
+            <div class="views only-aim">
               <button type="button" data-view="behind" data-ko="뒤에서">Behind</button>
               <button type="button" data-view="top" data-ko="위에서">Above</button>
               <button type="button" data-view="pins" data-ko="핀 앞">Pins</button>
@@ -133,8 +201,19 @@
               <button type="button" id="rerack" hidden data-ko="다시 조준">Aim again</button>
             </div>
           </div>
+          </div>
 
-          <div class="ctl">
+          <div class="how only-game">
+            <p class="bestline"><span data-ko="내 최고 점수">My best</span> <b id="best">-</b></p>
+            <ol>
+              <li data-ko="화면을 옆으로 끌어 공을 옮기고, 직구나 휘는 공을 고릅니다.">Drag sideways to move the ball, and pick a straight or curving ball.</li>
+              <li data-ko="방향 잡기를 누르면 화살표가 흔들립니다. 원하는 방향에서 멈추세요.">Press the button and the arrow swings. Stop it where you want to aim.</li>
+              <li data-ko="힘 막대를 초록 구간에서 멈추면 정확하게 갑니다. 너무 세면 방향이 흐트러집니다.">Stop the power bar in the green for a true ball. Too much power sends it off line.</li>
+            </ol>
+            <p data-ko="1번과 3번 핀 사이(17~18번 보드)가 스트라이크 자리입니다. 휘는 공은 레인 뒤쪽에서 8~9보드 휘니 그만큼 비껴 던지세요. 키보드는 ←→와 스페이스를 씁니다.">The strike pocket is between pins 1 and 3 (boards 17 to 18). A curving ball moves 8 to 9 boards on the far half of the lane, so allow for it. On a keyboard, use ← → and the space bar.</p>
+            <button type="button" class="btn btn-outline" id="quit" data-ko="처음부터 다시">Start over</button>
+          </div>
+          <div class="ctl only-aim">
             <div>
               <div class="lab" data-ko="맞힐 핀">Pin to hit</div>
               <div class="pick">
@@ -179,12 +258,13 @@
             <div class="opts">
               <label class="opt"><input type="checkbox" id="full"> <span data-ko="핀 10개 모두 세우기">Always set all 10 pins</span></label>
               <label class="opt"><input type="checkbox" id="wobble"> <span data-ko="실제처럼 흔들리기">Human error</span></label>
-              <label class="opt"><input type="checkbox" id="sfx" checked> 🔊 <span data-ko="효과음">Sound</span></label>
             </div>
           </div>
         </div>
 
-        <div class="notes">
+        <div class="opts" style="margin-top:14px"><label class="opt"><input type="checkbox" id="sfx" checked> 🔊 <span data-ko="효과음">Sound</span></label></div>
+
+        <div class="notes only-aim">
           <div>
             <h3 data-ko="기본 원칙">Basics</h3>
             <ul>

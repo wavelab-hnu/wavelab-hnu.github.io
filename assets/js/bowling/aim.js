@@ -1,6 +1,7 @@
 /* Bowling aiming chart: the board arithmetic (right-handed, straight house ball, board 1 = right edge).
    No drawing and no physics here, so tools/bowling_check.mjs can run it in Node. */
 export const FOOT_TO_BALL = 9;               // the ball is laid down 9 boards right of the middle of the left foot
+export const FOOT_Z = 4.1;                   // where the bowler stands, 3.7-4.6 m behind the foul line
 export const HARD_FOOT = 38;                 // a straight path that needs the foot beyond this board is not offered
 export const RANGE = { foot: [10, 38], aim: [2, 35] };
 
