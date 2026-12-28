@@ -61,10 +61,12 @@ export function createSim(R, standing) {
     return body;
   });
 
-  let ball = null, t = 0, impactT = null, passX = null, gutter = false, prev = null, result = null;
+  let spin = 0, ball = null, t = 0, impactT = null, passX = null, gutter = false, prev = null, result = null;
 
-  function release(x0, aimX) {
-    const dx = aimX - x0, dz = ARROW_Z, k = SPEED / Math.hypot(dx, dz), vx = dx * k, vz = dz * k;
+  // hook: sideways acceleration (m/s², + = left) on the last half of the lane, where a real lane has no oil
+  function release(x0, aimX, speed = SPEED, hook = 0) {
+    spin = hook;
+    const dx = aimX - x0, dz = ARROW_Z, k = speed / Math.hypot(dx, dz), vx = dx * k, vz = dz * k;
     ball = world.createRigidBody(R.RigidBodyDesc.dynamic().setTranslation(x0, BALL_R, 0).setCcdEnabled(true)
       .setLinvel(vx, 0, vz).setAngvel({ x: vz / BALL_R, y: 0, z: -vx / BALL_R }));   // pure rolling: no hook
     world.createCollider(R.ColliderDesc.ball(BALL_R).setMass(BALL_M).setFriction(0.15).setRestitution(0.35), ball);
@@ -78,6 +80,10 @@ export function createSim(R, standing) {
   const downPins = () => pins.flatMap((b, i) => (b && isDown(b, i) ? [i + 1] : []));
 
   function step() {
+    if (spin && ball && !gutter && impactT === null && ball.translation().z < HEAD_Z / 2) {
+      const v = ball.linvel(), vx = v.x - spin * DT;
+      ball.setLinvel({ x: vx, y: v.y, z: v.z }, true); ball.setAngvel({ x: v.z / BALL_R, y: 0, z: -vx / BALL_R }, true);
+    }
     world.step();
     t += DT;
     const b = ball && ball.translation();
