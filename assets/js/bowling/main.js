@@ -1,7 +1,7 @@
 /* Bowling Aimer page: controls, throw animation, results. Loaded by play-bowling.html after data.js and main.js. */
 import RAPIER from "../../vendor/bowling/rapier.mjs";
 import { TARGETS, RANGE, FOOT_Z, solve, straightHard, arrival, laydown } from "./aim.js";
-import { createSim, boardX, HEAD_Z, BALL_R, DT } from "./sim.js";
+import { createSim, boardX, HEAD_Z, BALL_R, DECK_END, DT } from "./sim.js";
 import { createScene } from "./scene.js";
 import { createGame } from "./game.js";
 
@@ -33,7 +33,7 @@ const name = (q) => (q.id === "strike" ? T("Strike", "스트라이크") : q.pins
 /* ---------- State ---------- */
 let S = { q: TARGETS[0], way: 0, foot: 26.5, aim: 17.5, custom: false };
 let phase = "loading";                       // loading, aim, walk, roll, done
-let sim = null, scene = null, clock = 0, plan = null, onResult = null, walkTime = 1.5, slow = 0;
+let sim = null, scene = null, clock = 0, plan = null, onResult = null, walkTime = 1.5, slow = 0, tape = [], heat = 0;
 let game = null, playing = false;             // playing: game mode is on
 
 const standing = () => ($("full").checked ? ALL : S.q.pins);
@@ -43,7 +43,8 @@ const VIEWS = {
   behind: { x: 0, y: 0, z: 0.95, yaw: 0, pitch: 0.24, dist: 9.4 },
   top: { x: 0, y: 0, z: -2.6, yaw: 0, pitch: 0.75, dist: 14.5 },
   game: { x: 0, y: 0, z: -2.1, yaw: 0, pitch: 0.21, dist: 6.4 },
-  pins: { x: 0, y: 0.15, z: HEAD_Z - 0.45, yaw: 0, pitch: 0.36, dist: 4.4 }
+  pins: { x: 0, y: 0.15, z: HEAD_Z - 0.45, yaw: 0, pitch: 0.36, dist: 4.4 },
+  show: { x: 0, y: 0.52, z: HEAD_Z - 0.45, yaw: 0, pitch: 0.2, dist: 5 }      // game: pins with the screen above them
 };
 let viewName = "behind", cam = { ...VIEWS.behind }, goal = { ...VIEWS.behind };
 function setView(v, jump) {
@@ -84,8 +85,9 @@ document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("clic
 $("zin").addEventListener("click", () => zoom(0.82));
 $("zout").addEventListener("click", () => zoom(1.22));
 
-/* ---------- Drawing loop: runs only while something moves ---------- */
-let raf = 0, last = 0;
+/* ---------- Drawing loop: runs only while something moves, and in the game while the lane is on screen ---------- */
+let raf = 0, last = 0, inView = true;
+new IntersectionObserver(([e]) => { inView = e.isIntersecting; if (inView) wake(); }).observe(stage);
 function wake() { if (!raf && scene) { last = performance.now(); raf = requestAnimationFrame(loop); } }
 function insets() {
   if (phase !== "aim" || viewName === "pins") return null;
@@ -97,9 +99,10 @@ function draw() {
   scene.render(cam, show);
 }
 function loop(now) {
-  const dt = Math.min(0.05, (now - last) / 1000);
+  const raw = (now - last) / 1000, dt = Math.min(0.05, raw);
   last = now; raf = 0;
-  const busy = advance(dt);
+  const busy = advance(dt) || (playing && inView);
+  if (playing) scene.fx.update(slow || phase === "replay" ? dt * 0.5 : dt, raw);
   let moving = false;
   for (const k in cam) {
     const d = goal[k] - cam[k];
@@ -123,11 +126,12 @@ function throwBall() {
 // Walk, swing and roll `plan` { lay, aim, speed, hook } at these pins, then call done(result)
 function launch(pins, done, walk = 1.5) {
   if (sim) sim.free();
-  sim = createSim(RAPIER, pins); onResult = done; walkTime = walk; slow = 0;
+  sim = createSim(RAPIER, pins); onResult = done; walkTime = walk; slow = 0; tape = [];
+  scene.fx.land();
   phase = "walk"; clock = 0;
   scene.showMarks(false);
   $("result").hidden = true;
-  if (calm) setView("pins"); else { viewName = "follow"; document.querySelectorAll("[data-view]").forEach((b) => b.setAttribute("aria-pressed", "false")); goal = { x: 0, y: 0.3, z: 0.6, yaw: 0, pitch: 0.24, dist: 6.2 }; }
+  if (calm) setView("pins"); else { viewName = "follow"; document.querySelectorAll("[data-view]").forEach((b) => b.setAttribute("aria-pressed", "false")); goal = { x: 0, y: 0.3, z: 0.6, yaw: 0, pitch: 0.24, dist: 6.2 }; if (playing) Object.assign(goal, { pitch: 0.17, dist: 5.4 }); }
   if (!playing) stage.scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" });
   setButton(); audioOn(); wake();
 }
@@ -142,7 +146,7 @@ function advance(dt) {
     scene.shoe.position.y = u < 0.75 ? Math.abs(Math.sin(u * Math.PI * 4)) * 0.05 : 0;
     const a = u < 0.35 ? 1.1 * (1 - (u / 0.35) ** 2) : u < 0.7 ? -0.95 * Math.sin((u - 0.35) / 0.35 * Math.PI / 2) : -0.95 * Math.cos((u - 0.7) / 0.3 * Math.PI / 2);
     scene.placeBall(boardX(plan.lay), BALL_R + ARM * (1 - Math.cos(a)), z - 0.2 - ARM * Math.sin(a));
-    if (u === 1) { sim.release(boardX(plan.lay), boardX(plan.aim), plan.speed, plan.hook); phase = "roll"; clock = 0; startRoll(); }
+    if (u === 1) { sim.release(boardX(plan.lay), boardX(plan.aim), plan.speed, plan.hook); phase = "roll"; clock = 0; startRoll(); if (playing) scene.fx.roll(heat); }
     return true;
   }
   if (phase === "roll") {
@@ -157,9 +161,18 @@ function advance(dt) {
     scene.syncPins(sim.pins);
     if (hadImpact === null && sim.impactT !== null) {
       crash(sim.pins.filter((p) => p && !p.isSleeping()).length, sim.pins.filter(Boolean).length);
-      if (playing && !sim.gutter && !calm) { slow = 0.9; game.shake(); }
+      if (playing) {
+        const n = sim.pins.filter(Boolean).length;
+        if (b.z > DECK_END) { scene.fx.impact(n / 10, true); boom(n / 10); if (!calm) slow = 1.1; }
+        scene.fx.rest();
+      }
     }
-    if (viewName === "follow") {
+    if (playing && b.z < HEAD_Z + 2.4) tape.push({ t: sim.time, hit: sim.impactT !== null, ...scene.snapshot() });
+    if (viewName === "follow" && playing) {
+      const v = VIEWS.show;
+      goal.z = Math.max(v.z, b.z - 0.9); goal.dist = slow ? 3.7 : b.z < HEAD_Z + 6 ? v.dist : 3.9;
+      if (b.z < HEAD_Z + 6) { goal.y = slow ? 0.35 : v.y; goal.pitch = v.pitch; }
+    } else if (viewName === "follow") {
       const v = VIEWS.pins;
       goal.z = Math.max(v.z, b.z - 0.8);
       if (b.z < HEAD_Z + 6) Object.assign(goal, { y: v.y, pitch: goal.pitch === 0.24 ? v.pitch : goal.pitch, dist: v.dist });
@@ -167,14 +180,36 @@ function advance(dt) {
     if (sim.result) settle(sim.result);
     return true;
   }
+  if (phase === "replay") {
+    clock += dt * (replay.hit ? 0.3 : 0.55);
+    while (replay.i < tape.length - 1 && tape[replay.i + 1].t <= clock) replay.i++;
+    const f = tape[replay.i];
+    scene.restore(f);
+    if (f.hit && !replay.hit) { replay.hit = true; scene.fx.impact(1, true); boom(0.6); scene.fx.rest(); }
+    goal.yaw += dt * 0.28 * replay.side;
+    if (clock > replay.end) { phase = "done"; replay.done(); }
+    return true;
+  }
   return false;
 }
 
 function settle(r) {
-  phase = "done";
-  if (viewName === "follow") { const { yaw, pitch, dist } = goal; setView("pins"); Object.assign(goal, { yaw, pitch, dist }); }
+  phase = "done"; slow = 0;
+  if (playing) { if (viewName === "follow") viewName = "show"; Object.assign(goal, VIEWS.show); } else if (viewName === "follow") { const { yaw, pitch, dist } = goal; setView("pins"); Object.assign(goal, { yaw, pitch, dist }); }
   stopRoll();
   onResult(r);
+}
+// Show the last hit again, slowly and from the side
+let replay = null;
+function playBack(done) {
+  const hit = tape.find((f) => f.hit);
+  if (!hit || calm) return false;
+  const side = Math.random() < 0.5 ? -1 : 1;
+  phase = "replay"; clock = Math.max(tape[0].t, hit.t - 0.28);
+  replay = { i: 0, hit: false, end: hit.t + 1.05, side, done };
+  goal = { x: 0, y: 0.22, z: HEAD_Z - 0.35, yaw: 0.5 * side, pitch: 0.3, dist: 2.9 }; cam = { ...goal };
+  scene.fx.roll(heat); wake();
+  return true;
 }
 function finish(r) {
   const total = r.down.length + r.left.length, target = S.custom || S.q.id === "strike" ? null : S.q;
@@ -292,6 +327,33 @@ function crash(hit, standingCount) {
   }
 }
 
+// Deep thump under the pin clatter
+function boom(k) {
+  if (!ac || !$("sfx").checked) return;
+  const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+  o.frequency.setValueAtTime(130, t); o.frequency.exponentialRampToValueAtTime(34, t + 0.45);
+  g.gain.setValueAtTime(0.35 + 0.5 * k, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.55);
+  o.connect(g).connect(ac.destination); o.start(t); o.stop(t + 0.6);
+}
+// Filtered noise with a swell: crowd (long, wide) or a firework (short, low)
+function hiss(freq, q, peak, rise, len) {
+  if (!ac || !noise || !$("sfx").checked) return;
+  const t = ac.currentTime, src = ac.createBufferSource(), bp = ac.createBiquadFilter(), g = ac.createGain();
+  src.buffer = noise; src.loop = true; bp.type = "bandpass"; bp.frequency.value = freq; bp.Q.value = q;
+  g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(peak, t + rise); g.gain.exponentialRampToValueAtTime(0.001, t + len);
+  src.connect(bp).connect(g).connect(ac.destination); src.start(t, Math.random()); src.stop(t + len);
+}
+function cheer(level) {
+  hiss(1100, 0.7, 0.07 + level * 0.035, 0.35, 1.6 + level * 0.5); hiss(650, 1, 0.05 + level * 0.03, 0.5, 1.8 + level * 0.5);
+  if (!ac || !$("sfx").checked) return;
+  for (let i = 0; i < level * 2; i++) {                                    // whoops
+    const t = ac.currentTime + 0.1 + Math.random() * 0.9, o = ac.createOscillator(), g = ac.createGain(), f = 420 + Math.random() * 420;
+    o.type = "triangle"; o.frequency.setValueAtTime(f, t); o.frequency.linearRampToValueAtTime(f * 1.7, t + 0.22); o.frequency.linearRampToValueAtTime(f * 1.3, t + 0.5);
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.035, t + 0.08); g.gain.exponentialRampToValueAtTime(0.0005, t + 0.55);
+    o.connect(g).connect(ac.destination); o.start(t); o.stop(t + 0.6);
+  }
+}
+
 // A short tune: [semitones above A4, start in 1/8 s, length in 1/8 s]
 function tune(notes) {
   if (!ac || !$("sfx").checked) return;
@@ -311,6 +373,7 @@ function setMode(on) {
   try { localStorage.setItem("bowl-mode", on ? "game" : "aim"); } catch (e) {}
   if (!scene || phase === "loading") return;
   stopRoll();
+  scene.fx.setOn(on, new URLSearchParams(location.search).get("fx") === "high");
   if (on) game.open(); else { game.close(); phase = "done"; update(); setView("behind"); }
 }
 document.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => { if ((b.dataset.mode === "game") !== playing) setMode(b.dataset.mode === "game"); }));
@@ -320,7 +383,7 @@ document.querySelector('.nav-links a[href="play.html"]')?.classList.add("active"
 pick(TARGETS[0]);
 const fail = (en, ko) => { $("load").hidden = false; $("load").textContent = T(en, ko); };
 (async () => {
-  try { scene = createScene(canvas); } catch (e) {
+  try { scene = createScene(canvas, calm); } catch (e) {
     console.error(e);
     return fail("This browser can't show 3D (WebGL is off). The numbers beside the lane still work.", "이 브라우저에서는 3D(WebGL)를 쓸 수 없습니다. 위치 계산은 그대로 쓸 수 있습니다.");
   }
@@ -334,10 +397,11 @@ const fail = (en, ko) => { $("load").hidden = false; $("load").textContent = T(e
   scene.resize(stage.clientWidth, stage.clientHeight);
   update(); setButton(); setView("behind", true);
   game = createGame({
-    T, $, scene, calm, setView, wake, tune, audioOn, stage, gauss,
+    T, $, scene, calm, setView, wake, tune, cheer, audioOn, stage, gauss, playBack, fx: scene.fx,
     ready(pins) { if (sim) { sim.free(); sim = null; } phase = "aim"; scene.rack(pins, []); scene.showMarks(false); scene.showTags(true); setView("game"); setButton(); },
-    launch(pins, p, done) { plan = p; scene.setGuide(null); launch(pins, done, 0.9); }
+    launch(pins, p, done, level) { plan = p; heat = level; scene.setGuide(null); launch(pins, done, 0.9); }
   });
+  scene.fx.onShell = () => hiss(170 + Math.random() * 160, 0.8, 0.32, 0.01, 0.4);
   let want = null;
   try { want = new URLSearchParams(location.search).get("mode") || localStorage.getItem("bowl-mode"); } catch (e) {}
   if (want === "game") setMode(true);

@@ -1,6 +1,7 @@
 /* Bowling scene (three.js): lane, pins, ball, aiming marks, camera. Knows nothing about the game rules. */
 import * as THREE from "../../vendor/bowling/three.mjs";
 import { FOOT_TO_BALL, FOOT_Z } from "./aim.js";
+import { createFx } from "./fx.js";
 import { LANE_W, BOARD, HEAD_Z, ARROW_Z, GUTTER_W, GUTTER_D, DECK_END, PIT_Y, PIT_END, BALL_R, PIN_PROFILE, PIN_H, PIN_POS, boardX } from "./sim.js";
 
 const APPROACH = 5.2;
@@ -50,7 +51,7 @@ function badge(text, bg, fg = "#fff") {
   return new THREE.SpriteMaterial({ map, depthTest: false, transparent: true, fog: false });
 }
 
-function pinGeometry() {
+function pinGeometry(rows = 76, around = 28) {
   const pts = [new THREE.Vector2(0, 0)];
   const radius = (h) => {
     let i = 1;
@@ -60,8 +61,8 @@ function pinGeometry() {
     const m0 = m(PIN_PROFILE[i - 2], PIN_PROFILE[i]), m1 = m(PIN_PROFILE[i - 1], PIN_PROFILE[i + 1]);   // smooth (Hermite) between the points
     return r0 * (2 * u ** 3 - 3 * u * u + 1) + m0 * (u ** 3 - 2 * u * u + u) + r1 * (3 * u * u - 2 * u ** 3) + m1 * (u ** 3 - u * u);
   };
-  for (let i = 0; i <= 76; i++) { const h = (i / 76) * PIN_H; pts.push(new THREE.Vector2(Math.max(0.001, radius(h)), h)); }
-  const geo = new THREE.LatheGeometry(pts, 28);
+  for (let i = 0; i <= rows; i++) { const h = (i / rows) * PIN_H; pts.push(new THREE.Vector2(Math.max(0.001, radius(h)), h)); }
+  const geo = new THREE.LatheGeometry(pts, around);
   const y = geo.attributes.position, col = [];
   for (let i = 0; i < y.count; i++) {
     const h = y.getY(i), red = (h > 0.258 && h < 0.272) || (h > 0.284 && h < 0.298);
@@ -71,7 +72,7 @@ function pinGeometry() {
   return geo;
 }
 
-export function createScene(canvas) {
+export function createScene(canvas, calm) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -82,7 +83,7 @@ export function createScene(canvas) {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(C.navy);
   scene.fog = new THREE.Fog(C.navy, 26, 48);
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x54708c, 1.9));
+  const hemi = new THREE.HemisphereLight(0xffffff, 0x54708c, 1.9); scene.add(hemi);
   const sun = new THREE.DirectionalLight(0xfff3dd, 2.4);
   sun.position.set(-1.6, 5, HEAD_Z + 3.4);
   sun.target.position.set(0, 0, HEAD_Z - 0.5);
@@ -223,9 +224,10 @@ export function createScene(canvas) {
   const wide = (c, aspect, hDeg, vMin) => { c.aspect = aspect; c.fov = Math.max(vMin, 2 * Math.atan(Math.tan(hDeg * Math.PI / 360) / aspect) * 180 / Math.PI); c.updateProjectionMatrix(); };
   function resize(w, h) {
     W = w; H = h;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, fx.on ? fx.maxRatio : 2));
     renderer.setSize(w, h, false);
     wide(cam, w / h, 34, 36);
+    fx.size(w, h);
   }
   function view(o, scissor) {
     const [x, y, w, h] = scissor;
@@ -235,8 +237,10 @@ export function createScene(canvas) {
     const cp = Math.cos(o.pitch);
     cam.position.set(o.x + Math.sin(o.yaw) * cp * o.dist, Math.max(0.06, o.y + Math.sin(o.pitch) * o.dist), o.z + Math.cos(o.yaw) * cp * o.dist);
     cam.lookAt(o.x, o.y, o.z);
-    sign.visible = cam.position.z > -8;      // it would hide the pins from close up
-    view(cam, [0, 0, W, H]);
+    if (fx.shake > 0.0005) { const k = fx.shake; cam.position.x += (Math.random() - 0.5) * k; cam.position.y += (Math.random() - 0.5) * k; cam.rotation.z += (Math.random() - 0.5) * k * 0.5; }
+    sign.visible = !fx.on && cam.position.z > -8;      // it would hide the pins from close up
+    renderer.setViewport(0, 0, W, H); renderer.setScissor(0, 0, W, H);
+    if (!fx.render()) view(cam, [0, 0, W, H]);
     sign.visible = false;
     if (!insets) return;
     renderer.shadowMap.autoUpdate = false;
@@ -249,6 +253,14 @@ export function createScene(canvas) {
     renderer.shadowMap.autoUpdate = true;
   }
 
+  const fx = createFx({ scene, renderer, cam, pins, ball, pinGeo, farPin: pinGeometry(14, 8), pinMat, laneMat: top, hemi, sun, refit: () => W > 1 && resize(W, H) }, calm);
+  // Poses for the replay
+  const pose = (m) => [m.position.toArray(), m.quaternion.toArray()];
+  const snapshot = () => ({ ball: pose(ball), pins: pins.map((p) => (p.mesh.visible ? pose(p.mesh) : null)) });
+  function restore(s) {
+    const [p, [x, y, z, w]] = s.ball; placeBall(...p, { x, y, z, w });
+    s.pins.forEach((q, i) => { if (q) { pins[i].mesh.position.fromArray(q[0]); pins[i].mesh.quaternion.fromArray(q[1]); } });
+  }
   setGuide(null);
-  return { resize, render, setAim, setGuide, showTags, rack, syncPins, placeBall, showMarks, shoe };
+  return { fx, snapshot, restore, resize, render, setAim, setGuide, showTags, rack, syncPins, placeBall, showMarks, shoe };
 }
