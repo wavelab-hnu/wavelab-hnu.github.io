@@ -1,5 +1,63 @@
 [
   {
+    "id": "2026-12-29",
+    "date": "2026-12-29",
+    "theme": "Earth Observation",
+    "title": "Evaluation of globally gridded precipitation data and satellite-based terrestrial water storage products using hydrological drought recovery time",
+    "authors": "Çakan, Ç., Yılmaz, M. T., Dobslaw, H., Ince, E. S., Evrendilek, F., Förste, C., Yagci, A. L.",
+    "journal": "Hydrology and Earth System Sciences",
+    "volume": "29",
+    "pages": "3359-3377",
+    "year": 2025,
+    "doi": "10.5194/hess-29-3359-2025",
+    "license": "CC BY 4.0",
+    "figure": {
+      "src": "assets/img/study/2026-12-29.webp",
+      "caption": "Average drought recovery time (DRT, in months) in five climate zones (A equatorial, B arid, C warm temperate, D snow, E polar) and worldwide, estimated from (a) the storage deficit and (b) the rain needed to refill it. Bars that share a storage product (G3P: red and light blue; JPL: green and dark blue) are almost the same height whichever rainfall product is used, while the JPL bars are higher than the G3P bars, most of all in arid and polar zones.",
+      "captionKo": "다섯 기후대(A 적도, B 건조, C 온난, D 냉대(snow), E 한대)와 전 지구의 평균 가뭄 회복 시간(DRT, 개월)을 (a) 저류량 부족분과 (b) 이를 다시 채우는 데 필요한 강수량으로 추정한 결과입니다. 같은 저류량 산출물을 쓴 막대(G3P: 빨강과 하늘색, JPL: 초록과 남색)는 어떤 강수 산출물을 쓰든 높이가 거의 같지만, JPL 막대는 G3P 막대보다 높고 그 차이는 건조 기후대와 한대 기후대에서 가장 큽니다.",
+      "credit": "Figure 7 from Çakan et al. (2025), Hydrology and Earth System Sciences, CC BY 4.0."
+    },
+    "tldr": "When satellites that weigh the Earth's water are used to time how long droughts take to recover, two popular global rainfall datasets give nearly the same answer, but the choice of satellite water storage product changes it by 2.6 months on average.",
+    "background": "Global rainfall datasets are used everywhere in water research, but most of them rely on rain gauges, so checking them against gauges is not a fully independent test. The GRACE and GRACE-FO satellites offer another view: they sense small changes in gravity that reveal how much water is stored in snow, ice, lakes, rivers, soil and aquifers. A hydrological drought ends only when this missing water has been replaced, so the recovery time links rainfall and storage in one practical number.",
+    "approach": "The authors compared two monthly rainfall products, GPCC (rain gauges) and GPCP (satellites combined with gauges), and two water storage products from GRACE/GRACE-FO, G3P and JPL mascon, all on a 0.5° global grid from April 2002 to December 2020. Drought recovery time was estimated in two ways. The first counts how long storage stays below its normal level for the month, with a drought defined as a deficit lasting more than three months in a row. The second uses a linear relation between storage and accumulated rainfall anomalies to work out how much rain is needed, and checks when the observed rain exceeds it. The closer the two recovery times, the more consistent the data pair was judged to be, and the results were summarised for five Köppen–Geiger climate zones. Places where rainfall and storage were not positively related were left out.",
+    "findings": [
+      "The two rainfall products were practically interchangeable for this purpose: both gave a mean recovery time of 12.9 months when averaged over the storage products.",
+      "The storage product mattered more. Recovery times from JPL mascon were on average 2.6 months longer than those from G3P, with the largest gaps in the polar (5.7 months) and arid (3.8 months) zones.",
+      "The two methods agreed well: 87.5 % of the estimates fell in the best consistency class (a difference of 1–2 months). G3P was about 5.0 % more consistent than JPL mascon.",
+      "Averaged over all products, recovery took 13.9 months with the storage-deficit method and 11.3 months with the required-rain method. Outside the polar zone, arid regions recovered most slowly (14.8 and 12.9 months) and equatorial regions fastest (10.9 and 9.7 months).",
+      "The longest mean recovery times, about 50–60 months, appeared in Iran and central Asia, and with JPL mascon also in southeastern Australia and northern Africa."
+    ],
+    "relevance": "A few rainy days can end the headlines about a drought, but this study is a reminder that soils, reservoirs and groundwater can take about a year to return to normal. That matters for anyone deciding when to lift water restrictions, including in Korea, where dry springs often come before the summer monsoon. The practical lesson is to try more than one dataset before trusting a drought number. Some caution is needed: GRACE sees only large areas, so it cannot describe a single small Korean basin, and the method assumes a simple linear link between rain and storage that pumping, dams or snowmelt can disturb. Good agreement between two methods also shows consistency, not proof that either one is correct.",
+    "keywords": [
+      "drought recovery time",
+      "GRACE/GRACE-FO",
+      "terrestrial water storage",
+      "global precipitation products",
+      "hydrological drought",
+      "climate zones"
+    ],
+    "titleKo": "수문학적 가뭄 회복 시간을 이용한 전 지구 격자 강수 자료와 위성 기반 육상 물 저장량 산출물의 평가",
+    "tldrKo": "지구의 물 무게를 재는 위성으로 가뭄이 회복되는 데 걸리는 시간을 추정하면, 널리 쓰이는 두 전 지구 강수 자료는 거의 같은 답을 주지만 어떤 위성 물 저장량 산출물을 고르느냐에 따라 평균 2.6개월의 차이가 납니다.",
+    "backgroundKo": "전 지구 강수 자료는 물 연구 전반에서 쓰이지만 대부분 우량계에 의존하므로, 우량계와 비교하는 것만으로는 완전히 독립적인 검증이 되지 않습니다. GRACE와 GRACE-FO 위성은 다른 시각을 제공합니다. 이 위성들은 중력의 작은 변화를 감지하여 눈, 얼음, 호수, 하천, 토양, 대수층에 물이 얼마나 저장되어 있는지를 알려 줍니다. 수문학적 가뭄은 부족해진 물이 다시 채워져야 끝나므로, 회복 시간은 강수와 저류량을 하나의 실용적인 숫자로 이어 줍니다.",
+    "approachKo": "저자들은 두 가지 월 강수 산출물인 GPCC(우량계)와 GPCP(위성과 우량계 결합), 그리고 GRACE/GRACE-FO에서 얻은 두 가지 물 저장량 산출물인 G3P와 JPL mascon을 비교했으며, 모두 2002년 4월부터 2020년 12월까지의 0.5° 전 지구 격자 자료입니다. 가뭄 회복 시간은 두 가지 방법으로 추정했습니다. 첫 번째 방법은 저류량이 해당 월의 평년 수준보다 낮은 상태가 얼마나 지속되는지를 세며, 부족 상태가 3개월을 넘게 연속되면 가뭄으로 정의합니다. 두 번째 방법은 저류량과 누적 강수 편차의 선형 관계로 필요한 강수량을 구하고, 관측 강수량이 이를 넘어서는 시점을 확인합니다. 두 회복 시간이 가까울수록 그 자료 조합의 일관성이 높다고 판단했으며, 결과는 다섯 개의 쾨펜–가이거(Köppen–Geiger) 기후대별로 정리했습니다. 강수와 저류량이 양의 관계를 보이지 않는 곳은 제외했습니다.",
+    "findingsKo": [
+      "이 목적에서는 두 강수 산출물을 사실상 서로 바꿔 써도 될 정도였습니다. 저류량 산출물에 대해 평균하면 두 자료 모두 평균 회복 시간이 12.9개월이었습니다.",
+      "저류량 산출물의 영향이 더 컸습니다. JPL mascon으로 구한 회복 시간은 G3P보다 평균 2.6개월 길었고, 차이는 한대(5.7개월)와 건조(3.8개월) 기후대에서 가장 컸습니다.",
+      "두 방법은 잘 일치했습니다. 추정값의 87.5 %가 가장 높은 일관성 등급(1–2개월 차이)에 속했습니다. G3P는 JPL mascon보다 일관성이 약 5.0 % 높았습니다.",
+      "모든 산출물을 평균하면 회복에 걸린 시간은 저류량 부족 방법으로 13.9개월, 필요 강수량 방법으로 11.3개월이었습니다. 한대 기후대를 제외하면 건조 지역의 회복이 가장 느렸고(14.8개월과 12.9개월), 적도 지역이 가장 빨랐습니다(10.9개월과 9.7개월).",
+      "평균 회복 시간이 약 50–60개월로 가장 긴 곳은 이란과 중앙아시아였으며, JPL mascon을 쓰면 호주 남동부와 북아프리카에서도 이런 값이 나타났습니다."
+    ],
+    "relevanceKo": "며칠 비가 내리면 가뭄 소식은 뉴스에서 사라질 수 있지만, 이 연구는 토양, 저수지, 지하수가 평소 상태로 돌아가는 데 1년 정도 걸릴 수 있음을 일깨워 줍니다. 이는 물 사용 제한을 언제 풀지 결정하는 사람들에게 중요하며, 여름 장마에 앞서 건조한 봄이 자주 찾아오는 한국도 마찬가지입니다. 실용적인 교훈은 가뭄 수치를 믿기 전에 둘 이상의 자료를 써 보라는 것입니다. 다만 주의할 점도 있습니다. GRACE는 넓은 지역만 볼 수 있어 한국의 작은 유역 하나를 설명할 수 없고, 이 방법은 강수와 저류량 사이의 단순한 선형 관계를 가정하는데 양수, 댐, 융설이 이 관계를 흐트러뜨릴 수 있습니다. 또한 두 방법이 잘 일치한다는 것은 일관성을 보여 줄 뿐, 어느 한쪽이 정확하다는 증거는 아닙니다.",
+    "keywordsKo": [
+      "가뭄 회복 시간",
+      "GRACE/GRACE-FO",
+      "육상 물 저장량",
+      "전 지구 강수 산출물",
+      "수문학적 가뭄",
+      "기후대"
+    ]
+  },
+  {
     "id": "2026-12-28",
     "date": "2026-12-28",
     "theme": "Vision & Sensing",
