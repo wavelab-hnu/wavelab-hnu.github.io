@@ -49,7 +49,7 @@
 
 맞힐 핀을 고르면 어드레스와 목표점을 알려 주고, 3D 레인에서 직접 던져 보는 시뮬레이션입니다(하우스볼 직구, 오른손잡이 기준). 조준 연습에는 저장하는 기록이 없습니다.
 위쪽 **게임 하기**를 누르면 10프레임 볼링 게임이 됩니다(혼자, 컴퓨터와 대결, 둘이서). `play-bowling.html?mode=game`으로 바로 열 수 있고, 최고 점수는 방문자 브라우저(localStorage `bowl-best`)에만 저장됩니다.
-게임 진행·화살표 속도·힘 구간·컴퓨터 실력은 `game.js` 위쪽 숫자와 `botPlan`, 점수 계산은 `score.js`에 있습니다. `node tools/bowling_check.mjs --bot`은 컴퓨터의 평균 실력도 보여 줍니다.
+게임 진행·화살표 속도·힘 구간·컴퓨터 실력은 `game.js` 위쪽 숫자와 `botPlan`, 점수 계산은 `score.js`, 네온·불꽃놀이·불꽃 공·전광판 같은 화면 효과는 `fx.js`에 있습니다. 느린 기기에서는 효과가 단계별로 자동으로 줄고, 주소에 `&fx=high`를 붙이면 항상 최고 화질입니다. `node tools/bowling_check.mjs --bot`은 컴퓨터의 평균 실력도 보여 줍니다.
 핀별 보드 위치·추천 경로·계산식은 `assets/js/bowling/aim.js`, 공 속도·무게와 핀 물리는 `sim.js`, 화면은 `scene.js`, 조작은 `main.js`에서 고칩니다.
 값을 바꾼 뒤 `node tools/bowling_check.mjs`를 실행하면 모든 추천 경로를 같은 물리로 던져 목표 핀을 맞히는지 확인합니다.
 3D(three.js)와 물리(Rapier) 라이브러리는 `assets/vendor/bowling/`에 라이선스와 함께 들어 있습니다.
