@@ -93,7 +93,8 @@
     .scard li i { display: flex; justify-content: space-evenly; height: 20px; font-style: normal; border-bottom: 1px solid var(--line); }
     .scard li u { text-decoration: none; min-width: 8px; } .scard u.x { color: #c8321f; font-weight: 800; } .scard u.s { color: var(--teal); font-weight: 800; }
     .scard li b { display: block; height: 20px; color: var(--navy); }
-    .say { position: absolute; top: 12px; right: 12px; max-width: 46%; font-weight: 700; font-size: .92rem; text-align: right; pointer-events: none; }
+    .say { position: absolute; top: 12px; right: 12px; max-width: 46%; font-weight: 700; font-size: .92rem; text-align: right; pointer-events: none; padding: 2px 10px; border-radius: 99px; background: rgba(8,4,20,.7); }
+    .say:empty { display: none; }
     .spins { position: absolute; left: 10px; right: 10px; bottom: 64px; display: flex; justify-content: space-between; gap: 6px; }
     .spins span { display: flex; gap: 5px; }
     .spins button { min-height: 40px; min-width: 44px; padding: 4px 10px; border-radius: 99px; border: 1px solid rgba(255,255,255,.45); background: rgba(11,37,64,.78); color: #fff; font: inherit; font-size: .84rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
