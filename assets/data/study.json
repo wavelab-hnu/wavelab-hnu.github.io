@@ -1,5 +1,63 @@
 [
   {
+    "id": "2026-12-30",
+    "date": "2026-12-30",
+    "theme": "Hydrology",
+    "title": "Role of hydrometeorological variables and catchment area to flood generation over the monsoonal climate region of India",
+    "authors": "Aadhar, S., Morin, E., Gupta, U.",
+    "journal": "Hydrology and Earth System Sciences",
+    "volume": "30",
+    "pages": "6747-6761",
+    "year": 2026,
+    "doi": "10.5194/hess-30-6747-2026",
+    "license": "CC BY 4.0",
+    "figure": {
+      "src": "assets/img/study/2026-12-30.webp",
+      "caption": "(a) Number of flood events found in each of the five sub-basins of the Godavari River for 1967–2019. (b) Share of those floods preceded by only low-to-medium rain (red), one very heavy rain day (blue) or several very heavy rain days (green). Several heavy days form the largest group everywhere except in semi-arid Mancherial, where a single heavy day is slightly ahead.",
+      "captionKo": "(a) 1967–2019년 고다바리강의 다섯 소유역에서 찾은 홍수 사상의 수입니다. (b) 홍수에 앞서 약하거나 중간 정도의 비만 내린 경우(빨강), 매우 강한 비가 하루 내린 경우(파랑), 매우 강한 비가 여러 날 내린 경우(초록)의 비율입니다. 강한 비가 여러 날 내린 경우가 대부분의 소유역에서 가장 많지만, 반건조 지역인 만체리알(Mancherial)에서는 강한 비가 하루 내린 경우가 조금 더 많습니다.",
+      "credit": "Figure 3 from Aadhar et al. (2026), Hydrology and Earth System Sciences, CC BY 4.0."
+    },
+    "tldr": "In India's large Godavari River basin, flood peaks in the wetter sub-basins follow the rain that builds up over 10–11 days, while those in the drier Mancherial sub-basin follow just 2 days of rain.",
+    "background": "Floods during the summer monsoon affect millions of people in India, yet the way they form in its large rivers is not well understood. A big basin can contain both dry and wet climates, and its soils change from very dry before the monsoon to very wet later in the season. Knowing how many days of rain matter, and which parts of the basin send the most water downstream, helps in deciding what to forecast and where to act.",
+    "approach": "The authors studied the Godavari, India's second largest river basin (about 312,800 km²), at five stations: Mancherial, Tekra, Pathagudam, Perur and Polavaram. They combined observed daily rainfall on a 0.25° grid with runoff and streamflow simulated by the VIC hydrological model for 1967–2019, after checking the model against measured streamflow. Floods were defined as separate events with daily flow above the 95th percentile. For each station they tested which rainfall duration (1–20 days) and time lag (0–7 days) best matched the flood peaks, and counted the very heavy rain days (above the 99th percentile) in that window. They then used empirical orthogonal function (EOF) analysis, which extracts the main spatial patterns from maps, to see where the flood-related rain and runoff were concentrated.",
+    "findings": [
+      "Flood peaks at the four semi-humid stations (Tekra, Pathagudam, Perur and Polavaram) were best linked to rain accumulated over 10–11 days and to mean surface runoff over 7–8 days. At semi-arid Mancherial, both windows were only 2 days.",
+      "Several very heavy rain days before the peak were the most common pattern at the four semi-humid stations, accounting for around 40–50 % of floods. At Mancherial, a single very heavy day was the most common.",
+      "Extreme rain was not always needed: around 30–40 % of floods at Mancherial, Perur and Polavaram came after rain without any very heavy day.",
+      "Timing within the season mattered. Heavy rain in June and July often fell on dry soil and produced little high flow, while heavy rain in August and September more often led to high flow because the soil was already wet.",
+      "Rain and runoff over the central and downstream parts of the basin were most closely tied to floods. The Tekra sub-basin turned the largest share of its rain into surface runoff, under both dry and wet soil conditions."
+    ],
+    "relevance": "Flood warnings often focus on how hard it is raining today, but this study shows that the rain of the past week or more can matter just as much. The idea is familiar in Korea, where the summer monsoon can soak the ground before a typhoon or another downpour arrives. The 10–11 day window should not be copied to Korea, however: the sub-basins studied here cover about 35,600 to 257,500 km², and Korean rivers are much smaller and usually respond faster. What does carry over is the approach of finding the rainfall duration that matters for each river and keeping track of soil wetness. Readers should also note that the flood peaks were simulated by a model that leaves out reservoirs and other human influences, and that many of these 'floods' are high-flow events rather than disasters.",
+    "keywords": [
+      "flood generation",
+      "Indian summer monsoon",
+      "Godavari River",
+      "antecedent soil moisture",
+      "VIC model",
+      "EOF analysis"
+    ],
+    "titleKo": "인도 몬순 기후 지역의 홍수 발생에서 수문기상 변수와 유역 면적의 역할",
+    "tldrKo": "인도의 큰 강인 고다바리강 유역에서 습윤한 소유역의 홍수 첨두는 10–11일 동안 쌓인 비를 따르지만, 더 건조한 만체리알(Mancherial) 소유역의 홍수 첨두는 단 2일 동안의 비를 따릅니다.",
+    "backgroundKo": "여름 몬순기의 홍수는 인도에서 수백만 명에게 영향을 주지만, 큰 강에서 홍수가 어떻게 만들어지는지는 아직 잘 알려져 있지 않습니다. 큰 유역에는 건조한 기후와 습윤한 기후가 함께 있을 수 있고, 토양도 몬순 전의 매우 건조한 상태에서 계절 후반의 매우 젖은 상태로 바뀝니다. 며칠 동안의 비가 중요한지, 유역의 어느 부분이 하류로 물을 가장 많이 보내는지를 알면 무엇을 예측하고 어디에서 대응할지 정하는 데 도움이 됩니다.",
+    "approachKo": "저자들은 인도에서 두 번째로 큰 유역인 고다바리강 유역(약 312,800 km²)을 만체리알(Mancherial), 테크라(Tekra), 파타구담(Pathagudam), 페루르(Perur), 폴라바람(Polavaram)의 다섯 지점에서 연구했습니다. 0.25° 격자의 일 관측 강수량과 VIC 수문모형으로 모의한 1967–2019년의 유출 및 하천유량을 함께 사용했으며, 모형은 먼저 실측 하천유량과 비교해 확인했습니다. 홍수는 일유량이 95번째 백분위수를 넘는 서로 독립된 사상으로 정의했습니다. 지점마다 어떤 강수 지속기간(1–20일)과 지체 시간(0–7일)이 홍수 첨두와 가장 잘 맞는지 시험하고, 그 기간 안에 매우 강한 비가 내린 날(99번째 백분위수 초과)의 수를 세었습니다. 이어서 지도 자료에서 주요 공간 패턴을 뽑아내는 경험적 직교함수(EOF) 분석으로 홍수와 관련된 비와 유출이 어디에 집중되었는지 살펴보았습니다.",
+    "findingsKo": [
+      "반습윤 지역의 네 지점(테크라, 파타구담, 페루르, 폴라바람)에서 홍수 첨두는 10–11일 누적 강수량 및 7–8일 평균 지표유출과 가장 관련이 깊었습니다. 반건조 지역인 만체리알에서는 두 기간 모두 2일에 그쳤습니다.",
+      "반습윤 지역의 네 지점에서는 첨두 이전에 매우 강한 비가 여러 날 내린 경우가 가장 흔했으며, 홍수의 약 40–50 %를 차지했습니다. 만체리알에서는 매우 강한 비가 하루 내린 경우가 가장 흔했습니다.",
+      "극한 강우가 항상 필요한 것은 아니었습니다. 만체리알, 페루르, 폴라바람에서는 홍수의 약 30–40 %가 매우 강한 비가 내린 날 없이 발생했습니다.",
+      "계절 안에서의 시기도 중요했습니다. 6월과 7월의 강한 비는 건조한 토양에 내려 큰 유량으로 이어지지 않는 경우가 많았지만, 8월과 9월의 강한 비는 토양이 이미 젖어 있어 큰 유량으로 이어지는 경우가 더 많았습니다.",
+      "유역 중부와 하류의 비와 유출이 홍수와 가장 밀접하게 관련되었습니다. 테크라 소유역은 토양이 건조할 때와 젖어 있을 때 모두 비가 지표유출로 바뀌는 비율이 가장 높았습니다."
+    ],
+    "relevanceKo": "홍수 경보는 오늘 비가 얼마나 세게 내리는지에 주목하는 경우가 많지만, 이 연구는 지난 일주일 이상 내린 비도 그만큼 중요할 수 있음을 보여 줍니다. 태풍이나 또 다른 집중호우가 오기 전에 여름 장마가 땅을 흠뻑 적실 수 있는 한국에서도 낯설지 않은 이야기입니다. 그러나 10–11일이라는 기간을 한국에 그대로 적용해서는 안 됩니다. 이 연구의 소유역은 약 35,600–257,500 km²에 이르며, 한국의 하천은 훨씬 작고 대체로 더 빠르게 반응합니다. 한국에도 적용할 수 있는 것은 하천마다 중요한 강수 지속기간을 찾고 토양이 얼마나 젖어 있는지를 계속 살피는 접근법입니다. 또한 홍수 첨두는 저수지를 비롯한 인간 활동의 영향을 반영하지 않은 모형으로 모의한 값이며, 여기서 말하는 '홍수' 가운데 상당수는 재해라기보다 유량이 큰 사상이라는 점에 유의해야 합니다.",
+    "keywordsKo": [
+      "홍수 발생",
+      "인도 여름 몬순",
+      "고다바리강",
+      "선행 토양수분",
+      "VIC 모형",
+      "EOF 분석"
+    ]
+  },
+  {
     "id": "2026-12-29",
     "date": "2026-12-29",
     "theme": "Earth Observation",
