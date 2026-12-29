@@ -41,6 +41,19 @@ function boardsTexture(hue, light) {
   return t;
 }
 
+// Same boards in grey: dark seams sit lower, and grain makes the varnish uneven
+function boardsRelief() {
+  const r = rng(77), t = canvasTexture(39 * 26, 1024, (g, w, h) => {
+    for (let b = 0; b < 39; b++) {
+      const v = 175 + r() * 45; g.fillStyle = `rgb(${v},${v},${v})`; g.fillRect(b * 26, 0, 26, h);
+      for (let i = 0; i < 26; i++) { g.fillStyle = `rgba(${r() < 0.5 ? "90,90,90" : "255,255,255"},${0.05 + r() * 0.12})`; g.fillRect(b * 26 + r() * 25, r() * h, 1 + r(), 60 + r() * 420); }
+      g.fillStyle = "#3a3a3a"; g.fillRect(b * 26, 0, 1.6, h);
+    }
+  });
+  t.colorSpace = ""; t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  return t;
+}
+
 function badge(text, bg, fg = "#fff") {
   const map = canvasTexture(96, 96, (g) => {
     g.beginPath(); g.arc(48, 48, 44, 0, 7); g.fillStyle = bg; g.fill();
@@ -51,7 +64,7 @@ function badge(text, bg, fg = "#fff") {
   return new THREE.SpriteMaterial({ map, depthTest: false, transparent: true, fog: false });
 }
 
-function pinGeometry(rows = 76, around = 28) {
+function pinGeometry(rows = 110, around = 44) {
   const pts = [new THREE.Vector2(0, 0)];
   const radius = (h) => {
     let i = 1;
@@ -100,6 +113,7 @@ export function createScene(canvas, calm) {
   const laneLen = -DECK_END, laneTex = boardsTexture(33, 66);
   laneTex.repeat.set(1, laneLen / 4.5);
   const side = mat({ color: 0x8a5a2a }), top = mat({ map: laneTex, roughness: 0.32 });
+  const relief = boardsRelief(); relief.repeat.copy(laneTex.repeat); top.roughnessMap = top.bumpMap = relief; top.bumpScale = 0.6;
   add(new THREE.BoxGeometry(LANE_W, 0.12, laneLen), [side, side, top, side, side, side], 0, -0.06, DECK_END / 2).receiveShadow = true;
   const appTex = boardsTexture(27, 52);
   appTex.repeat.set(3, 1.2);
@@ -130,7 +144,7 @@ export function createScene(canvas, calm) {
   for (const z of [3.66, 4.57]) for (const b of [10, 15, 20, 25, 30]) lying(new THREE.CircleGeometry(b === 20 ? 0.026 : 0.014, 20), flat(0x1b1208), boardX(b), 0.002, z);
 
   /* Pins */
-  const pinGeo = pinGeometry(), pinMat = mat({ vertexColors: true, roughness: 0.28 });
+  const pinGeo = pinGeometry(), pinMat = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.34, clearcoat: 0.8, clearcoatRoughness: 0.12 });
   const red = [], blue = [];
   for (let i = 1; i <= 10; i++) { red.push(badge(String(i), "#d9301f")); blue.push(badge(String(i), "#12355b")); }
   const pins = PIN_POS.map((p, i) => {
@@ -141,7 +155,7 @@ export function createScene(canvas, calm) {
   });
 
   /* Ball */
-  const ball = add(new THREE.SphereGeometry(BALL_R, 40, 28), mat({ roughness: 0.16, map: canvasTexture(512, 256, (g, w, h) => {
+  const ball = add(new THREE.SphereGeometry(BALL_R, 72, 48), new THREE.MeshPhysicalMaterial({ roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.04, map: canvasTexture(512, 256, (g, w, h) => {
     const r = rng(9); g.fillStyle = "#0c5f78"; g.fillRect(0, 0, w, h);
     for (let i = 0; i < 70; i++) {
       g.strokeStyle = ["#1193a8", "#0a3d63", "#5cc6d6"][i % 3]; g.globalAlpha = 0.5; g.lineWidth = 4 + r() * 16;
@@ -243,14 +257,14 @@ export function createScene(canvas, calm) {
     if (!fx.render()) view(cam, [0, 0, W, H]);
     sign.visible = false;
     if (!insets) return;
-    renderer.shadowMap.autoUpdate = false;
+    renderer.shadowMap.autoUpdate = false; fx.insets(true);
     for (const { rect, kind } of insets) {
       const c = kind === "pins" ? pinCam : arrowCam, z = kind === "pins" ? HEAD_Z - 0.42 : ARROW_Z - 0.06;
       wide(c, rect[2] / rect[3], 22, 10);
       if (kind === "pins") { c.position.set(0, 2, z + 3.7); c.lookAt(0, 0.27, z); } else { c.position.set(0, 2.3, z + 2.3); c.lookAt(0, 0, z + 0.16); }
       view(c, [rect[0], H - rect[1] - rect[3], rect[2], rect[3]]);
     }
-    renderer.shadowMap.autoUpdate = true;
+    renderer.shadowMap.autoUpdate = true; fx.insets(false);
   }
 
   const fx = createFx({ scene, renderer, cam, pins, ball, pinGeo, farPin: pinGeometry(14, 8), pinMat, laneMat: top, hemi, sun, refit: () => W > 1 && resize(W, H) }, calm);
