@@ -1,89 +1,102 @@
-/* Realistic look for the bowling game (used by fx.js): night environment light, skyline mural and festoon lights,
+/* The hall of the bowling game (used by fx.js): colour themes, light arches that follow the music, environment light,
    light shafts, dust, a live floor reflection and a speed blur pass. */
 import * as THREE from "../../vendor/bowling/three.mjs";
 import { LANE_W, BOARD, HEAD_Z, DECK_END } from "./sim.js";
 
 const rand = (a, b) => a + Math.random() * (b - a);
 
-/* Light that glossy surfaces pick up: a small night scene of soft coloured panels, turned into an environment map */
-export function nightEnvironment(renderer) {
-  const s = new THREE.Scene(); s.background = new THREE.Color(0x05030f);
-  const panel = (color, k, w, h, x, y, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(k), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); };
-  panel(0xff3da8, 5, 1.2, 7, -7, 2.5, -3); panel(0x2fd8ff, 5, 1.2, 7, 7, 2.5, -3);
-  panel(0xffe2b0, 9, 5, 0.7, 0, 6, -2); panel(0xffe2b0, 6, 5, 0.5, 0, 6, 3); panel(0x7a4dff, 3, 9, 1.4, 0, 2, -9); panel(0x3b2a66, 1.2, 14, 14, 0, -6, 0);
-  const pm = new THREE.PMREMGenerator(renderer), t = pm.fromScene(s, 0.03).texture;
+/* Colours of the hall: deep = shadow, wall = lit wall, light = light arches, acc = accent (ball, wall disc, buttons), ink = text on the accent, aim = aiming arrow, word = lettering on the disc */
+export const THEMES = [
+  { deep: "#070d3a", wall: "#2340e0", light: "#c3d0ff", acc: "#ff6b3d", ink: "#1a0a05", aim: "#ff5a2a", word: "#ffffff" },
+  { deep: "#02231f", wall: "#0a8a72", light: "#bff5e2", acc: "#ff8c6b", ink: "#1f0d08", aim: "#e2452a", word: "#ffffff" },
+  { deep: "#360a18", wall: "#d8403a", light: "#ffd9c7", acc: "#ffd9a0", ink: "#2a1005", aim: "#c4221c", word: "#8a1220" },
+  { deep: "#0b0b0f", wall: "#4a4a58", light: "#ffffff", acc: "#ff4f2e", ink: "#1a0502", aim: "#ff4f2e", word: "#ffffff" }
+];
+const ARCHES = 14, archZ = (i) => 1.6 - i * 1.45, R = 1.9, SPRING = 0.75;     // tunnel: half width and where the curve starts (m)
+
+/* Light that glossy surfaces pick up: white softboxes in a dim room, turned into an environment map */
+export function studioEnvironment(renderer) {
+  const s = new THREE.Scene(); s.background = new THREE.Color(0x0a0a10);
+  const panel = (k, w, h, x, y, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(k, k, k), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); };
+  for (const z of [-6, -2, 2, 6]) panel(7, 5, 0.45, 0, 6, z);
+  panel(2.2, 0.5, 7, -7, 2.5, -2); panel(2.2, 0.5, 7, 7, 2.5, -2); panel(1.4, 8, 2, 0, 2, -9); panel(0.12, 14, 14, 0, -6, 0);
+  const pm = new THREE.PMREMGenerator(renderer), t = pm.fromScene(s, 0.02).texture;
   pm.dispose();
   return t;
 }
 
-/* Riverside skyline at night: dark blocks whose windows, bridge and neon give off light */
-function skyline() {
-  const c = document.createElement("canvas"); c.width = 2048; c.height = 384;
-  const g = c.getContext("2d"), W = c.width, base = 270;
-  let seed = 41; const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const sky = g.createLinearGradient(0, 0, 0, base); sky.addColorStop(0, "#070418"); sky.addColorStop(1, "#3a1a5e"); g.fillStyle = sky; g.fillRect(0, 0, W, base);
-  for (let layer = 0; layer < 2; layer++) for (let x = -20; x < W;) {
-    const w = 40 + r() * 80, h = (layer ? 50 : 100) + r() * (layer ? 110 : 140);
-    g.fillStyle = layer ? "#0c0820" : "#1a1036"; g.fillRect(x, base - h, w, h);
-    const hue = r();
-    for (let yy = base - h + 10; yy < base - 8; yy += 13) for (let xx = x + 7; xx < x + w - 9; xx += 12) if (r() < (layer ? 0.5 : 0.28)) {
-      g.fillStyle = hue < 0.6 ? `rgba(255,${190 + r() * 50},${110 + r() * 60},${0.5 + r() * 0.5})` : `rgba(120,${190 + r() * 60},255,${0.4 + r() * 0.5})`; g.fillRect(xx, yy, 6, 7);
-    }
-    if (layer && r() < 0.35) { g.strokeStyle = ["#ff3da8", "#2fd8ff", "#ffd36b"][Math.floor(r() * 3)]; g.lineWidth = 4; g.strokeRect(x + 3, base - h + 3, w - 6, h * 0.5); }
-    x += w + r() * 14;
-  }
-  const water = g.createLinearGradient(0, base, 0, 384); water.addColorStop(0, "#1a1040"); water.addColorStop(1, "#060312"); g.fillStyle = water; g.fillRect(0, base, W, 114);
-  for (let i = 0; i < 420; i++) { g.fillStyle = ["rgba(255,200,120,", "rgba(255,61,168,", "rgba(47,216,255,"][i % 3] + (0.12 + r() * 0.3) + ")"; const y = base + r() * 110; g.fillRect(r() * W, y, 10 + r() * 50, 1.5 + (y - base) / 45); }
-  g.strokeStyle = "#ffd9a0"; g.lineWidth = 3; g.beginPath(); g.moveTo(0, base - 4); g.lineTo(W, base - 4); g.stroke();
-  for (let x = 0; x < W; x += 256) { g.beginPath(); g.moveTo(x, base - 4); g.quadraticCurveTo(x + 128, base - 92, x + 256, base - 4); g.stroke(); }
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
-  return t;
-}
-
+/* The hall: a vaulted tunnel around one lane, lit by slim arches, with a glowing disc rising behind the pins */
 export function createSet(hall) {
-  const mural = new THREE.MeshStandardMaterial({ color: 0x222222, emissive: 0xffffff, emissiveMap: skyline(), emissiveIntensity: 0.8, roughness: 0.7, envMapIntensity: 0.2, fog: false });
-  const back = new THREE.Mesh(new THREE.PlaneGeometry(14, 2.62), mural); back.position.set(0, 2.42, -17.7); hall.add(back);
-  for (const s of [-1, 1]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(20, 3.75), mural); m.position.set(s * 7, 1.6, -7.6); m.rotation.y = -s * Math.PI / 2; hall.add(m); }
+  const col = Object.fromEntries(["deep", "wall", "light", "acc", "aim", "word"].map((k) => [k, new THREE.Color(THEMES[0][k])])), goal = Object.fromEntries(Object.keys(col).map((k) => [k, col[k].clone()]));
+  const level = new Array(ARCHES).fill(0.3), zs = level.map((_, i) => archZ(i));
 
-  // Festoon lights: strings of bulbs across the hall (one instanced mesh)
-  const strings = 9, per = 23, bulbs = new THREE.InstancedMesh(new THREE.SphereGeometry(0.035, 8, 6), new THREE.MeshBasicMaterial({ fog: false }), strings * per), m4 = new THREE.Matrix4();
-  const wire = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.006, 0.006), new THREE.MeshBasicMaterial({ color: 0x1a1230 }), strings * (per - 1));
-  const at = (k, i) => { const u = i / (per - 1); return new THREE.Vector3(-5.6 + 11.2 * u, 3.15 - 0.62 * (1 - (((u * 2) % 1) * 2 - 1) ** 2) + (k % 2) * 0.12, -0.6 - k * 1.95 + (u - 0.5) * (k % 2 ? 1.5 : -1.5)); };
-  const tone = [], ex = new THREE.Vector3(), ey = new THREE.Vector3(0, 1, 0), ez = new THREE.Vector3();
-  for (let k = 0; k < strings; k++) for (let i = 0; i < per; i++) {
-    const p = at(k, i), n = k * per + i;
-    bulbs.setMatrixAt(n, m4.makeTranslation(p.x, p.y, p.z)); tone.push([[0.1, 0.1, 0.09, 0.92, 0.5][(i + k) % 5], rand(0, 6.28)]); bulbs.setColorAt(n, new THREE.Color(1, 1, 1));
-    if (i < per - 1) { const q = at(k, i + 1), mid = p.clone().add(q).multiplyScalar(0.5); ex.copy(q).sub(p); ez.crossVectors(ex, ey).normalize(); m4.makeBasis(ex, ey, ez).setPosition(mid.x, mid.y + 0.035, mid.z); wire.setMatrixAt(k * (per - 1) + i, m4); }
-  }
-  bulbs.frustumCulled = wire.frustumCulled = false; hall.add(bulbs, wire);
-  const c = new THREE.Color();
+  // Wall: the arch outline swept along the lane; the shader adds the light each arch throws on it
+  const line = [[-R, -0.35], [-R, SPRING * 0.5]];
+  for (let i = 0; i <= 40; i++) { const a = Math.PI * (1 - i / 40); line.push([R * Math.cos(a), SPRING + R * Math.sin(a)]); }
+  line.push([R, SPRING * 0.5], [R, -0.35]);
+  const v = [], z0 = 7, z1 = -21;
+  for (let i = 0; i < line.length - 1; i++) { const [a, b] = line[i], [c, d] = line[i + 1]; v.push(a, b, z0, a, b, z1, c, d, z0, c, d, z0, a, b, z1, c, d, z1); }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(v, 3));
+  const uniforms = { deep: { value: col.deep }, wall: { value: col.wall }, light: { value: col.light }, acc: { value: col.acc }, level: { value: level }, zs: { value: zs }, party: { value: 0 }, beat: { value: 0 } };
+  const vert = "varying vec3 w; void main(){ w = (modelMatrix * vec4(position, 1.)).xyz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }";
+  const end = "\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}";
+  const shell = new THREE.Mesh(geo, new THREE.ShaderMaterial({ uniforms, vertexShader: vert, side: THREE.FrontSide, fragmentShader: `uniform vec3 deep, wall, light, acc; uniform float level[${ARCHES}], zs[${ARCHES}], party; varying vec3 w;
+    void main(){
+      float near = 0., wide = 0.;
+      for (int i = 0; i < ${ARCHES}; i++) { float d = abs(w.z - zs[i]); near += level[i] * exp(-d * 9.); wide += level[i] * exp(-d * 1.7); }
+      float up = smoothstep(-.3, 2.4, w.y), seam = smoothstep(.0, .02, abs(fract((w.z - 1.6) / 1.45 + .5) - .5) - .47);
+      vec3 c = mix(deep * .55, wall, clamp(wide * (.35 + .4 * up), 0., 1.)) + mix(light, acc, party * .5) * near * .22;
+      gl_FragColor = vec4(c, 1.);` + end })); shell.frustumCulled = false; hall.add(shell);
 
-  // Ball returns beside the approach, with polished balls
-  const metal = new THREE.MeshStandardMaterial({ color: 0x9aa4b5, metalness: 0.95, roughness: 0.28 }), shell = new THREE.MeshStandardMaterial({ color: 0x1b1436, metalness: 0.3, roughness: 0.35 });
+  // Arches: one shape, drawn once for each position
+  const s = new THREE.Shape(), r = R - 0.02, q = r - 0.045;
+  s.moveTo(r, -0.1); s.lineTo(r, SPRING); s.absarc(0, SPRING, r, 0, Math.PI, false); s.lineTo(-r, -0.1); s.lineTo(-q, -0.1); s.lineTo(-q, SPRING); s.absarc(0, SPRING, q, Math.PI, 0, true); s.lineTo(q, -0.1);
+  const arches = new THREE.InstancedMesh(new THREE.ExtrudeGeometry(s, { depth: 0.035, bevelEnabled: false, curveSegments: 40 }), new THREE.MeshBasicMaterial({ fog: false }), ARCHES), m4 = new THREE.Matrix4(), c = new THREE.Color();
+  zs.forEach((z, i) => { arches.setMatrixAt(i, m4.makeTranslation(0, 0, z)); arches.setColorAt(i, c); }); arches.frustumCulled = false; hall.add(arches);
+
+  // End wall with the disc
+  const back = new THREE.Mesh(new THREE.PlaneGeometry(2 * R, 1.9), new THREE.ShaderMaterial({ uniforms, vertexShader: vert, fragmentShader: `uniform vec3 deep, wall, light, acc; uniform float party, beat; varying vec3 w;
+    void main(){
+      float d = length(w.xy - vec2(0., .8)), rad = 1.12 + .03 * beat, disc = smoothstep(rad + .006, rad - .006, d);
+      vec3 ground = mix(mix(deep, wall, .35), deep, smoothstep(1., 2., d)); ground = mix(ground, acc * .5, exp(-max(d - rad, 0.) * 9.) * (.35 + .25 * party));
+      vec3 sun = acc * (.8 + .22 * smoothstep(.9, 1.95, w.y) + .1 * beat + .08 * party);
+      gl_FragColor = vec4(mix(ground, sun, disc), 1.);` + end })); back.position.set(0, 1.8, -17.6); hall.add(back);
+
+  // Ball return beside the approach
+  const metal = new THREE.MeshStandardMaterial({ color: 0xd5d8e0, metalness: 0.95, roughness: 0.25 }), body = new THREE.MeshStandardMaterial({ color: 0xf2f0ec, roughness: 0.35 });
   const box = (w, h, d, mat, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); hall.add(m); };
-  const sphere = new THREE.SphereGeometry(0.108, 32, 24), polish = ["#d61f69", "#ff8a1f", "#5b2bd6", "#14a37f", "#1f6fe0"].map((color) => new THREE.MeshPhysicalMaterial({ color, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.05 }));
-  for (const s of [-1, 1]) {
-    box(0.34, 0.42, 1.5, shell, s * 1.42, 0.18, 0.95);
-    for (const e of [-0.14, 0.14]) box(0.025, 0.03, 1.5, metal, s * 1.42 + e, 0.42, 0.95);
-    for (let i = 0; i < 5; i++) { const m = new THREE.Mesh(sphere, polish[(i + (s > 0 ? 2 : 0)) % 5]); m.position.set(s * 1.42, 0.49, 0.4 + i * 0.26); hall.add(m); }
-  }
+  const sphere = new THREE.SphereGeometry(0.108, 32, 24), polish = ["#f4f1ea", "#ff6b3d", "#17171d", "#2340e0"].map((color) => new THREE.MeshPhysicalMaterial({ color, roughness: 0.16, clearcoat: 1, clearcoatRoughness: 0.04 }));
+  box(0.32, 0.4, 1.3, body, 1.4, 0.2, 1);
+  for (const e of [-0.12, 0.12]) box(0.02, 0.03, 1.3, metal, 1.4 + e, 0.42, 1);
+  polish.forEach((mat, i) => { const m = new THREE.Mesh(sphere, mat); m.position.set(1.4, 0.49, 0.55 + i * 0.27); hall.add(m); });
 
-  /* Light shafts: cones that glow most where you look through the middle of them */
-  const shaftMat = (color, k) => new THREE.ShaderMaterial({
-    uniforms: { color: { value: new THREE.Color(color) }, k: { value: k }, time: { value: 0 } }, transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
-    vertexShader: "varying vec3 n, v, w; varying float h; void main(){ vec4 p = modelViewMatrix * vec4(position, 1.); n = normalize(normalMatrix * normal); v = normalize(-p.xyz); w = (modelMatrix * vec4(position, 1.)).xyz; h = uv.y; gl_Position = projectionMatrix * p; }",
-    fragmentShader: "uniform vec3 color; uniform float k, time; varying vec3 n, v, w; varying float h; void main(){ float e = pow(abs(dot(normalize(n), normalize(v))), 2.6); float haze = .72 + .28 * sin(w.x * 3.1 + time * .5) * sin(w.y * 4.3 - time * .7 + w.z * 1.7); gl_FragColor = vec4(color * k * e * h * h * smoothstep(0., .12, h) * haze, 1.);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}"
-  });
-  const shafts = [[0xffe6bf, 0.16, -0.55, HEAD_Z + 0.9, 0.62], [0xffe6bf, 0.16, 0.55, HEAD_Z + 0.9, 0.62], [0xff4fb4, 0.2, -1.25, -4.5, 0.55], [0x45d9ff, 0.2, 1.25, -7.5, 0.55], [0x8d5bff, 0.22, -1.25, -10.5, 0.55], [0xff4fb4, 0.2, 1.25, -13.5, 0.55]].map(([color, k, x, z, rad]) => {
-    const m = new THREE.Mesh(new THREE.CylinderGeometry(0.05, rad, 3, 40, 1, true).translate(0, -1.5, 0), shaftMat(color, k)); m.position.set(x * 1.3, 3, z); m.rotation.z = -x * 0.22; m.userData = { k, tilt: m.rotation.z }; hall.add(m); return m;
+  /* Two soft light shafts over the pins: they glow most where you look through the middle of them */
+  const shafts = [-0.62, 0.62].map((x) => {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.62, 2.6, 40, 1, true).translate(0, -1.3, 0), new THREE.ShaderMaterial({
+      uniforms: { k: { value: 0.13 } }, transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
+      vertexShader: "varying vec3 n, v; varying float h; void main(){ vec4 p = modelViewMatrix * vec4(position, 1.); n = normalize(normalMatrix * normal); v = normalize(-p.xyz); h = uv.y; gl_Position = projectionMatrix * p; }",
+      fragmentShader: "uniform float k; varying vec3 n, v; varying float h; void main(){ float e = pow(abs(dot(normalize(n), normalize(v))), 2.6); gl_FragColor = vec4(vec3(1., .95, .88) * k * e * h * h * smoothstep(0., .12, h), 1.);" + end }));
+    m.position.set(x, 2.55, HEAD_Z + 1.1); m.rotation.z = -x * 0.3; hall.add(m); return m;
   });
 
+  let theme = 0;
   return {
-    back, shafts,
-    update(time, party) {
-      for (let i = 0; i < tone.length; i++) { const [h, ph] = tone[i]; c.setHSL(party > 0 ? (h + time * 0.6 + i * 0.03) % 1 : h, party > 0 ? 1 : 0.85, 0.62).multiplyScalar(1.15 + 0.35 * Math.sin(time * (party > 0 ? 6 : 1.3) + ph)); bulbs.setColorAt(i, c); }
-      bulbs.instanceColor.needsUpdate = true;
-      shafts.forEach((m, i) => { m.material.uniforms.time.value = time; m.material.uniforms.k.value = m.userData.k * (party > 0 ? 1.7 : 1); m.rotation.z = m.userData.tilt + (i > 1 ? 0.13 * Math.sin(time * (party > 0 ? 1.6 : 0.35) + i) : 0); });
+    shafts, col,
+    get theme() { return theme; },
+    setTheme(i, jump) { theme = i; for (const k in goal) { goal[k].set(THEMES[i][k]); if (jump) col[k].copy(goal[k]); } },
+    // beat: position in the music, in beats; party 0 to 1; ballZ: null when no ball is rolling
+    update(dt, beat, party, ballZ, calm) {
+      for (const k in goal) col[k].lerp(goal[k], 1 - Math.exp(-dt * 2.5));
+      const f = beat % 1, pulse = calm ? 0 : Math.exp(-f * 5);
+      uniforms.party.value = party; uniforms.beat.value = pulse;
+      for (let i = 0; i < ARCHES; i++) {
+        const run = calm ? 0 : Math.exp(-(((i / ARCHES - (beat / 2) % 1) * 5) ** 2));                 // one wave down the lane every two beats
+        const odd = calm ? 0 : (Math.floor(beat * 2) + i) % 2 ? 1 : 0.15;
+        const near = ballZ === null ? 0 : Math.exp(-((zs[i] - ballZ) ** 2) / 1.3);
+        level[i] = (0.34 + 0.42 * run + 0.1 * pulse) * (1 - party) + (0.35 + 0.75 * odd) * party + near * 0.7;
+        c.copy(col.light); if (party && odd === 1) c.lerp(col.acc, party); arches.setColorAt(i, c.multiplyScalar(0.55 + level[i] * 1.1));
+      }
+      arches.instanceColor.needsUpdate = true;
     }
   };
 }
