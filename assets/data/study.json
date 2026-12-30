@@ -1,5 +1,63 @@
 [
   {
+    "id": "2026-12-31",
+    "date": "2026-12-31",
+    "theme": "AI Forecasting",
+    "title": "Hybrid approaches enhance hydrological model usability for local streamflow prediction",
+    "authors": "Du, Y., Pechlivanidis, I. G.",
+    "journal": "Communications Earth & Environment",
+    "volume": "6",
+    "pages": "334",
+    "year": 2025,
+    "doi": "10.1038/s43247-025-02324-y",
+    "license": "CC BY 4.0",
+    "figure": {
+      "src": "assets/img/study/2026-12-31.webp",
+      "caption": "(a) How well the original E-HYPE model matches observed flow at each station. (b) Improvement (skill) after each of the four corrections; grey means no improvement and dark blue means a large one. (c) The best method at each station and its share of all stations: LSTM (pink) has the largest share, but every method is best somewhere.",
+      "captionKo": "(a) 원래의 E-HYPE 모형이 관측소별 관측 유량과 얼마나 잘 맞는지 보여 줍니다. (b) 네 가지 보정 방법을 각각 적용한 뒤의 개선 정도(스킬)로, 회색은 개선이 없음을, 짙은 파랑은 크게 개선되었음을 뜻합니다. (c) 관측소별로 가장 좋은 방법과 그 방법이 전체 관측소에서 차지하는 비율입니다. LSTM(분홍)의 비율이 가장 크지만, 모든 방법이 어딘가에서는 가장 좋은 결과를 냈습니다.",
+      "credit": "Figure 4 from Du & Pechlivanidis (2025), Communications Earth & Environment, CC BY 4.0."
+    },
+    "tldr": "Correcting a Europe-wide hydrological model with statistics or machine learning made its streamflow more accurate at most of 2072 stations; LSTM was most often the best choice, but no single method won everywhere.",
+    "background": "Hydrological models that cover a whole continent are useful for large river systems, but they are often inaccurate at the particular place where a decision has to be made. Their rainfall input, their parameters and their simplified description of dams, irrigation and groundwater all add errors. One remedy is post-processing: keep the physical model and train a second, data-driven step to correct its output with local observations. It was less clear which correction works best where, and why.",
+    "approach": "The authors took daily streamflow for 1961–2023 from E-HYPE, a process-based model of Europe, and compared it with observations at 2072 stations that each had at least 10 years of data. At every station they trained four separate corrections: two statistical ones (generalised linear model, GLM, and quantile mapping, QM) and two machine-learning ones (random forest, RF, and long short-term memory network, LSTM). The data were split 80–20 % into training and testing periods, and results were judged on the testing period. They scored total volume (scaled mean absolute error), high flows (NSE) and low flows (NSE of log-transformed flow). A decision-tree method (CART) then showed which of eight basin characteristics best explained the performance.",
+    "findings": [
+      "All four corrections clearly improved the original model overall. They were about equally good for total volume, but the two machine-learning methods did better for high and low flows, especially where the original model was poor.",
+      "LSTM was the best method at 50.4 % of stations for high flows, 37.2 % for total volume and 38.8 % for low flows. RF came second, at about 21 % of stations for each measure.",
+      "No method was best everywhere. RF often led in northern Europe and along the Mediterranean coast, while QM did well for low flows in snow-dominated rivers west of the Ural Mountains.",
+      "Correction did not always help. QM made low-flow results worse at about 2 % of stations, and some rivers gained nothing from any method; these were mostly small (under 500 km²) and quick to respond to rain.",
+      "The type of flow regime was a key factor in performance for all three measures. Mean precipitation and temperature also mattered for volume and high flows, and LSTM brought larger gains in warmer and drier places."
+    ],
+    "relevance": "Flood warnings, drinking water supply, farming and hydropower all depend on knowing the flow at a specific place, not the average over a continent. This study shows that an existing model does not have to be thrown away: a fairly simple correction trained on local records can make it much more useful. For Korea, the warning about small, fast-responding rivers deserves attention, because many Korean streams rise quickly in monsoon downpours and typhoons, so gains seen in Europe should be tested here rather than assumed. The method also needs at least several years of flow measurements at each site, so it does not yet solve the problem of ungauged basins, although the authors suggest sharing what is learned between similar rivers. Finally, the tests used past simulations driven by reanalysis weather data, not real forecasts, so the benefit for actual flood warnings still has to be shown.",
+    "keywords": [
+      "hybrid modelling",
+      "post-processing",
+      "LSTM",
+      "random forest",
+      "E-HYPE",
+      "streamflow prediction"
+    ],
+    "titleKo": "하이브리드 접근법을 통한 지역 하천유량 예측에서의 수문모형 활용성 향상",
+    "tldrKo": "유럽 전역을 다루는 수문모형을 통계 기법이나 머신러닝으로 보정하자 2072개 관측소 대부분에서 하천유량이 더 정확해졌습니다. LSTM이 가장 좋은 방법인 경우가 가장 많았지만, 모든 곳에서 가장 좋은 단 하나의 방법은 없었습니다.",
+    "backgroundKo": "대륙 전체를 다루는 수문모형은 큰 하천 시스템을 살펴보는 데 유용하지만, 실제로 의사결정이 필요한 특정 지점에서는 부정확한 경우가 많습니다. 입력 강수와 매개변수, 그리고 댐·관개·지하수를 단순화한 표현이 모두 오차를 더합니다. 한 가지 해결책은 후처리(post-processing)입니다. 물리 기반 모형은 그대로 두고, 지역 관측자료로 모형의 결과를 보정하는 자료 기반 단계를 추가로 학습시키는 방법입니다. 그러나 어떤 보정 방법이 어디에서 가장 좋은지, 그 이유는 무엇인지는 충분히 알려져 있지 않았습니다.",
+    "approachKo": "저자들은 유럽을 대상으로 한 과정 기반 모형 E-HYPE에서 1961–2023년의 일 유량을 얻어, 각각 10년 이상의 자료가 있는 2072개 관측소의 관측값과 비교했습니다. 관측소마다 네 가지 보정 방법을 따로 학습시켰는데, 두 가지는 통계 기법(일반화 선형모형 GLM, 분위사상법 QM)이고 두 가지는 머신러닝 기법(랜덤 포레스트 RF, 장단기 메모리 신경망 LSTM)입니다. 자료는 학습 기간과 검증 기간으로 80–20 %로 나누었고, 결과는 검증 기간으로 평가했습니다. 총량(척도화 평균절대오차), 고유량(NSE), 저유량(로그 변환 유량의 NSE)을 각각 평가했습니다. 이어서 의사결정나무 기법(CART)으로 여덟 가지 유역 특성 가운데 무엇이 성능을 가장 잘 설명하는지 살펴보았습니다.",
+    "findingsKo": [
+      "네 가지 보정 방법 모두 원래 모형을 전반적으로 뚜렷하게 개선했습니다. 총량에서는 성능이 거의 비슷했지만, 고유량과 저유량에서는 두 머신러닝 기법이 더 좋았으며 특히 원래 모형의 성능이 낮았던 곳에서 그러했습니다.",
+      "LSTM은 고유량에서 관측소의 50.4 %, 총량에서 37.2 %, 저유량에서 38.8 %에서 가장 좋은 방법이었습니다. RF는 각 지표에서 관측소의 약 21 %로 두 번째였습니다.",
+      "모든 곳에서 가장 좋은 방법은 없었습니다. RF는 북유럽과 지중해 연안에서 앞서는 경우가 많았고, QM은 우랄산맥 서쪽의 눈이 지배적인 하천에서 저유량을 잘 재현했습니다.",
+      "보정이 항상 도움이 된 것은 아닙니다. QM은 관측소의 약 2 %에서 저유량 결과를 오히려 악화시켰고, 일부 하천은 어떤 방법으로도 개선되지 않았습니다. 이런 하천은 대부분 유역이 작고(500 km² 미만) 비에 빠르게 반응하는 곳이었습니다.",
+      "유황의 유형은 세 지표 모두에서 성능을 좌우하는 핵심 요인이었습니다. 총량과 고유량에서는 평균 강수량과 평균 기온도 중요했으며, LSTM의 개선 효과는 더 따뜻하고 건조한 곳에서 더 컸습니다."
+    ],
+    "relevanceKo": "홍수 경보, 생활용수 공급, 농업, 수력발전은 모두 대륙 평균이 아니라 특정 지점의 유량을 알아야 가능합니다. 이 연구는 기존 모형을 버릴 필요가 없다는 점을 보여 줍니다. 지역 관측 기록으로 학습한 비교적 간단한 보정만으로도 모형을 훨씬 유용하게 만들 수 있습니다. 한국에서는 작고 빠르게 반응하는 하천에 대한 경고에 주목할 만합니다. 한국의 많은 하천은 장마철 집중호우와 태풍 때 빠르게 불어나므로, 유럽에서 나타난 개선 효과를 그대로 기대하기보다 직접 시험해 보아야 합니다. 또한 이 방법은 지점마다 적어도 몇 년 이상의 유량 관측자료가 필요하므로 미계측 유역 문제를 아직 해결하지는 못합니다. 다만 저자들은 비슷한 하천끼리 학습 결과를 공유하는 방안을 제안합니다. 끝으로, 이 시험은 실제 예보가 아니라 재분석 기상자료로 구동한 과거 모의 결과를 사용했으므로, 실제 홍수 경보에서의 효과는 앞으로 확인해야 합니다.",
+    "keywordsKo": [
+      "하이브리드 모델링",
+      "후처리",
+      "LSTM",
+      "랜덤 포레스트",
+      "E-HYPE",
+      "하천유량 예측"
+    ]
+  },
+  {
     "id": "2026-12-30",
     "date": "2026-12-30",
     "theme": "Hydrology",
