@@ -45,7 +45,7 @@ export function createGame(E) {
     const f = scoreCard(me().rolls).current + 1;
     say(me().bot ? T("The computer is aiming…", "컴퓨터가 조준 중…")
       : (players.length > 1 ? `${me().name} · ` : "") + T(`Frame ${f}`, `${f}프레임`) + (left.length < 10 ? T(`, ${left.length} left`, `, 남은 핀 ${left.length}개`) : ""));
-    E.fx.message(me().bot ? "WAVE Bot" : left.length < 10 ? T("SPARE CHANCE", "스페어 찬스") : "");
+    E.fx.message(me().bot ? "WAVE Bot" : `${f}`); E.fx.theme(Math.min(3, Math.floor((f - 1) / 3))); rackDots(left);
     if (me().bot) timer = setTimeout(() => throwIt(botPlan(left, gauss)), 900);
   }
   function place() { scene.shoe.position.set(boardX(lay + FOOT_TO_BALL), 0, FOOT_Z); scene.placeBall(boardX(lay), BALL_R, 0); scene.setGuide(step === "bot" ? null : lay, aim); $("meter").hidden = step !== "power"; E.wake(); }
@@ -58,7 +58,7 @@ export function createGame(E) {
     if (step === "power") {
       const over = power > GOOD[1] ? (power - GOOD[1]) / (1 - GOOD[1]) : 0, good = power >= GOOD[0] && !over;
       const perfect = power >= PERFECT[0] && power <= PERFECT[1];
-      if (perfect) { pop(T("PERFECT!", "퍼펙트 파워!"), "", 1); E.tune([[15, 0, 1], [22, 0.6, 2]]); setTimeout(() => { if (step === "roll") $("pop").hidden = true; }, 900); }
+      if (perfect) { pop(T("PERFECT!", "퍼펙트 파워!"), "", 1); E.sting(0); setTimeout(() => { if (step === "roll") $("pop").hidden = true; }, 900); }
       throwIt({ lay, aim: aim + gauss() * (perfect ? 0 : good ? 0.05 : 0.12 + over * 0.7), speed: 4.8 + power * 3.6, hook: hook * HOOK }, perfect);
       return true;
     }
@@ -73,7 +73,7 @@ export function createGame(E) {
   function throwIt(plan, perfect) {
     const run = left.length === 10 ? streak(me().rolls) : 0;
     step = "roll"; $("meter").hidden = true;
-    if (run > 1) say(T("Your ball is on fire!", "공에 불이 붙었습니다!"));
+    if (run > 1) say(T("Keep the streak going!", "연속 스트라이크 도전!"));
     E.launch(left, plan, result, Math.min(3, Math.max(run, perfect ? 1 : 0)));
   }
   const tri = (u) => 1 - Math.abs(1 - 2 * (u % 1));      // 0 to 1 and back at a steady pace
@@ -88,7 +88,7 @@ export function createGame(E) {
     const p = me(), first = freshRack(p.rolls);
     p.rolls.push(r.down.length);
     const n = r.down.length, clear = !r.left.length, run = streak(p.rolls), s = scoreCard(p.rolls);
-    step = "after"; card(); button();
+    step = "after"; card(); button(); rackDots(r.left);
     let head, sub = "", happy = 0;
     if (clear && first) {
       head = ["", T("Strike!", "스트라이크!"), T("Double!", "더블!"), T("Turkey!", "터키!")][run] || T(`${run} in a row!`, `${run}연속 스트라이크!`);
@@ -98,9 +98,9 @@ export function createGame(E) {
     else if (!n) head = T("Missed!", "빗나갔어요!");
     else if (first && isSplit(r.left)) { head = T("Split!", "스플릿!"); sub = T(`${n} down, ${r.left.join("-")} left`, `${n}개 쓰러짐, 남은 핀 ${r.left.join("-")}`); }
     else { head = T(`${n} pin${n > 1 ? "s" : ""}`, `${n}개`); if (r.left.length === 1) sub = T("So close!", "아깝다, 하나 남았어요!"); }
-    pop(head, sub, happy);
-    E.fx.message(!happy ? (s.total ? `TOTAL ${s.total}` : "") : !first ? "SPARE!" : ["", "STRIKE!", "DOUBLE!!", "TURKEY!!!"][run] || `${run} STRIKES!!!`, happy ? 1 : 0);
-    if (happy) party(happy, run);
+    pop(head, sub, happy, clear);
+    E.fx.message(happy ? head.replace("!", "") : s.total ? `${s.total}` : "", happy ? 1 : 0);          // strikes and spares are written on the end wall
+    if (happy) party(happy);
     const sameFrame = !s.over && s.frames[s.current].balls.length > 0;
     next = () => {
       if (sameFrame) { left = clear ? ALL : r.left; return startTurn(true); }
@@ -117,27 +117,19 @@ export function createGame(E) {
   }
 
   /* ---------- Show ---------- */
-  function pop(head, sub, happy) {
+  function pop(head, sub, happy, wall) {
     const letters = [...head].map((c, i) => `<i style="--i:${i}">${c === " " ? "&nbsp;" : c}</i>`).join("");
-    $("pop").innerHTML = `${happy > 1 ? "<em></em>" : ""}<b aria-label="${head}">${letters}</b>${sub ? `<span>${sub}</span>` : ""}`;
-    $("pop").className = `pop${happy ? " happy" : ""}${head.length > 7 ? " long" : ""}`; $("pop").hidden = false; say("");
+    $("pop").innerHTML = `<b aria-label="${head}">${letters}</b>${sub ? `<span>${sub}</span>` : ""}`;
+    $("pop").className = `pop${happy ? " happy" : ""}${head.length > 7 ? " long" : ""}${wall ? " wall" : ""}`; $("pop").hidden = false; say("");
   }
-  function party(level, run) {
-    E.fx.celebrate(level); E.cheer(level);
-    E.tune(level > 1 ? [[3, 0, 1], [7, 1, 1], [10, 2, 1], [15, 3, 3], [10, 5, 1], [15, 6, 5]] : [[3, 0, 1], [10, 1, 1], [15, 2, 3]]);
-    if (calm) return;
-    const box = $("confetti"), w = box.clientWidth, h = box.clientHeight;
-    for (let i = 0; i < level * 28; i++) {
-      const el = document.createElement("i"), bird = run === 3 && i % 5 === 0, x = w * (0.2 + Math.random() * 0.6), dx = (Math.random() - 0.5) * w * 1.1;
-      if (bird) { el.textContent = "🦃"; el.className = "bird"; } else el.style.background = ["#ffd36b", "#5cc6d6", "#e5432d", "#fff", "#7ad17a"][i % 5];
-      box.append(el);
-      el.animate([{ transform: `translate(${x}px, ${h * 0.45}px) rotate(0)` }, { transform: `translate(${x + dx * 0.6}px, ${h * (0.02 + Math.random() * 0.25)}px) rotate(300deg)`, offset: 0.3, easing: "ease-in" },
-        { transform: `translate(${x + dx}px, ${h + 20}px) rotate(${800 + Math.random() * 500}deg)` }], { duration: 1500 + Math.random() * 1100, easing: "ease-out" }).onfinish = () => el.remove();
-    }
+  function party(level) {
+    E.fx.celebrate(level); E.cheer(level); E.sting(level); E.music.lift(level > 1 ? level : 0);
   }
+  // The ten pins as dots: filled = standing
+  function rackDots(up) { $("rack").innerHTML = [[7, 8, 9, 10], [4, 5, 6], [2, 3], [1]].map((row) => `<span>${row.map((n) => `<i class="${up.includes(n) ? "up" : ""}"></i>`).join("")}</span>`).join(""); }
 
   function button() {
-    btn.textContent = step === "place" ? T("1. Set direction", "① 방향 잡기") : step === "dir" ? T("2. Stop the arrow!", "② 화살표 멈추기!") : step === "power" ? T("3. Throw!", "③ 던지기!")
+    btn.textContent = step === "place" ? T("Set direction", "방향 잡기") : step === "dir" ? T("Stop the arrow", "화살표 멈추기") : step === "power" ? T("Throw", "던지기")
       : step === "after" ? T("Next", "다음") : step === "replay" ? T("Skip", "건너뛰기") : step === "bot" ? T("Computer's turn", "컴퓨터 차례") : T("Rolling…", "굴러가는 중…");
     btn.disabled = !["place", "dir", "power", "after", "replay"].includes(step);
     arena.dataset.step = step;
@@ -147,12 +139,12 @@ export function createGame(E) {
   const best = () => { $("best").textContent = store.best || "-"; };
   function menu() {
     clearTimeout(timer); next = null; step = "menu"; players = [{ name: T("You", "나"), rolls: [] }]; turn = 0; left = ALL; lay = aim = 17.5;
-    E.ready(ALL); scene.setGuide(null); E.fx.cool(); E.fx.message(""); card(); best(); say(""); $("pop").hidden = $("meter").hidden = true;
-    $("menu-text").innerHTML = `<h3>${T("Ten-frame game", "10프레임 볼링")}</h3><p>${T("Move the ball, stop the arrow, then stop the power bar in the green.", "공을 옮기고, 흔들리는 화살표를 멈춘 뒤, 힘 막대를 초록 구간에서 멈추세요.")}</p>`;
+    E.ready(ALL); scene.setGuide(null); E.fx.cool(); E.fx.message("WAVE Lab"); E.fx.theme(0, true); rackDots(ALL); card(); best(); say(""); $("pop").hidden = $("meter").hidden = true;
+    $("menu-text").innerHTML = `<h3>${T("Ten-frame game", "10프레임 볼링")}</h3><p>${T("Move the ball, stop the arrow, then stop the power bar in the light zone.", "공을 옮기고, 흔들리는 화살표를 멈춘 뒤, 힘 막대를 밝은 구간에서 멈추세요.")}</p>`;
     $("menu").hidden = false; button();
   }
   function start(kind) {
-    E.audioOn();
+    E.audioOn(); E.startMusic();
     const P = (name, bot) => ({ name, bot, rolls: [] });
     players = kind === "bot" ? [P(T("You", "나")), P("WAVE Bot", true)] : kind === "two" ? [P(T("Player 1", "선수 1")), P(T("Player 2", "선수 2"))] : [P(T("You", "나"))];
     turn = 0; lay = 17.5; $("menu").hidden = true;
@@ -169,8 +161,8 @@ export function createGame(E) {
     const head = players.length === 1 ? T(`${sc[0]} points`, `${sc[0]}점`) : sc[0] === sc[1] ? T("It's a tie!", "무승부!") : players[1].bot ? (sc[0] > sc[1] ? T("You win!", "이겼습니다!") : T("The computer wins", "컴퓨터가 이겼습니다")) : T(`${players[sc.indexOf(top)].name} wins!`, `${players[sc.indexOf(top)].name} 승리!`);
     const marks = scoreCard(x).frames.flatMap((f) => f.marks);
     $("menu-text").innerHTML = `<h3>${head}</h3>${players.length > 1 ? `<p class="vs">${sc[0]} : ${sc[1]}</p>` : ""}<p><b>${T(grade[1], grade[2])}</b> · ${T("strikes", "스트라이크")} ${marks.filter((m) => m === "X").length}, ${T("spares", "스페어")} ${marks.filter((m) => m === "/").length}</p>${record ? `<p class="rec">${T("New personal best!", "최고 기록 경신!")}</p>` : ""}`;
-    E.fx.message(head, 1); $("pop").hidden = true; $("menu").hidden = false; button();
-    if (record || (players[1]?.bot && sc[0] > sc[1])) party(4, 0);
+    E.fx.message(sc.join(" : "), 1); $("pop").hidden = true; $("menu").hidden = false; button();
+    if (record || (players[1]?.bot && sc[0] > sc[1])) party(4);
   }
 
   /* ---------- Input ---------- */

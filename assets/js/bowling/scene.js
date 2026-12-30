@@ -119,11 +119,11 @@ export function createScene(canvas, calm) {
   appTex.repeat.set(3, 1.2);
   add(new THREE.BoxGeometry(LANE_W * 3, 0.12, APPROACH), [side, side, mat({ map: appTex, roughness: 0.5 }), side, side, side], 0, -0.06, APPROACH / 2);
   add(new THREE.BoxGeometry(LANE_W + 2 * GUTTER_W, 0.004, 0.03), flat(0x1b1208), 0, 0.001, 0);
-  const gut = mat({ color: 0x33475c, roughness: 0.6 }), wall = mat({ color: C.navy2, roughness: 0.7 });
+  const dividers = [], gut = mat({ color: 0x33475c, roughness: 0.6 }), wall = mat({ color: C.navy2, roughness: 0.7 });
   for (const s of [-1, 1]) {
     add(new THREE.BoxGeometry(GUTTER_W, 0.04, laneLen), gut, s * (LANE_W + GUTTER_W) / 2, -GUTTER_D - 0.02, DECK_END / 2);
     add(new THREE.BoxGeometry(0.55, 0.14, laneLen), wall, s * (LANE_W / 2 + GUTTER_W + 0.275), -0.02, DECK_END / 2);
-    add(new THREE.BoxGeometry(0.08, 0.75, -PIT_END - 17.6), mat({ color: 0x2f6c9c, roughness: 0.8, transparent: true, opacity: 0.4, depthWrite: false }), s * (LANE_W / 2 + GUTTER_W + 0.04), 0.28, (-17.6 + PIT_END) / 2);
+    dividers.push(add(new THREE.BoxGeometry(0.08, 0.75, -PIT_END - 17.6), mat({ color: 0x2f6c9c, roughness: 0.8, transparent: true, opacity: 0.4, depthWrite: false }), s * (LANE_W / 2 + GUTTER_W + 0.04), 0.28, (-17.6 + PIT_END) / 2));
   }
   add(new THREE.BoxGeometry(1.7, 0.1, 1.5), mat({ color: 0x0a1826 }), 0, PIT_Y - 0.05, (DECK_END + PIT_END) / 2);
   add(new THREE.BoxGeometry(1.7, 1.6, 0.1), mat({ color: 0x0d2033, roughness: 1 }), 0, 0.2, PIT_END - 0.05);
@@ -165,6 +165,12 @@ export function createScene(canvas, calm) {
     for (const [x, y, s] of [[236, 104, 7], [260, 104, 7], [248, 138, 9]]) { g.beginPath(); g.arc(x, y, s, 0, 7); g.fill(); }
   }) }), 0, BALL_R, 0);
   ball.castShadow = true;
+  // Game ball: grey swirls that take the hall's accent colour
+  const marble = canvasTexture(1024, 512, (g, w, h) => {
+    const r = rng(23); g.fillStyle = "#fff"; g.fillRect(0, 0, w, h); g.filter = "blur(7px)"; g.lineCap = "round";
+    for (let i = 0; i < 46; i++) { const v = i % 3 ? 235 - r() * 60 : 255 - r() * 150; g.strokeStyle = `rgb(${v},${v},${v})`; g.lineWidth = 8 + r() * 34; const x = r() * w, y = r() * h; g.beginPath(); g.moveTo(x - 160, y); g.bezierCurveTo(x, y - 120, x + 60, y + 120, x + 260, y + 30 * r()); g.stroke(); }
+    g.filter = "none"; g.fillStyle = "#1a1014"; for (const [x, y, s] of [[476, 208, 13], [522, 208, 13], [499, 276, 17]]) { g.beginPath(); g.arc(x, y, s, 0, 7); g.fill(); }
+  });
   const blob = lying(new THREE.CircleGeometry(1, 28), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, map: canvasTexture(64, 64, (g) => {
     const gr = g.createRadialGradient(32, 32, 4, 32, 32, 32); gr.addColorStop(0, "rgba(20,10,0,.6)"); gr.addColorStop(1, "rgba(20,10,0,0)"); g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
   }) }), 0, 0.003, 0);
@@ -191,12 +197,12 @@ export function createScene(canvas, calm) {
   const aimRing = lying(new THREE.RingGeometry(0.034, 0.05, 28), flat(0xffffff), 0, 0.007, ARROW_Z);
   const endRing = lying(new THREE.RingGeometry(0.05, 0.075, 32), flat(C.red), 0, 0.006, HEAD_Z);
   // Game mode: an arrow from the ball to the lane arrows
-  const guide = ribbon(C.red, 0.95), guideTip = lying(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0.3, 0), new THREE.Vector3(-0.1, 0, 0), new THREE.Vector3(0.1, 0, 0)]), flat(C.red), 0, 0.008, 0);
+  const guide = ribbon(C.red, 0.95), guideTip = lying(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0.3, 0), new THREE.Vector3(-0.1, 0, 0), new THREE.Vector3(0.1, 0, 0)]), guide.material, 0, 0.008, 0);
   function setGuide(lay, aim) {
     guide.visible = guideTip.visible = lay !== null;
     if (lay === null) return;
     const x0 = boardX(lay), x1 = boardX(aim), z1 = ARROW_Z + 0.3;
-    setRibbon(guide, x0, 0, x1, z1, 0.06);
+    setRibbon(guide, x0, -0.2, x1, z1, 0.05, 0.13);
     guideTip.position.set(x1, 0.008, z1); guideTip.rotation.z = Math.atan2(x1 - x0, z1) ;
   }
   const marks = [path, walk, outline, aimDot, aimRing, endRing];
@@ -257,17 +263,17 @@ export function createScene(canvas, calm) {
     if (!fx.render()) view(cam, [0, 0, W, H]);
     sign.visible = false;
     if (!insets) return;
-    renderer.shadowMap.autoUpdate = false; fx.insets(true);
+    renderer.shadowMap.autoUpdate = false; 
     for (const { rect, kind } of insets) {
       const c = kind === "pins" ? pinCam : arrowCam, z = kind === "pins" ? HEAD_Z - 0.42 : ARROW_Z - 0.06;
       wide(c, rect[2] / rect[3], 22, 10);
       if (kind === "pins") { c.position.set(0, 2, z + 3.7); c.lookAt(0, 0.27, z); } else { c.position.set(0, 2.3, z + 2.3); c.lookAt(0, 0, z + 0.16); }
       view(c, [rect[0], H - rect[1] - rect[3], rect[2], rect[3]]);
     }
-    renderer.shadowMap.autoUpdate = true; fx.insets(false);
+    renderer.shadowMap.autoUpdate = true;
   }
 
-  const fx = createFx({ scene, renderer, cam, pins, ball, pinGeo, farPin: pinGeometry(14, 8), pinMat, laneMat: top, hemi, sun, refit: () => W > 1 && resize(W, H) }, calm);
+  const fx = createFx({ scene, renderer, cam, pins, ball, pinGeo, pinMat, laneMat: top, guideMat: guide.material, marble, dividers, sideMat: wall, gutMat: gut, hemi, sun, refit: () => W > 1 && resize(W, H) }, calm);
   // Poses for the replay
   const pose = (m) => [m.position.toArray(), m.quaternion.toArray()];
   const snapshot = () => ({ ball: pose(ball), pins: pins.map((p) => (p.mesh.visible ? pose(p.mesh) : null)) });
