@@ -40,12 +40,13 @@
     ["publications.html", "Publications", "논문"],
     ["news.html", "News", "소식"],
     ["study.html", "Study", "스터디"],
-    ["data.html", "Data", "자료"],
     ["contact.html", "Contact", "연락처"],
     ["links.html", "Links", "링크"],
     ["software.html", "Software", "소프트웨어"],
     ["play.html", "Fun Zone", "쉬어가기"]
   ];
+
+  const navHere = here === "data.html" ? "links.html" : here;   // data.html is a tab of the Links page
 
   /* ---------- Header ---------- */
   const header = document.getElementById("site-header");
@@ -58,7 +59,7 @@
           <span class="brand-text"><strong>${L.name}</strong><span>${t(L.univ, "한남대학교")}</span></span>
         </a>
         <ul class="nav-links">
-          ${NAV.map(([href, en, ko]) => `<li><a href="${href}" class="${href === here ? "active" : ""}">${t(en, ko)}</a></li>`).join("")}
+          ${NAV.map(([href, en, ko]) => `<li><a href="${href}" class="${href === navHere ? "active" : ""}">${t(en, ko)}</a></li>`).join("")}
         </ul>
         <div class="nav-right">
           <div class="lang-switch" role="group" aria-label="${t("Language", "언어")}"><a href="#" data-lang="en" lang="en" class="${KO ? "" : "on"}" ${KO ? "" : 'aria-current="true"'} title="English">EN</a><a href="#" data-lang="ko" lang="ko" class="${KO ? "on" : ""}" ${KO ? 'aria-current="true"' : ""} title="한국어">한국어</a></div>
