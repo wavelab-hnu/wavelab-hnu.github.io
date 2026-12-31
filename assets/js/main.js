@@ -40,6 +40,7 @@
     ["publications.html", "Publications", "논문"],
     ["news.html", "News", "소식"],
     ["study.html", "Study", "스터디"],
+    ["data.html", "Data", "자료"],
     ["contact.html", "Contact", "연락처"],
     ["links.html", "Links", "링크"],
     ["software.html", "Software", "소프트웨어"],

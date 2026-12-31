@@ -14,6 +14,7 @@
 | 과제 추가 | `data.js` → `PROJECTS` |
 | 연구실 호수 | `data.js` → `LAB.office` |
 | Links 탭 사이트 링크 | `data.js` → `LINKS` (해당 섹션 `items`에 한 줄 추가) |
+| Data 탭 공개 자료 | `assets/js/open-data.js` → `OPEN_DATA` (아래 "Data 탭" 참고) |
 | Software 탭 프로그램 | `data.js` → `SOFTWARE` (아래 "Software 탭" 참고) |
 | 연구 분야 설명 | `research.html` |
 | 교수 약력 | `people.html` |
@@ -72,6 +73,12 @@ Study 탭 순서는 **Our Papers**(첫 화면, `study.html`) → **Daily Papers*
 **Fundamentals** 탭은 기본 개념 노트이며 `assets/data/basics.json`에 있습니다(그림은 `assets/img/basics/*.svg`, 직접 그린 그림).
 `courses`에 과목과 전체 목차(`outline`)가, `notes`에 작성된 노트가 들어 있고, 목차 중 아직 노트가 없는 단원은 "Coming up"으로 표시됩니다.
 노트 본문에서 `$...$`는 수식(KaTeX), `**...**`는 굵은 글씨입니다. 새 노트는 같은 형식으로 `notes`에 추가하면 됩니다(`id`는 `hyd-06-…`처럼 과목 3글자-단원 번호-이름).
+
+## Data 탭 (공개 수문·기상 자료 모음)
+
+`data.html`은 `assets/js/open-data.js`의 `OPEN_DATA` 목록을 분류별 표로 보여 줍니다. 자료 파일은 올리지 않고 공식 제공처로 연결만 합니다.
+자료를 추가하려면 같은 형식으로 한 항목을 넣습니다(칸 설명은 파일 맨 위). 제원은 제공 기관 문서에서 확인한 것만 적고, 확인하지 못한 칸은 비워 둡니다.
+목록을 다시 점검하면 `OPEN_DATA_CHECKED`의 시점을 고치고, `data.html`에서 `open-data.js?v=` 뒤 숫자를 바꿉니다. `data.html#flow`처럼 분류 id를 붙이면 그 분류만 열립니다.
 
 ## Software 탭 (직접 만든 프로그램, 추천 외부 프로그램)
 
