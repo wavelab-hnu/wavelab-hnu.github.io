@@ -64,7 +64,7 @@ window.PROJECTS = [
 ];
 
 /* ---------------- 논문 ----------------
-   type: "intl" SCIE 등재 국제학술지 / "kr" KCI 등재 국내학술지 (화면에 SCIE·KCI로 표시되므로 비등재 논문은 넣지 말 것) / "conf" 국제학술대회 / "patent" 특허
+   type: "intl" SCIE 등재 국제학술지 / "kr" KCI 등재 국내학술지 (화면에 SCIE, KCI & Scopus로 표시되므로 비등재 논문은 넣지 말 것) / "conf" 국제학술대회 / "patent" 특허
    featured: true → 홈 화면 "Selected Publications"에 표시
    note: 수상 등 배지 (예: "Best Case Study")
 */

@@ -130,8 +130,8 @@
   /* ---------- Helpers ---------- */
   const PI = /Lee, J\.\*?(?!\s?[A-Z]\.)/g; // 교수님 이름 강조 (Lee, J. J. 등 다른 사람은 제외)
   const boldPI = (s) => s.replace(PI, (m) => `<b>${m}</b>`);
-  const TYPE_LABEL = KO ? { intl: "SCIE 논문", kr: "KCI 논문", conf: "국제학술대회", patent: "특허" }
-    : { intl: "SCIE Journals", kr: "KCI Journals", conf: "International Conferences", patent: "Patents" };
+  const TYPE_LABEL = KO ? { intl: "SCIE 논문", kr: "KCI &amp; Scopus 논문", conf: "국제학술대회", patent: "특허" }
+    : { intl: "SCIE Journals", kr: "KCI &amp; Scopus Journals", conf: "International Conferences", patent: "Patents" };
   const NEWS_CAT = { Patent: "특허", Project: "과제", Award: "수상", Conference: "학회", Lab: "연구실", Paper: "논문" };
 
   function pubHTML(p, num) {
@@ -171,10 +171,10 @@
     stats(el) {
       const c = (ty) => window.PUBS.filter((p) => p.type === ty).length;
       const data = [
-        [c("intl"), t("SCIE journal papers", "SCIE 논문")],
-        [c("kr"), t("KCI journal papers", "KCI 논문")],
-        [c("conf"), t("International conference presentations", "국제학술대회 발표")],
-        [window.PUBS.filter((p) => p.type === "patent" && p.status !== "filed").length, t("Granted patents", "등록특허")]
+        [c("intl"), t("SCIE Journal Papers", "SCIE 논문")],
+        [c("kr"), t("KCI &amp; Scopus Journal Papers", "KCI &amp; Scopus 논문")],
+        [c("conf"), t("International Conference Presentations", "국제학술대회 발표")],
+        [window.PUBS.filter((p) => p.type === "patent" && p.status !== "filed").length, t("Granted Patents", "등록특허")]
       ];
       el.innerHTML = data.map(([n, l]) => `<div class="stat card"><strong>${n}</strong><span>${l}</span></div>`).join("");
     },
